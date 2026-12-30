@@ -17,7 +17,11 @@ namespace NewLife.Blockout
             var figure=Object.Instantiate(prefab,root,false);
             figure.name="黄外套";
             body=figure.transform;
+#if NEWLIFE_MORNING_PREVIEW
+            body.rotation=Quaternion.Euler(0,-25,0);
+#else
             body.rotation=Quaternion.Euler(0,165,0);
+#endif
             animator=figure.GetComponentInChildren<Animator>();
             if(animator!=null)
             {

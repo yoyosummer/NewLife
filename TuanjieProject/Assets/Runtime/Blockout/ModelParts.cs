@@ -94,6 +94,7 @@ namespace NewLife.Blockout
             mesh.UploadMeshData(true);
             var part = new GameObject(name,typeof(MeshFilter),typeof(MeshRenderer));
             part.GetComponent<MeshFilter>().sharedMesh = mesh;
+            part.AddComponent<GeneratedStreetMesh>();
             part.GetComponent<MeshRenderer>().sharedMaterial = material;
             part.transform.SetParent(parent,false);
             return part.transform;

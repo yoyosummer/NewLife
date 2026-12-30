@@ -1,0 +1,4 @@
+Home - breakfast / WASD  30.49m / 369 ticks / 12.30s
+Home - breakfast / Click  25.13m / 302 ticks / 10.07s
+Breakfast - shop / crossing  16.84m / 203 ticks / 6.77s
+Shop - east alley - home / switch  71.50m / 858 ticks / 28.60s

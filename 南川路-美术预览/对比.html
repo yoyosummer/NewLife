@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>南川路 · 首晨</title>
+<style>
+body{background:#152221;color:#faf1d9;font:16px/1.6 "PingFang SC",sans-serif;width:min(96%,1550px);margin:2vh auto}
+header,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:25px;margin:0 auto 0 0}small{font-size:14px;color:#b7c7bc}
+button{font:inherit;cursor:pointer;background:none;border:1px solid #516462;color:inherit;padding:6px 15px;border-radius:30px}
+button[aria-pressed=true]{background:#f3c876;color:#202c2a}
+figure{position:relative;aspect-ratio:16/9;margin:16px 0;overflow:hidden;border-radius:8px}
+img{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#mask{clip-path:inset(0 50% 0 0)}#bar{height:100%;background:white;width:2px;left:50%;position:absolute}
+#bar:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);padding:6px 12px;color:#193631;background:#fff;border-radius:25px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+footer{justify-content:space-between}a{color:#e7c283}
+</style>
+<header><h1>南川路　/　阿婆早点</h1><button>游戏视角</button><button>白模对比</button><button>窗口近景</button><button>设计原图</button></header>
+<figure><img id="base" alt="南川路"><img id="mask" alt="原型街景" src="../TuanjieProject/Reports/Breakfast/Street.jpg"><div id="bar"></div><input type="range" aria-label="左侧白模显示比例" value="50"></figure>
+<footer><small></small><a target="_blank">查看原尺寸 ↗</a></footer>
+<script>
+const q=s=>document.querySelector(s), buttons=[...document.querySelectorAll('button')];
+const wide='01-南川路-游戏视角.png', files=[wide,wide,'02-阿婆早点-近景.png','../失业以后-游戏设计与开发文档-v0.8/C2-C3-Morning.png'];
+const notes=['Blender 离线预览 · 游戏默认镜头参数，隐藏界面','拖动分界线。左侧为工程历史截图，右侧为离线预览。人物朝向和取景中心略有差异。','Blender 离线预览 · 蒸笼、招工牌与主角近景','设计归档 · C2 + C3 清晨效果图，含示意界面'];
+function show(i){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));q('#base').src=q('a').href=files[i];q('small').textContent=notes[i];['#mask','#bar','input'].forEach(s=>q(s).hidden=i!==1)}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));q('input').oninput=e=>{q('#bar').style.left=e.target.value+'%';q('#mask').style.clipPath='inset(0 '+(100-e.target.value)+'% 0 0)'};show(0)
+</script></html>

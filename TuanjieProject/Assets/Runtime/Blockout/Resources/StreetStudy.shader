@@ -52,6 +52,15 @@ Shader "NewLife/StreetStudy"
                 half3 sky = lerp(half3(.19,.17,.15), half3(.48,.57,.68), n.y * .5 + .5);
                 half3 light = sky + saturate(dot(n, sun.direction)) * sun.color * sun.shadowAttenuation;
                 half3 c = i.tint.rgb * light;
+                // Variation in the pavement, with contact darkening near the shop line.
+                if(i.world.y < .05 && n.y > .95 && i.tint.a < .5)
+                {
+                    float2 tile = floor(i.world.xz * float2(.5,1));
+                    float noise = frac(52.982 * frac(dot(tile,float2(.06711,.005837))));
+                    float2 p = abs(i.world.xz - float2(3,7.85)) - float2(10,3.45);
+                    float edge = saturate(max(p.x,p.y)*.5);
+                    c *= (.83 + .115*noise) * lerp(.65,1.,edge);
+                }
                 if (i.uv.x >= 0)
                     c = lerp(c, half3(1,.955,.81), SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,i.uv).a);
                 return half4(c,1);

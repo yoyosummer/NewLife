@@ -25,6 +25,17 @@ namespace NewLife.Tests
             yield return null;
 
             Assert.AreEqual(entry, SceneManager.GetActiveScene().path);
+            var morning = GameObject.Find("南川路 · 清晨");
+            Assert.IsNotNull(morning);
+            foreach (string part in new[] { "Shopfronts", "StreetLife", "香樟", "蒸汽" })
+            {
+                var item = morning.transform.Find(part);
+                Assert.IsNotNull(item,part);
+                Assert.Greater(item.GetComponent<MeshFilter>().sharedMesh.vertexCount, 0);
+                var surface = item.GetComponent<MeshRenderer>().sharedMaterial;
+                Assert.IsTrue(surface.shader.isSupported);
+                if (part == "Shopfronts") Assert.AreEqual(2048,surface.mainTexture.width);
+            }
             Assert.IsNotNull(Camera.main);
             Assert.IsTrue(Camera.main.orthographic);
             Assert.IsNotNull(Object.FindObjectOfType<Light>());

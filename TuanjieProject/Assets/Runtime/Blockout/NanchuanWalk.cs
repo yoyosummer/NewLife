@@ -22,6 +22,7 @@ namespace NewLife.Blockout
         Font font;
         Vector3 feedbackPoint;
         Material material;
+        MorningStreet street;
         Transform destination, invalid;
         WalkerModel walker;
         float zoom;
@@ -48,20 +49,30 @@ namespace NewLife.Blockout
 
         void Awake()
         {
+#if NEWLIFE_MORNING_PREVIEW
+            var spawn=Breakfast;
+            Screen.SetResolution(1440,810,FullScreenMode.Windowed);
+#else
+            var spawn=Home;
+#endif
             View=Camera.main;
             rotation=View.transform.rotation;
             zoom=View.orthographicSize;
             var sun=FindObjectOfType<Light>();
-            sun.transform.rotation=Quaternion.Euler(46,-37,0);
-            sun.color=new Color(1,.941f,.83f);
-            sun.intensity=1.04f;
+            sun.transform.rotation=Quaternion.Euler(44,58,0);
+            sun.color=new Color(1,.934f,.81f);
+            sun.intensity=1.10f;
+            sun.shadows=LightShadows.Soft;
+            RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;
+            RenderSettings.ambientLight=new Color(.73f,.76f,.81f);
             View.clearFlags=CameraClearFlags.SolidColor;
             View.backgroundColor=new Color(.71f,.79f,.8f);
             material=new Material(Resources.Load<Shader>("StreetStudy"));
             material.mainTexture=Resources.Load<Texture2D>("StreetSigns");
-            var layout=new NanchuanLayout(transform,material);
+            street=new MorningStreet(transform);
+            var layout=new NanchuanLayout(transform,material,street);
             var watch=System.Diagnostics.Stopwatch.StartNew();
-            Navigation=new StreetNavigation(layout.Obstacles,Home);
+            Navigation=new StreetNavigation(layout.Obstacles,spawn);
             Debug.Log("[Nanchuan] Surface built in "+watch.ElapsedMilliseconds+" ms");
             walker=new WalkerModel(transform,material);
             var ring=new ModelParts(false);
@@ -71,7 +82,7 @@ namespace NewLife.Blockout
             cross.Ring(0,.095f,0,.34f,.06f,0xe05d36);
             cross.Box(0,.10f,0,.48f,.03f,.08f,0xe05d36);
             invalid=cross.Finish("无法到达",transform,material);
-            pivot=Home+Vector3.up*.72f;
+            pivot=spawn+Vector3.up*.72f;
             font=Font.CreateDynamicFontFromOSFont(new[]{"PingFang SC","Heiti SC","Microsoft YaHei","Noto Sans CJK SC"},18);
 #if UNITY_EDITOR
             StartMorning(NewLifeContent.EditorTables());
@@ -92,8 +103,7 @@ namespace NewLife.Blockout
             Navigation?.Dispose();
             if(material) Destroy(material);
             if(font) Destroy(font);
-            foreach(var part in GetComponentsInChildren<MeshFilter>())
-                if(part.sharedMesh) Destroy(part.sharedMesh);
+            street?.Dispose();
             Shader.SetGlobalVector(Focus,Vector4.zero);
         }
 

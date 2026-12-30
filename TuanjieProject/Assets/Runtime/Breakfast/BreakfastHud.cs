@@ -143,7 +143,7 @@ namespace NewLife.Breakfast
                 if (!visible) continue;
                 var size = root.rect.size;
                 float x = (v.x-.5f)*size.x;
-                float y = (v.y-.5f)*size.y + (i==1 ? 146 : i==2 ? 35 : -19);
+                float y = (v.y-.5f)*size.y + (i==1 ? 53 : i==2 ? 35 : -19);
                 tag.anchoredPosition = new Vector2(Mathf.Clamp(x,70-size.x/2,size.x/2-70),
                     Mathf.Clamp(y,100-size.y/2,size.y/2-24));
                 tags[i].color = selected ? Gold : Paper;

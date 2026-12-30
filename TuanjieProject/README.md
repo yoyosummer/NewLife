@@ -2,6 +2,18 @@
 
 在团结 Hub 选择本目录，打开 [南川场景](Assets/Scenes/Nanchuan.unity)，点击 ▶ Play 后点一下 Game 视图。编辑状态只显示相机与方向光。进入 Play 后，`NanchuanWalk` 在场景加载时创建街区、可行走区域和黄外套角色。退出 Play 即清理。
 
+## 南川路清晨 · 实时美术试玩
+
+[打开 Mac 试玩版](Builds/Morning/NewLife.app)　·　[店前实测](Reports/Morning/Street.jpg)　·　[回家路线](Reports/Morning/Walk.mp4)　·　[测试报告](Reports/Morning/NewLifeTests.xml)
+
+试玩版从阿婆早点门口开始。按 E 查看价格，Enter 购买，Esc 关闭，Tab 切换桌子或直接点击桌面。WASD 或点击地面移动，滚轮缩放，按住 Alt 显示互动标签。编辑器里直接运行 Nanchuan 场景仍从南川里出发。
+
+店面、陈设、阳台和街树取自[已确认的 Blender 样片](../南川路-美术预览/南川路-阿婆早点.blend)。团结引擎使用实际网格、实时方向光阴影、动态蒸汽、遮挡淡出以及原来的可操作主角。路人与店员为静态陈设，住宅及便利店复用部分模型。离线渲染中的全局光照和描边没有逐像素复刻。
+
+- 日常运行直接使用 Morning.ncm。导入器只在编辑器内解压网格和店招图集，运行与构建不依赖 Blender。
+- 需要从现有场景重新导出时，使用 Python 3.11、bpy 4.5.3、numpy 1.26.4、Pillow 11.3.0 运行 `python3 Tools/Morning/export.py`。导出脚本根据该版场景的 part 编号划分模型，重排源物件后需核对编号及障碍区域。
+- 在团结菜单选择 NewLife → Art → 构建南川路试玩版 (macOS)，会在 Builds/Morning 下构建带专用出生点的窗口版。常规构建不启用该出生点。
+
 ## 当前工程与试玩
 
 [启动迁移后的 Mac 版](Builds/Migration/NewLife.app) · [工具和模块复用说明](Migration.md) · [12 项回归测试](Reports/Migration/NewLifeTests.xml)
