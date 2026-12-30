@@ -16,3 +16,7 @@
 .DS_Store
 
 /Bundles/
+
+# Local Codely sessions and settings. Packages/manifest.json uses extensions/.
+/.codely-cli/auto-saves/
+/.codely-cli/settings.json

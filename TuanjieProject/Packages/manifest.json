@@ -36,6 +36,8 @@
     "com.unity.modules.xr": "1.0.0",
     "com.coffee.ui-particle": "file:com.coffee.ui-particle",
     "com.tuyoogame.yooasset": "file:com.tuyoogame.yooasset",
-    "com.unity.scriptablebuildpipeline": "file:com.unity.scriptablebuildpipeline"
+    "com.unity.scriptablebuildpipeline": "file:com.unity.scriptablebuildpipeline",
+    "cn.tuanjie.codely.bridge": "1.0.100",
+    "cn.tuanjie.ai.generators": "file:../.codely-cli/extensions/TJGenerators/Packages/cn.tuanjie.ai.generators"
   }
 }
