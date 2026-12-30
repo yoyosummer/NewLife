@@ -1,0 +1,346 @@
+{
+  "pages": [
+    {
+      "title": "NewLife｜《失业以后》游戏设计与开发文档",
+      "id": "page_ac8068a78ca081919bf7cf2b8fa9fdc4",
+      "url": "https://chatgpt.com/space/page_ac8068a78ca081919bf7cf2b8fa9fdc4",
+      "updated": "2026-12-30T10:55:21.688329Z",
+      "seq": 13,
+      "file": "README.md"
+    },
+    {
+      "title": "16　未决事项与版本记录",
+      "id": "page_6124a972c8a08191837ced97ff558c41",
+      "url": "https://chatgpt.com/space/page_6124a972c8a08191837ced97ff558c41",
+      "updated": "2026-12-30T10:55:28.757364Z",
+      "seq": 9,
+      "file": "16-未决事项与版本记录.md"
+    },
+    {
+      "title": "14　工程现状与数据依赖",
+      "id": "page_494ec7e7730c8191a25caf30f1a45605",
+      "url": "https://chatgpt.com/space/page_494ec7e7730c8191a25caf30f1a45605",
+      "updated": "2026-12-30T10:55:12.801963Z",
+      "seq": 4,
+      "file": "14-工程现状与数据依赖.md"
+    },
+    {
+      "title": "13　界面、交互与存档",
+      "id": "page_e67896458da0819198199903932db90f",
+      "url": "https://chatgpt.com/space/page_e67896458da0819198199903932db90f",
+      "updated": "2026-12-30T10:55:06.696448Z",
+      "seq": 6,
+      "file": "13-界面、交互与存档.md"
+    },
+    {
+      "title": "09A　交易、合同、履约与退出",
+      "id": "page_09d01171020881918ddc2f5d65120a7d",
+      "url": "https://chatgpt.com/space/page_09d01171020881918ddc2f5d65120a7d",
+      "updated": "2026-12-30T10:55:00.840042Z",
+      "seq": 4,
+      "file": "09A-交易、合同、履约与退出.md"
+    },
+    {
+      "title": "《失业以后》完整版功能系统总览与竞品取舍",
+      "id": "page_cf06e865cc788191bce658e82b79672b",
+      "url": "https://chatgpt.com/space/page_cf06e865cc788191bce658e82b79672b",
+      "updated": "2026-12-30T10:54:48.672503Z",
+      "seq": 8,
+      "file": "《失业以后》完整版功能系统总览与竞品取舍.md"
+    },
+    {
+      "title": "03　核心循环与首日体验",
+      "id": "page_88048a1dc3548191886e3d475e2146b8",
+      "url": "https://chatgpt.com/space/page_88048a1dc3548191886e3d475e2146b8",
+      "updated": "2026-12-30T10:54:41.469175Z",
+      "seq": 7,
+      "file": "03-核心循环与首日体验.md"
+    },
+    {
+      "title": "06　时间、日程与长期生活",
+      "id": "page_f7f2a52dabe48191ad26af9a0f0c0c80",
+      "url": "https://chatgpt.com/space/page_f7f2a52dabe48191ad26af9a0f0c0c80",
+      "updated": "2026-12-30T10:54:11.249596Z",
+      "seq": 3,
+      "file": "06-时间、日程与长期生活.md"
+    },
+    {
+      "title": "15　原型、Demo 与验收",
+      "id": "page_f39cd9fb2c488191b76af890b16956e6",
+      "url": "https://chatgpt.com/space/page_f39cd9fb2c488191b76af890b16956e6",
+      "updated": "2026-12-30T10:54:03.056342Z",
+      "seq": 11,
+      "file": "15-原型、Demo-与验收.md"
+    },
+    {
+      "title": "10　工作、技能与经营成长",
+      "id": "page_eb88fd625c2c8191a78647114c6d50bb",
+      "url": "https://chatgpt.com/space/page_eb88fd625c2c8191a78647114c6d50bb",
+      "updated": "2026-12-30T10:53:54.657521Z",
+      "seq": 6,
+      "file": "10-工作、技能与经营成长.md"
+    },
+    {
+      "title": "08A　生活保障、经济平衡与破产重建",
+      "id": "page_110165cfbb988191a3a93d093e9e9069",
+      "url": "https://chatgpt.com/space/page_110165cfbb988191a3a93d093e9e9069",
+      "updated": "2026-12-30T10:40:43.795753Z",
+      "seq": 2,
+      "file": "08A-生活保障、经济平衡与破产重建.md"
+    },
+    {
+      "title": "09　需求、市场与赚钱方式",
+      "id": "page_98a55fe8c4e481918a9e3854f7b90938",
+      "url": "https://chatgpt.com/space/page_98a55fe8c4e481918a9e3854f7b90938",
+      "updated": "2026-12-30T10:39:55.476087Z",
+      "seq": 5,
+      "file": "09-需求、市场与赚钱方式.md"
+    },
+    {
+      "title": "04　角色创建与人生分支",
+      "id": "page_8585d953e20c8191bd2a9fd7b062f1f7",
+      "url": "https://chatgpt.com/space/page_8585d953e20c8191bd2a9fd7b062f1f7",
+      "updated": "2026-12-30T10:38:28.553138Z",
+      "seq": 2,
+      "file": "04-角色创建与人生分支.md"
+    },
+    {
+      "title": "11　住房、消费与交通",
+      "id": "page_f811b7ec30a88191bd7b0d693b27884f",
+      "url": "https://chatgpt.com/space/page_f811b7ec30a88191bd7b0d693b27884f",
+      "updated": "2026-12-30T10:38:18.155794Z",
+      "seq": 2,
+      "file": "11-住房、消费与交通.md"
+    },
+    {
+      "title": "07　生存、心理与经济困境",
+      "id": "page_4801ed66c72481918309a17082f7941b",
+      "url": "https://chatgpt.com/space/page_4801ed66c72481918309a17082f7941b",
+      "updated": "2026-12-30T10:38:01.671199Z",
+      "seq": 2,
+      "file": "07-生存、心理与经济困境.md"
+    },
+    {
+      "title": "08　个人财务与生活自主权",
+      "id": "page_6236407037808191955231a1665dad23",
+      "url": "https://chatgpt.com/space/page_6236407037808191955231a1665dad23",
+      "updated": "2026-12-30T10:37:53.189018Z",
+      "seq": 4,
+      "file": "08-个人财务与生活自主权.md"
+    },
+    {
+      "title": "12　NPC、事件与人生目标",
+      "id": "page_1c27b5d547548191babb7908ec4e0a96",
+      "url": "https://chatgpt.com/space/page_1c27b5d547548191babb7908ec4e0a96",
+      "updated": "2026-12-30T10:27:02.101562Z",
+      "seq": 4,
+      "file": "12-NPC、事件与人生目标.md"
+    },
+    {
+      "title": "05　灵感模式、自由模式与任务系统",
+      "id": "page_d7bb5d6332988191a7c67545188fdba6",
+      "url": "https://chatgpt.com/space/page_d7bb5d6332988191a7c67545188fdba6",
+      "updated": "2026-12-30T10:26:34.967254Z",
+      "seq": 4,
+      "file": "05-灵感模式、自由模式与任务系统.md"
+    },
+    {
+      "title": "01　定位与决策",
+      "id": "page_41294d36927c8191b7d2143ce20d7f66",
+      "url": "https://chatgpt.com/space/page_41294d36927c8191b7d2143ce20d7f66",
+      "updated": "2026-12-30T10:14:45.436129Z",
+      "seq": 5,
+      "file": "01-定位与决策.md"
+    },
+    {
+      "title": "《失业以后》MVP 设计 v0.1｜房租还差 110 元",
+      "id": "page_40cbd5129edc8191a11e0a5c845a887e",
+      "url": "https://chatgpt.com/space/page_40cbd5129edc8191a11e0a5c845a887e",
+      "updated": "2026-12-30T10:15:05.420059Z",
+      "seq": 2,
+      "file": "《失业以后》MVP-设计-v0.1｜房租还差-110-元.md"
+    },
+    {
+      "title": "P0 原型开发任务清单",
+      "id": "page_6dd1dd22557c8191a4962b277d4e6d63",
+      "url": "https://chatgpt.com/space/page_6dd1dd22557c8191a4962b277d4e6d63",
+      "updated": "2026-12-30T10:14:58.339130Z",
+      "seq": 5,
+      "file": "P0-原型开发任务清单.md"
+    },
+    {
+      "title": "原型与验证记录",
+      "id": "page_3721ab1431a48191a34adea4b71766b8",
+      "url": "https://chatgpt.com/space/page_3721ab1431a48191a34adea4b71766b8",
+      "updated": "2026-12-30T01:04:01.253211Z",
+      "seq": 1,
+      "file": "原型与验证记录.md"
+    },
+    {
+      "title": "02　美术基准与场景图集",
+      "id": "page_ed3bfd723b9c8191950a467c2f72df41",
+      "url": "https://chatgpt.com/space/page_ed3bfd723b9c8191950a467c2f72df41",
+      "updated": "2026-12-30T01:03:50.217913Z",
+      "seq": 1,
+      "file": "02-美术基准与场景图集.md"
+    },
+    {
+      "title": "工程复用说明",
+      "id": "page_9cd356e4c12c819180cd75db91d6d74e",
+      "url": "https://chatgpt.com/space/page_9cd356e4c12c819180cd75db91d6d74e",
+      "updated": "2026-12-30T01:01:22.925287Z",
+      "seq": 0,
+      "file": "工程复用说明.md"
+    }
+  ],
+  "cloud_images": [
+    {
+      "name": "早期四种风格比较，依次为像素、手绘卡通、微缩模型和写实插画",
+      "page_id": "page_6124a972c8a08191837ced97ff558c41",
+      "reference": "library-file:fde1_bGliZmlsZV84R2FITnFVUllmTEdtY0RSM1dFLW1n_FileDrive_c074a318ea688191b1443df999b45d6c",
+      "sha256": "ff25b98fb17ab30ec9df187cb282a78b3b7e782b9eec78ad368703430f467b75",
+      "size": 2464265,
+      "file": "Compare.jpg"
+    },
+    {
+      "name": "白模街区远景",
+      "page_id": "page_3721ab1431a48191a34adea4b71766b8",
+      "reference": "library-file:fde1_bGliZmlsZV90MGFvOWZvTEdrZHdwUjczWXhncGdR_FileDrive_c074a318ea688191b1443df999b45d6c",
+      "sha256": "71e64c51387674fab034c7475e217de0d9e50c32393cb770cade53fd405c3cb0",
+      "size": 145632,
+      "file": "工程记录/Reports/P0.1/Far.jpg"
+    },
+    {
+      "name": "早餐交互版购买结果",
+      "page_id": "page_3721ab1431a48191a34adea4b71766b8",
+      "reference": "library-file:fde1_bGliZmlsZV9JNDFnTU1GY2hDSkdRLVotdVdFXzlB_FileDrive_c074a318ea688191b1443df999b45d6c",
+      "sha256": "d7509ddabbcc992deedb081bae5a0023e41775ba94f4dda7233b3b15abeda9bb",
+      "size": 208845,
+      "file": "工程记录/Reports/Breakfast/Receipt.jpg"
+    },
+    {
+      "name": "阿婆早点美术基准",
+      "page_id": "page_ed3bfd723b9c8191950a467c2f72df41",
+      "reference": "library-file:fde1_bGliZmlsZV9ET2FEUDdYZVRaUk16WE9zelkxalh3_FileDrive_c074a318ea688191b1443df999b45d6c",
+      "sha256": "530ad66f376a68410b34dea54446556d66f7d35756e2ce91caa3a2d944b35e77",
+      "size": 3616049,
+      "file": "C2-C3-Morning.png"
+    },
+    {
+      "name": "六场景总览｜出租屋、老城区、菜市场、商务区、二手市场、夜市",
+      "page_id": "page_ed3bfd723b9c8191950a467c2f72df41",
+      "reference": "library-file:fde1_bGliZmlsZV9SSlFvSDJPbEFsN0JTYjVGbGpUN2hB_FileDrive_c074a318ea688191b1443df999b45d6c",
+      "sha256": "e1f3a0a32e0db552c26c7dbe325e7300a607c57ac9725902139faed56dca121a",
+      "size": 3921069,
+      "file": "Nanchuan/Overview.jpg"
+    },
+    {
+      "name": "出租屋室内剖面，玩家站在电脑桌旁，床和厨房均可见",
+      "page_id": "page_ed3bfd723b9c8191950a467c2f72df41",
+      "reference": "library-file:fde1_bGliZmlsZV92LUNVNVJvQWhuVGQwVmZhNTNIMk9n_FileDrive_c074a318ea688191b1443df999b45d6c",
+      "sha256": "78f28ae990a24341d481b0489db4c994a02018d59f47dba605244412f47b633e",
+      "size": 3122981,
+      "file": "Nanchuan/01-room.png"
+    },
+    {
+      "name": "南川路老街全景，沿街店铺、斑马线、居民楼与车流",
+      "page_id": "page_ed3bfd723b9c8191950a467c2f72df41",
+      "reference": "library-file:fde1_bGliZmlsZV9kQnRwTVB1Sjk0dFRvWlFoRGNWRDNR_FileDrive_c074a318ea688191b1443df999b45d6c",
+      "sha256": "db5156fda544a52a7163da1ce09ebf9a26e973a310788d3fe816a84eb7080a8a",
+      "size": 3640229,
+      "file": "Nanchuan/02-town.png"
+    },
+    {
+      "name": "菜市场的分区货架、蔬菜、电子秤和价牌",
+      "page_id": "page_ed3bfd723b9c8191950a467c2f72df41",
+      "reference": "library-file:fde1_bGliZmlsZV9HWHgxejBLXzBCemRyU2xWbTFwS3h3_FileDrive_c074a318ea688191b1443df999b45d6c",
+      "sha256": "747a9456feb38a64d4b80eff1dac2de265308a77427b586afd073f416d46b6d3",
+      "size": 3556361,
+      "file": "Nanchuan/03-market.png"
+    },
+    {
+      "name": "南川国际写字楼入口的招聘公告牌、午间人群和配送车",
+      "page_id": "page_ed3bfd723b9c8191950a467c2f72df41",
+      "reference": "library-file:fde1_bGliZmlsZV9JdklsQnc4REw2cFBtc0d1LVZOdGxB_FileDrive_c074a318ea688191b1443df999b45d6c",
+      "sha256": "86ace13ab122d9494e2a2d15f15072162d5d405ac2bb2b88bca185af3f595e0c",
+      "size": 3514926,
+      "file": "Nanchuan/04-cbd.png"
+    },
+    {
+      "name": "旧货行、待售电脑、维修风扇和露天旧物摊",
+      "page_id": "page_ed3bfd723b9c8191950a467c2f72df41",
+      "reference": "library-file:fde1_bGliZmlsZV9OY014S194aUg4dk04TXM4NDA1Nk1R_FileDrive_c074a318ea688191b1443df999b45d6c",
+      "sha256": "d5a6ca7f6ac2d4bdb3690367522738a2c81c71fc87bc28a8cf7cfa99f0b2f202",
+      "size": 3507815,
+      "file": "Nanchuan/05-flea.png"
+    },
+    {
+      "name": "夜市灯串、烤串摊、冰茶摊、炒饭摊与待租手推车",
+      "page_id": "page_ed3bfd723b9c8191950a467c2f72df41",
+      "reference": "library-file:fde1_bGliZmlsZV8xdUV0MHgxd1pjUzNhRTdXMU5vZ3d3_FileDrive_c074a318ea688191b1443df999b45d6c",
+      "sha256": "76aa7d75728f2cbf33b53b8afc1b4ead2d0a11c89275fc9875aaf20fe577fed4",
+      "size": 3344927,
+      "file": "Nanchuan/06-night.png"
+    }
+  ],
+  "archive": "失业以后-游戏设计与开发文档-v0.4.zip",
+  "sha256": {
+    "01-定位与决策.md": "7359fbe607e4dcea62382ed19ed879b4fbaf59779c0f408de8f501d935771ee9",
+    "工程复用说明.md": "c9bd1012027e819b83ca6a95408e0a3c19ab47c2af35de015afef185575cf618",
+    "02-美术基准与场景图集.md": "97bbd1a175f7501f3c0934f88ff2881a47601673f77fe58c1738d5ce626139dc",
+    "06-时间、日程与长期生活.md": "168ef2fb1e066205a3d98b3286ee23b379f96f6288835f2c7cc8eb8f252275ed",
+    "08-个人财务与生活自主权.md": "e2fb75c132cf907d1da4da2607144ad7520f8254257d92bf63da81c97fb5b714",
+    "《失业以后》完整版功能系统总览与竞品取舍.md": "970444eb6350316b596959c97f029e3f36ed6c05de7e85429f15e252c724a200",
+    "D-Urban.png": "25b6b47739781546076f14bd571ffdd238e328f6016d60e9a92dcddbb8648939",
+    "04-角色创建与人生分支.md": "d091c59679ec4a074fe55eff63fb69945ab7bcba328755c5cb56715649b560c7",
+    "A-Pixel.png": "2c06cfad67d165f0665ea91cf2567b86304913ff249c00a03ed485e9f8db2a74",
+    "原型与验证记录.md": "378053e780906c1aab95caa67c5ee5e5b4be80cafbcf5354715cb064bb517e48",
+    "09A-交易、合同、履约与退出.md": "8049dfe1347a6d3e297c4125b6ec30dbd8e4c420e601738dee49e740ad0f0903",
+    "13-界面、交互与存档.md": "5b11729c95cbfbb03600de0904316692e9cf71b4e4c84b82d46eacbdea568615",
+    "15-原型、Demo-与验收.md": "695ab3a287987cf592f6b2cc800d4483377e4b5eb4fe6cef1b227b335cfa6936",
+    "B-Ink.png": "9d45bdffe60e79f2ef3cb0e6546d207410a468177a6461ee53afbb1b742ce9f1",
+    "16-未决事项与版本记录.md": "041f19baf6f3485aa71e509f890d1d9d3d2c43c08ac9d84398d6383469ae3a89",
+    "10-工作、技能与经营成长.md": "314001b0f8fb574affead767f4ccf9723730507bd39dbecca5e2f8456d84afdb",
+    "P0-原型开发任务清单.md": "331a92f5f4768111bb3d841bef9a5757930deb55a516d4ef19e54ff68b41e0bd",
+    "《失业以后》MVP-设计-v0.1｜房租还差-110-元.md": "022736aa1587122f358d4bfdbad8fd70bd54a42e11348cf39252ec282983cde7",
+    "05-灵感模式、自由模式与任务系统.md": "cff0f0fd8baa32a8d2237fe0fa2fbd962607b9f988cc568559ffa392d96cad0f",
+    "C2-C3-Morning.png": "530ad66f376a68410b34dea54446556d66f7d35756e2ce91caa3a2d944b35e77",
+    "C-Miniature.png": "ed7e0c4d1d8adc4219db07ce17bf97cef5376e5a834318560cc23e2ff2e3c3fe",
+    "README.md": "6432fb25f3e208f591b5f50bc73f73d2f25ab0bb441d3b47328cd5ccee76b003",
+    "08A-生活保障、经济平衡与破产重建.md": "92780fbfb35274cda2607b0ec0cca52264fd0ae9e233a7e1f335cadf7a313337",
+    "03-核心循环与首日体验.md": "647dc448581396a369e1465f6bb49437e32a0b68a74cc7b16b91d1d9b5d5b0d2",
+    "11-住房、消费与交通.md": "a63ce9bb2488fec86d8005d3aaf6a700f4a53cf5ff5ce70365436bde1f8745eb",
+    "12-NPC、事件与人生目标.md": "f8ef721186ceea6fb3cbbe75121215aaf554700f97d3b88e6839bbe56f7d0c4c",
+    "09-需求、市场与赚钱方式.md": "e7f420f2ea393105bc71ebf510433673ff7b59cda0f3f2d1ddc7217718e8c102",
+    "Compare.jpg": "ff25b98fb17ab30ec9df187cb282a78b3b7e782b9eec78ad368703430f467b75",
+    "14-工程现状与数据依赖.md": "d6db9817ac0f3b8f322856add5a54cd966ca1b4c89560109e37a9c3b48cc1d74",
+    "07-生存、心理与经济困境.md": "b60e9cca79a0759c16678834add1a4a9cf8dbb8fc58157373b7a1b0437b44bae",
+    "工程记录/Reports/P0.1/Store.jpg": "55e74b60c9d7f9ab8458ad07aea7e1140e8b9b346bf7aff1e3b60daf664a6efc",
+    "工程记录/Reports/P0.1/Clear.jpg": "0758af7f9e8b2155208a003dce644fca086252dddf3284c23a6e80fbc14c4a0d",
+    "工程记录/Reports/P0.1/Walk.mp4": "c9448c2ce322e1250d5c804f7eb92e83736dc0b385f6236a5baca1d0362c3f0a",
+    "工程记录/Reports/P0.1/Home.jpg": "5540a5b8d40fc6b63e1aab57157608bdcbc0c64b8841e607e93257b16d414d01",
+    "工程记录/Reports/P0.1/NewLifeTests.xml": "c0f8fe6a466e9ac57902567afbf396a84918b6f7a25baed3746a7e52249bc31e",
+    "工程记录/Reports/P0.1/Medium.jpg": "2127b8145ae487abaae037d735c108606a519a6871ec956cb90ec83cf868db50",
+    "工程记录/Reports/P0.1/Canopy.jpg": "6f3cb7f35ae867b0fb07c9d7644e7b481c1255b52a31f6a29060b70d229692d8",
+    "工程记录/Reports/P0.1/Returned.jpg": "db11ecd616e5910c9602a8736ca4249b404ee01af255ae73826a92bce9759f7b",
+    "工程记录/Reports/P0.1/Breakfast.jpg": "419d48de7bae05d6f397c49166d685eee5ab67d408070ee58c6e9b0f6d796493",
+    "工程记录/Reports/P0.1/Far.jpg": "71e64c51387674fab034c7475e217de0d9e50c32393cb770cade53fd405c3cb0",
+    "工程记录/Reports/P0.1/realtime.txt": "a5a261253b13280a4606f3d7da7918d86e8e417d0787ed45adc6cab9fcd22705",
+    "工程记录/Reports/P0.1/Alley.jpg": "969c95cacf7b288abb2ec1bde0cd961db11ac0540ef252eeb6c785eedb098140",
+    "工程记录/Reports/P0.1/routes.txt": "4b94d4e643e9207033c2911e62973a90ace2dd0172d2f75010c264ae6cb22dd1",
+    "工程记录/Reports/Migration/Offer.jpg": "ab1fd0cc45b66eefb3a530bd811ac151f81f3a26b3ab65e7e73ac503e808ab45",
+    "工程记录/Reports/Migration/NewLifeTests.xml": "e386587420844749d218b7047e2c02b2eb833d36213ff99b8265453fef42934d",
+    "工程记录/Reports/Migration/MacSmoke.txt": "d30abef063f19f53c44a00bcb70ed2ad5b72b33c06eb22667a035d74f38de209",
+    "工程记录/Reports/Breakfast/Street.jpg": "427534ed017670ba7c4a5020fea29a2db5ff2a82d50d63aaede89e8d7738d532",
+    "工程记录/Reports/Breakfast/Offer.jpg": "ab1fd0cc45b66eefb3a530bd811ac151f81f3a26b3ab65e7e73ac503e808ab45",
+    "工程记录/Reports/Breakfast/NewLifeTests.xml": "eb58676c6d70bba7e51a7de322e3a3dc46ebd24ff21521af29608e58763f53e2",
+    "工程记录/Reports/Breakfast/Receipt.jpg": "d7509ddabbcc992deedb081bae5a0023e41775ba94f4dda7233b3b15abeda9bb",
+    "Nanchuan/01-room.png": "78f28ae990a24341d481b0489db4c994a02018d59f47dba605244412f47b633e",
+    "Nanchuan/05-flea.png": "d5a6ca7f6ac2d4bdb3690367522738a2c81c71fc87bc28a8cf7cfa99f0b2f202",
+    "Nanchuan/03-market.png": "747a9456feb38a64d4b80eff1dac2de265308a77427b586afd073f416d46b6d3",
+    "Nanchuan/Overview.jpg": "e1f3a0a32e0db552c26c7dbe325e7300a607c57ac9725902139faed56dca121a",
+    "Nanchuan/04-cbd.png": "86ace13ab122d9494e2a2d15f15072162d5d405ac2bb2b88bca185af3f595e0c",
+    "Nanchuan/06-night.png": "76aa7d75728f2cbf33b53b8afc1b4ead2d0a11c89275fc9875aaf20fe577fed4",
+    "Nanchuan/02-town.png": "db5156fda544a52a7163da1ce09ebf9a26e973a310788d3fe816a84eb7080a8a"
+  }
+}

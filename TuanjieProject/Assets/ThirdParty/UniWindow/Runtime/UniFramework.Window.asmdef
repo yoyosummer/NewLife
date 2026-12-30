@@ -1,0 +1,8 @@
+{
+  "name": "UniFramework.Window",
+  "references": [
+    "UniTask",
+    "YooAsset",
+    "UnityEngine.UI"
+  ]
+}

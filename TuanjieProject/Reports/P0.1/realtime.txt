@@ -1,0 +1,4 @@
+Home - breakfast / WASD  12.167s
+Home - breakfast / Click  10.000s
+Breakfast - shop / crossing  6.767s
+Shop - east alley - home / switch  28.600s

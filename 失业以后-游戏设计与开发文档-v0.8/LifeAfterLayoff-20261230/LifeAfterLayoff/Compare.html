@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失业以后 · 街角早餐铺</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#162123;color:#faf3e6;font:16px "Microsoft YaHei",sans-serif}
+main{width:min(95vw,149vh,1800px);margin:3vh auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(18px,2vw,28px);margin:0}small{font-size:14px;color:#c3ceca;font-weight:400}
+select,button{padding:9px 14px;border:1px solid #54615d;border-radius:8px;color:#fff4d9;background:#263739;font:inherit;cursor:pointer}
+button{color:#ffd579}
+figure{margin:18px 0;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:10px;--cut:50%}
+figure img,input{position:absolute;width:100%;height:100%;margin:0;inset:0}
+#left{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+i{position:absolute;left:var(--cut);height:100%;width:2px;background:#ffe0a2;box-shadow:0 0 4px #0006;pointer-events:none}
+i:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:#ffdb8d;color:#213234;width:34px;height:34px;border-radius:50%;text-align:center;line-height:34px;font:700 22px/34px sans-serif}
+input{cursor:ew-resize;opacity:0;touch-action:none}figure:focus-within{outline:2px solid #ffd579}
+footer{color:#b4c3bf;font-size:14px}a{color:#ffda90;text-decoration:none}
+</style>
+<main><header><h1>失业以后　<small>街角早餐铺 · 美术对比</small></h1>
+<div><select aria-label="左侧画风" id="a"></select> <button id="swap">交换</button> <select aria-label="右侧画风" id="b"></select></div></header>
+<figure><img id="right" alt="右图"><img id="left" alt="左图"><i></i><input id="line" type="range" min="0" max="100" step="0.1" value="50" aria-label="拖动对比两种画风"></figure>
+<footer><a id="openL">打开左图 ↗</a><span>左右拖动对比画风 · 双击居中</span><a id="openR">打开右图 ↗</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),a=$('#a'),b=$('#b'),line=$('#line');
+for(const s of [a,b]) for(const [k,v] of Object.entries({'A-Pixel':'A　精致像素','B-Ink':'B　手绘卡通','C-Miniature':'C　微缩模型','D-Urban':'D　写实插画'})) s.add(new Option(v,k+'.png'));
+a.selectedIndex=1;b.selectedIndex=2;
+function update(){
+ $('#left').src=$('#openL').href=a.value;
+ $('#right').src=$('#openR').href=b.value;
+}
+a.onchange=b.onchange=update;
+$('#swap').onclick=()=>{[a.value,b.value]=[b.value,a.value];update()};
+line.oninput=()=>$('figure').style.setProperty('--cut',line.value+'%');
+line.ondblclick=()=>{line.value=50;line.oninput()};update()
+</script></html>

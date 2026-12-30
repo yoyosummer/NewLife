@@ -1,0 +1,11 @@
+{
+    "FileVersion": "1.0.0",
+    "PackageName": "NewLife",
+    "PackageVersion": "20261229133428593",
+    "Wrappers": [
+        {
+            "BundleGUID": "45856d1f22f3f92f82c73756bac2645e",
+            "FileName": "45856d1f22f3f92f82c73756bac2645e.bundle"
+        }
+    ]
+}

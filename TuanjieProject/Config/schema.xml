@@ -1,0 +1,8 @@
+<module name="">
+    <bean name="BreakfastItem">
+        <var name="id" type="int"/>
+        <var name="price" type="int"/>
+        <var name="startingCash" type="int"/>
+    </bean>
+    <table name="TbBreakfast" value="BreakfastItem" index="id" input="breakfast.csv"/>
+</module>

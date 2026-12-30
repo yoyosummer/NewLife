@@ -1,0 +1,3 @@
+##var,id,price,startingCash
+##type,int,int,int
+,1,2,20

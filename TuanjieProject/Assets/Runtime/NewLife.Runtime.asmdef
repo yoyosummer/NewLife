@@ -1,0 +1,12 @@
+{
+  "name": "NewLife.Runtime",
+  "references": [
+    "UnityEngine.UI",
+    "Luban.Runtime",
+    "YooAsset",
+    "UniFramework.Window",
+    "UniTask",
+    "Coffee.UIParticle"
+  ],
+  "rootNamespace": "NewLife"
+}

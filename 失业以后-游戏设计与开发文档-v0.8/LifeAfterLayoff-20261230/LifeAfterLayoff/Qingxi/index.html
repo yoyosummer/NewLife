@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青溪镇 · 田园生活 | 失业以后</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 3vw 4rem;max-width:1800px;background:#f8f4e9;color:#234a3c;font:16px/1.6 "Microsoft YaHei",sans-serif}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{position:sticky;top:0;padding:16px 0;background:#f8f4e9f5;z-index:1}
+h1{font-size:clamp(20px,2.1vw,34px);margin:0}button,footer a{cursor:pointer;background:transparent;color:inherit;font:inherit;border:1px solid #bbc3b3;border-radius:28px;padding:7px 18px}
+button[aria-pressed=true],button:hover,footer a{color:white;background:#234a3c}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:26px}
+a{color:inherit;text-decoration:none}a:hover span{text-decoration:underline}img{width:100%;height:auto;display:block}span{display:block;font-weight:bold;margin:8px 0}
+dialog{background:#14231f;border:0;color:white;width:min(99vw,1800px);padding:10px;max-width:100%;max-height:100vh}
+dialog::backdrop{background:#0b100eed}dialog img{object-fit:contain;max-height:80vh}footer{margin-top:10px;justify-content:center}footer button,footer a{font-size:14px;padding:5px 12px}
+</style>
+<header><h1>青溪镇 · 田园生活</h1><nav><button id="clean" aria-pressed="true">纯场景</button><button id="ui" aria-pressed="false">游戏界面</button></nav></header>
+<main>
+<a href="01-Courtyard-clean.png" data-clean="01-Courtyard-clean.png" data-ui="01-Courtyard.png"><img src="01-Courtyard-clean.png" alt="午后小院" width="1920" height="1080"><span>01　午后小院</span></a>
+<a href="02-Riverside-clean.png" data-clean="02-Riverside-clean.png" data-ui="02-Riverside.png"><img src="02-Riverside-clean.png" alt="好友垂钓" width="1920" height="1080"><span>02　好友垂钓</span></a>
+<a href="03-RiceField-clean.png" data-clean="03-RiceField-clean.png" data-ui="03-RiceField.png"><img src="03-RiceField-clean.png" alt="金秋稻田" width="1920" height="1080"><span>03　金秋稻田</span></a>
+<a href="04-Orchard-clean.png" data-clean="04-Orchard-clean.png" data-ui="04-Orchard.png"><img src="04-Orchard-clean.png" alt="橘园采摘" width="1920" height="1080"><span>04　橘园采摘</span></a>
+<a href="05-Coop-clean.png" data-clean="05-Coop-clean.png" data-ui="05-Coop.png"><img src="05-Coop-clean.png" alt="鸡舍与池塘" width="1920" height="1080"><span>05　鸡舍与池塘</span></a>
+<a href="06-Bamboo-clean.png" data-clean="06-Bamboo-clean.png" data-ui="06-Bamboo.png"><img src="06-Bamboo-clean.png" alt="竹林小径" width="1920" height="1080"><span>06　竹林小径</span></a>
+<a href="07-Lakeside-clean.png" data-clean="07-Lakeside-clean.png" data-ui="07-Lakeside.png"><img src="07-Lakeside-clean.png" alt="湖畔露营" width="1920" height="1080"><span>07　湖畔露营</span></a>
+<a href="08-Square-clean.png" data-clean="08-Square-clean.png" data-ui="08-Square.png"><img src="08-Square-clean.png" alt="村口棋局" width="1920" height="1080"><span>08　村口棋局</span></a>
+<a href="09-Market-clean.png" data-clean="09-Market-clean.png" data-ui="09-Market.png"><img src="09-Market-clean.png" alt="早市赶集" width="1920" height="1080"><span>09　早市赶集</span></a>
+<a href="10-Teahouse-clean.png" data-clean="10-Teahouse-clean.png" data-ui="10-Teahouse.png"><img src="10-Teahouse-clean.png" alt="早点与茶馆" width="1920" height="1080"><span>10　早点与茶馆</span></a>
+<a href="11-Express-clean.png" data-clean="11-Express-clean.png" data-ui="11-Express.png"><img src="11-Express-clean.png" alt="快递站与加工厂" width="1920" height="1080"><span>11　快递站与加工厂</span></a>
+<a href="12-BusStop-clean.png" data-clean="12-BusStop-clean.png" data-ui="12-BusStop.png"><img src="12-BusStop-clean.png" alt="返城班车" width="1920" height="1080"><span>12　返城班车</span></a>
+<a href="13-Kitchen-clean.png" data-clean="13-Kitchen-clean.png" data-ui="13-Kitchen.png"><img src="13-Kitchen-clean.png" alt="家常午饭" width="1920" height="1080"><span>13　家常午饭</span></a>
+<a href="14-Barbecue-clean.png" data-clean="14-Barbecue-clean.png" data-ui="14-Barbecue.png"><img src="14-Barbecue-clean.png" alt="夏夜烧烤" width="1920" height="1080"><span>14　夏夜烧烤</span></a>
+</main>
+<dialog><img id="large" alt=""><footer><b></b><button id="prev">上一张</button><button id="switch">看界面</button><button id="next">下一张</button><a target="_blank">打开原图</a><button id="close">关闭</button></footer></dialog>
+<script>
+const $=s=>document.querySelector(s), cards=[...document.querySelectorAll('main a')], box=$('dialog');
+let mode='clean', i=0;
+function show(n){
+ i=(n+cards.length)%cards.length;
+ const card=cards[i];
+ $('#large').src=$('footer a').href=card.dataset[mode];
+ $('#large').alt=card.querySelector('img').alt;
+ $('footer b').textContent=card.textContent;
+ $('#switch').textContent=mode==='clean'?'看界面':'看纯场景';
+}
+function setMode(m){
+ mode=m;
+ for(const id of ['clean','ui']) $('#'+id).setAttribute('aria-pressed',String(m===id));
+ for(const card of cards) card.querySelector('img').src=card.href=card.dataset[m];
+ if(box.open) show(i);
+}
+cards.forEach((card,j)=>card.onclick=e=>{e.preventDefault();show(j);box.showModal()});
+$('#ui').onclick=()=>setMode('ui');$('#clean').onclick=()=>setMode('clean');
+$('#switch').onclick=()=>setMode(mode==='ui'?'clean':'ui');
+$('#close').onclick=()=>box.close();$('#prev').onclick=()=>show(i-1);$('#next').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{if(box.open&&['ArrowRight','ArrowLeft'].includes(e.key))show(i+(e.key==='ArrowRight'?1:-1))});
+</script></html>
