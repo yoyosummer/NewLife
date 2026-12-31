@@ -2,6 +2,28 @@
 
 在团结 Hub 选择本目录，打开 [南川场景](Assets/Scenes/Nanchuan.unity)，点击 ▶ Play 后点一下 Game 视图。编辑状态只显示相机与方向光。进入 Play 后，`NanchuanWalk` 在场景加载时创建街区、可行走区域和黄外套角色。退出 Play 即清理。
 
+## 南川路雨街 · C4 三维场景
+
+团结编辑器选 **NewLife → Art → 打开南川路雨街** 或打开 [RainStreet.unity](Assets/Scenes/RainStreet.unity)。编辑状态可查看各组网格和递伞摆位，按 Play 进入独立雨天步行模式。默认构建和 Nanchuan 场景保持清晨流程。
+
+**C4 新版主角**　[Mac 试玩](Builds/C4Hero/NewLifeRain.app) · [新旧画面对照](Reports/C4Hero/对比.html) · [走跑和递伞预览](Reports/C4Hero/Street.mp4) · [制作与验证记录](Reports/C4Hero/README.md)
+
+[原雨街试玩包](Builds/RainStreet/NewLifeRain.app) · [步行](Reports/RainStreet/Walk.jpg) · [递伞](Reports/RainStreet/Sale.jpg) · [近景](Reports/RainStreet/Near.jpg) · [远景](Reports/RainStreet/Far.jpg) · [测试记录](Reports/RainStreet/NewLifeTests.xml)
+
+| 操作 | 效果 |
+|---|---|
+| WASD 或左键点地面 | 在早餐店至站棚之间移动，Shift 加速，右键或 Esc 停止寻路 |
+| 滚轮 | 固定朝向连续缩放 |
+| Tab | 暂停走动，显示 C4 摆摊与递伞姿势，再按返回原位 |
+| R | 回到初始位置和默认镜头 |
+| T | 开关空中雨丝，保留湿地和涟漪 |
+
+步行时使用新版 C4Hero 和 StreetNavigation。Tab 预览复用新版主角预制体，右手对准折伞。顾客、车辆和折伞保留 Blender 第 14 帧静态造型。雨丝和地面水圈由 URP 着色器实时计算。场景暂不接入存档、现金、早餐交互或卖伞交易。
+
+[源工程](../南川路-美术预览/雨街-C4/南川路-雨天卖伞.blend) 已转成 [RainStreet.ncm](Assets/Art/Rain/RainStreet.ncm)，包含 8 组网格和内嵌店招图集。单独打开团结工程无需安装 Blender。使用 Python 3.11、bpy 4.5.3、NumPy 1.26.4 和 Pillow 11.3.0 执行 `python3 Tools/Rain/export.py` 可重新导出。保持对象名称与层级，修改街道位置后需一起校准 RainStreet.Footprints。主镜头沿用 Blender 的 27° 朝向、18.5° 俯角和 15.2 米画宽。
+
+在 **NewLife → Art → 构建雨街试玩版 (macOS)** 可单独打包到 Builds/RainStreet。在 EditMode 运行 NewLife.EditorTests，命令行加 `-rainCapture` 可在 Shots 生成四张实测图。
+
 ## 南川路清晨 · 实时美术试玩
 
 [打开 Mac 试玩版](Builds/Morning/NewLife.app)　·　[店前实测](Reports/Morning/Street.jpg)　·　[回家路线](Reports/Morning/Walk.mp4)　·　[测试报告](Reports/Morning/NewLifeTests.xml)

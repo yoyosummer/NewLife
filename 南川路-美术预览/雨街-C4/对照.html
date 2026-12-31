@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南川路 · 雨天卖伞</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131e22;color:#ffefdb;font:15px/1.6 system-ui,sans-serif}main{max-width:1740px;margin:auto;padding:2vw 3vw}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between;margin:12px 0}h1{font:600 clamp(20px,2.1vw,34px) serif;margin:0}button,a{color:inherit;font:inherit;text-decoration:none;padding:.4em .9em;background:none;border:1px solid #435455;border-radius:5px;cursor:pointer}button[aria-pressed=true],button:hover,a:hover{color:#15242a;background:#ebc690}figure{position:relative;width:100%;margin:18px 0;--x:40%;aspect-ratio:1672/940;overflow:hidden}figure>*{position:absolute;inset:0;width:100%;height:100%;margin:0}#left{clip-path:inset(0 calc(100% - var(--x)) 0 0)}i{left:var(--x);width:2px;background:white;box-shadow:0 0 5px #0009}i:before{content:"↔";position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);font:21px/36px system-ui;text-align:center;width:36px;background:#fff;color:#203030;border-radius:50%}input{opacity:0;cursor:ew-resize}figure:focus-within{outline:1px solid #ebc690}small{color:#b0c1c0;font-size:14px}
+</style>
+<main><header><h1>南川路 · 雨天卖伞</h1><nav><button aria-pressed="true">C4 设计图</button><button aria-pressed="false">Ink 原试渲染</button></nav></header>
+<figure><img src="final.png" alt="本次还原"><img id="left" src="../../失业以后-游戏设计与开发文档-v0.8/clipboard.png" alt="对照图"><i></i><input aria-label="左右拖动对比原图与本次还原" type="range" value="40" min="0" max="100" step="0.1"></figure>
+<footer><small>左侧为所选参考，右侧为本次渲染。拖动滑杆或按方向键查看细节。</small><nav><a href="final.png">全景 · 14 帧</a><a href="detail.png">特写 · 14 帧</a><a href="back.png">回望 · 45 帧</a></nav></footer></main>
+<script>
+const frame=document.querySelector('figure'),range=document.querySelector('input'),ref=document.querySelector('#left'),buttons=document.querySelectorAll('button'),first=ref.src;
+range.oninput=()=>frame.style.setProperty('--x',range.value+'%');
+buttons.forEach((b,i)=>b.onclick=()=>{ref.src=i?'Ink-原试渲染.png':first;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))})
+</script></html>

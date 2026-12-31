@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>失业以后 · C4 场景对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#141d1f;color:#f7edd6;font:15px/1.5 system-ui,"PingFang SC",sans-serif}
+main{width:min(96%,1600px);margin:auto;padding:16px 0 30px}
+header,nav,.row,.tools,.title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:.08em}h2{font-size:19px;font-weight:600}
+b,.num{color:#f5bc5f;font-variant-numeric:tabular-nums}
+button,a{border:1px solid #435052;border-radius:7px;background:#202b2e;color:inherit;font:inherit;padding:6px 12px;cursor:pointer;text-decoration:none}
+button:hover,a:hover{background:#354446}
+button[aria-pressed=true]{background:#f2c172;color:#211f1a;border-color:#f2c172}
+[hidden]{display:none!important}
+.stage{width:min(100%,132vh);margin:14px auto 0}
+figure{position:relative;width:100%;margin:0;aspect-ratio:1672/941;overflow:hidden;border-radius:9px;container-type:inline-size;background:#0f1617}
+#art{width:100%;height:100%;display:block;object-fit:contain}
+#hud{font:600 1.85cqw/1.2 system-ui,sans-serif;color:#fff2d6;pointer-events:none;text-shadow:0 .08em .1em #151b1ec9}
+#hud>div{position:absolute;background:#1b2022df;border:1px solid #ffe4ae99;border-radius:1.15cqw;padding:.49cqw 1.3cqw;top:1.35%}
+#clock{left:1%;display:flex;align-items:center;gap:1.2cqw;letter-spacing:.05em}
+#sky{width:2.45cqw;height:2.3cqw;fill:none;stroke:currentColor;stroke-width:1.7}
+#money{right:1%;text-align:right}
+#bill{display:block;font-size:1.28cqw;margin-top:.24cqw}
+#bill:empty{display:none}
+#hud #action{top:auto;bottom:6%;left:50%;transform:translateX(-50%);border-radius:.7cqw;padding:.48cqw .92cqw;font-size:1.34cqw;border:0;box-shadow:0 .1cqw .35cqw #0005}
+kbd{display:inline-block;padding:.06em .35em;background:#fac561;color:#252426;text-shadow:none;border-radius:.3cqw;font:700 1.2cqw system-ui;margin-right:.6cqw}
+.row{padding:12px 0}.row p{color:#b9c8c6;font-size:14px;margin-top:3px}
+nav{padding:10px 0;border-top:1px solid #334043}
+#thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(174px,1fr));gap:12px}
+#thumbs button{text-align:left;padding:0 0 7px;overflow:hidden;font-size:14px}
+#thumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:6px}
+#thumbs span{margin:0 8px;opacity:.74}
+small{color:#91a6a8}footer{margin-top:18px}
+@media(max-width:730px){main{width:96%;padding-top:8px}h1{font-size:18px}h2{font-size:16px}button,a{font-size:13px;padding:5px 8px}#thumbs{grid-template-columns:repeat(2,1fr)}.tools,nav{gap:6px}}
+</style>
+<main>
+<header><div class="title"><h1>失业以后</h1><b>C4</b>场景图集</div>
+<div class="tools"><button id="before">查看旧图</button><button id="toggle">游戏界面</button><a id="full" target="_blank" rel="noopener">打开原尺寸</a></div></header>
+<div class="stage">
+<figure><img id="art" alt=""><div id="hud" hidden>
+<div id="clock"><svg id="sky" viewBox="0 0 24 24"><path id="symbol"/></svg><span id="time"></span></div>
+<div id="money"><span id="cash"></span><span id="bill"></span></div>
+<div id="action"><kbd>E</kbd><span id="verb"></span></div>
+</div></figure>
+<div class="row"><div><div class="title"><span class="num" id="count"></span><h2 id="name"></h2></div><p id="note"></p></div>
+<div class="tools"><button id="prev" aria-label="上一张">← 上一张</button><button id="next" aria-label="下一张">下一张 →</button></div></div>
+</div>
+<nav aria-label="分组"></nav><div id="thumbs"></div>
+<footer><small>左右键切换画面　·　H 切换界面　·　V 对照旧图　·　界面数字为示例。雨天原图保留原有界面。南川与青溪为场景参考，不扩展第一期范围。</small></footer>
+</main>
+<script>
+const scenes=[
+ {
+  "id": "01",
+  "name": "晴晨递早餐",
+  "day": "周一",
+  "time": "08:00",
+  "cash": 90,
+  "bill": "房租还差 ¥110",
+  "act": "",
+  "weather": "晴",
+  "old": "C2-C3-Morning.png",
+  "caption": "早班还没结束，阿婆还没结工钱。"
+ },
+ {
+  "id": "02",
+  "name": "雨天卖伞",
+  "day": "周二",
+  "time": "18:00",
+  "cash": 156,
+  "bill": "房租还差 ¥44",
+  "act": "",
+  "weather": "雨",
+  "old": "",
+  "caption": "第 02 章原图。第一拨卖出四把，箱里还剩六把。"
+ },
+ {
+  "id": "04",
+  "name": "出租屋",
+  "day": "周一",
+  "time": "07:30",
+  "cash": 90,
+  "bill": "房租还差 ¥110",
+  "act": "关闹钟",
+  "weather": "晴",
+  "old": "Nanchuan/01-room.png"
+ },
+ {
+  "id": "11",
+  "name": "好友垂钓",
+  "day": "周六",
+  "time": "17:10",
+  "cash": 2680,
+  "bill": "",
+  "act": "收竿",
+  "weather": "晴",
+  "old": "LifeAfterLayoff-20261230/LifeAfterLayoff/Qingxi/02-Riverside.png"
+ },
+ {
+  "id": "12",
+  "name": "金秋稻田",
+  "day": "周六",
+  "time": "15:00",
+  "cash": 2680,
+  "bill": "",
+  "act": "收割",
+  "weather": "晴",
+  "old": "LifeAfterLayoff-20261230/LifeAfterLayoff/Qingxi/03-RiceField.png"
+ },
+ {
+  "id": "13",
+  "name": "橘园采摘",
+  "day": "周六",
+  "time": "10:30",
+  "cash": 2680,
+  "bill": "",
+  "act": "摘橘子",
+  "weather": "晴",
+  "old": "LifeAfterLayoff-20261230/LifeAfterLayoff/Qingxi/04-Orchard.png"
+ },
+ {
+  "id": "14",
+  "name": "鸡舍与池塘",
+  "day": "周六",
+  "time": "08:10",
+  "cash": 2680,
+  "bill": "",
+  "act": "喂鸡",
+  "weather": "晴",
+  "old": "LifeAfterLayoff-20261230/LifeAfterLayoff/Qingxi/05-Coop.png"
+ },
+ {
+  "id": "15",
+  "name": "竹林小径",
+  "day": "周六",
+  "time": "14:40",
+  "cash": 2680,
+  "bill": "",
+  "act": "",
+  "weather": "晴",
+  "old": "LifeAfterLayoff-20261230/LifeAfterLayoff/Qingxi/06-Bamboo.png"
+ },
+ {
+  "id": "16",
+  "name": "湖畔露营",
+  "day": "周六",
+  "time": "19:30",
+  "cash": 2680,
+  "bill": "",
+  "act": "坐下",
+  "weather": "夜",
+  "old": "LifeAfterLayoff-20261230/LifeAfterLayoff/Qingxi/07-Lakeside.png"
+ }
+]
+const $=id=>document.getElementById(id)
+const src=s=>s.id==='02'?'../clipboard.png':s.id+'.png'
+const groups=['南川路三天','南川市','青溪镇','早餐铺双机位']
+const group=s=>+s.id<=3?0:+s.id<=9?1:+s.id<=23?2:3
+const icons={'晴':'M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0','夜':'M20 15A9 9 0 0 1 9 3a9.5 9.5 0 1 0 11 12Z'}
+let i=0,old=false,ui=true
+function button(label,active,cb){const el=document.createElement('button');el.textContent=label;el.setAttribute('aria-pressed',active);el.onclick=cb;return el}
+function go(s){if(location.hash==='#'+s.id)render();else location.hash=s.id}
+function render(){
+ const s=scenes[i],g=group(s),ref=s.id==='02'
+ const path=old?'../'+s.old:src(s)
+ $('art').src=$('full').href=path;$('art').alt=s.name
+ $('hud').hidden=old||!ui||ref
+ $('before').hidden=!s.old;$('before').textContent=old?'返回新版':'查看旧图';$('before').setAttribute('aria-pressed',old)
+ $('toggle').hidden=ref||old;$('toggle').setAttribute('aria-pressed',ui)
+ $('symbol').setAttribute('d',icons[s.weather]||'')
+ $('time').textContent=s.day+'  '+s.time;$('cash').textContent='¥ '+s.cash.toLocaleString('zh-CN');$('bill').textContent=s.bill
+ $('action').hidden=!s.act;$('verb').textContent=s.act
+ $('name').textContent=s.name+(old?' · 旧图':ref?' · C4 原图':'')
+ $('count').textContent=s.id
+ $('note').textContent=old?'旧版仅供空间与构图对照。':s.caption||('场景参考　·　'+s.day+' '+s.time+(s.act?'　·　'+s.act:''))
+ const nav=document.querySelector('nav');nav.replaceChildren();$('thumbs').replaceChildren()
+ groups.forEach((name,j)=>{const subset=scenes.filter(x=>group(x)===j);if(subset.length)nav.append(button(name+'  '+subset.length,j===g,()=>go(subset[0])))})
+ scenes.filter(x=>group(x)===g).forEach(x=>{
+ let el=button('',s===x,()=>go(x));let img=new Image();img.alt='';img.loading='lazy';img.src=src(x)
+ let num=document.createElement('span');num.textContent=x.id;el.append(img,num,x.name);$('thumbs').append(el)})
+}
+function route(){i=Math.max(0,scenes.findIndex(s=>s.id===location.hash.slice(1)));old=false;render()}
+function move(d){go(scenes[(i+d+scenes.length)%scenes.length])}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1)
+$('before').onclick=()=>{if(scenes[i].old){old=!old;render()}}
+$('toggle').onclick=()=>{ui=!ui;render()}
+window.onhashchange=route
+window.onkeydown=e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)
+ if(e.key.toLowerCase()==='v')$('before').click()
+ if(e.key.toLowerCase()==='h'&&!$('toggle').hidden)$('toggle').click()}
+route()
+</script>
+</html>

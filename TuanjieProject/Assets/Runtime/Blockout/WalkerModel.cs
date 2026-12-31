@@ -11,9 +11,9 @@ namespace NewLife.Blockout
         readonly Transform body, halo;
         readonly Animator animator;
 
-        public WalkerModel(Transform root,Material material)
+        public WalkerModel(Transform root,Material material,string resource="Protagonist")
         {
-            var prefab=Resources.Load<GameObject>("Protagonist");
+            var prefab=Resources.Load<GameObject>(resource);
             var figure=Object.Instantiate(prefab,root,false);
             figure.name="黄外套";
             body=figure.transform;

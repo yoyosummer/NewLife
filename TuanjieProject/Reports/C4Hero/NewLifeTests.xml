@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="15" result="Passed" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-31 13:45:47Z" end-time="2026-12-31 13:45:48Z" duration="1.170506">
+  <test-suite type="TestSuite" id="1000" name="失业以后" fullname="失业以后" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-31 13:45:47Z" end-time="2026-12-31 13:45:48Z" duration="1.170506" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1023" name="NewLife.EditorTests.dll" fullname="/private/tmp/NewLifeC4Review.bsAx4ZrG/Library/ScriptAssemblies/NewLife.EditorTests.dll" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-31 13:45:48Z" end-time="2026-12-31 13:45:48Z" duration="0.743159" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="63514" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1024" name="NewLife" fullname="NewLife" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-31 13:45:48Z" end-time="2026-12-31 13:45:48Z" duration="0.742520" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1025" name="Tests" fullname="NewLife.Tests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-31 13:45:48Z" end-time="2026-12-31 13:45:48Z" duration="0.742071" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="BreakfastTests" fullname="NewLife.Tests.BreakfastTests" classname="NewLife.Tests.BreakfastTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-31 13:45:48Z" end-time="2026-12-31 13:45:48Z" duration="0.006131" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1003" name="PaymentAndEatingCommitOnlyOnce" fullname="NewLife.Tests.BreakfastTests.PaymentAndEatingCommitOnlyOnce" methodname="PaymentAndEatingCommitOnlyOnce" classname="NewLife.Tests.BreakfastTests" runstate="Runnable" seed="103904463" result="Passed" start-time="2026-12-31 13:45:23Z" end-time="2026-12-31 13:45:23Z" duration="0.011757" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1002" name="QuoteAndNoticeAreOptional" fullname="NewLife.Tests.BreakfastTests.QuoteAndNoticeAreOptional" methodname="QuoteAndNoticeAreOptional" classname="NewLife.Tests.BreakfastTests" runstate="Runnable" seed="55398437" result="Passed" start-time="2026-12-31 13:45:23Z" end-time="2026-12-31 13:45:23Z" duration="0.000335" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1004" name="TwoVisitsWithAndWithoutPayment" fullname="NewLife.Tests.BreakfastTests.TwoVisitsWithAndWithoutPayment" methodname="TwoVisitsWithAndWithoutPayment" classname="NewLife.Tests.BreakfastTests" runstate="Runnable" seed="284656290" result="Passed" start-time="2026-12-31 13:45:23Z" end-time="2026-12-31 13:45:26Z" duration="3.281210" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[[Nanchuan] Surface built in 20 ms
+UniWindow destroy all !
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1005" name="C4HeroTests" fullname="NewLife.Tests.C4HeroTests" classname="NewLife.Tests.C4HeroTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-31 13:45:48Z" end-time="2026-12-31 13:45:48Z" duration="0.000266" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1006" name="CheckRainHero" fullname="NewLife.Tests.C4HeroTests.CheckRainHero" methodname="CheckRainHero" classname="NewLife.Tests.C4HeroTests" runstate="Runnable" seed="1014318349" result="Passed" start-time="2026-12-31 13:45:26Z" end-time="2026-12-31 13:45:37Z" duration="10.349307" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[C4Sample Idle bottom=0.0303 top=1.7402 projected=212.98
+C4Visible 226 px, top=479, bottom=704
+C4Grip (0.76, 1.16, 1.21)
+C4Sample Walk bottom=0.0406 top=1.7142 projected=209.96
+C4Sample Run bottom=0.0304 top=1.6166 projected=201.17
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1015" name="GridMapTests" fullname="NewLife.Tests.GridMapTests" classname="NewLife.Tests.GridMapTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-31 13:45:48Z" end-time="2026-12-31 13:45:48Z" duration="0.000565" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1017" name="CannotDuplicateAnItemOrOverlapAnother" fullname="NewLife.Tests.GridMapTests.CannotDuplicateAnItemOrOverlapAnother" methodname="CannotDuplicateAnItemOrOverlapAnother" classname="NewLife.Tests.GridMapTests" runstate="Runnable" seed="1916384144" result="Passed" start-time="2026-12-31 13:45:37Z" end-time="2026-12-31 13:45:37Z" duration="0.002281" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1019" name="FailedMovePreservesOriginalFootprint" fullname="NewLife.Tests.GridMapTests.FailedMovePreservesOriginalFootprint" methodname="FailedMovePreservesOriginalFootprint" classname="NewLife.Tests.GridMapTests" runstate="Runnable" seed="1411087861" result="Passed" start-time="2026-12-31 13:45:37Z" end-time="2026-12-31 13:45:37Z" duration="0.000654" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1018" name="MoveCanReuseItsOwnCells" fullname="NewLife.Tests.GridMapTests.MoveCanReuseItsOwnCells" methodname="MoveCanReuseItsOwnCells" classname="NewLife.Tests.GridMapTests" runstate="Runnable" seed="570670239" result="Passed" start-time="2026-12-31 13:45:37Z" end-time="2026-12-31 13:45:37Z" duration="0.000160" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1020" name="PackingUpReleasesSpaceOnlyOnce" fullname="NewLife.Tests.GridMapTests.PackingUpReleasesSpaceOnlyOnce" methodname="PackingUpReleasesSpaceOnlyOnce" classname="NewLife.Tests.GridMapTests" runstate="Runnable" seed="464139412" result="Passed" start-time="2026-12-31 13:45:37Z" end-time="2026-12-31 13:45:37Z" duration="0.000391" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1016" name="RejectsLockedCellsAndOutOfBounds" fullname="NewLife.Tests.GridMapTests.RejectsLockedCellsAndOutOfBounds" methodname="RejectsLockedCellsAndOutOfBounds" classname="NewLife.Tests.GridMapTests" runstate="Runnable" seed="1761447429" result="Passed" start-time="2026-12-31 13:45:37Z" end-time="2026-12-31 13:45:37Z" duration="0.000155" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1007" name="MigrationTests" fullname="NewLife.Tests.MigrationTests" classname="NewLife.Tests.MigrationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-31 13:45:48Z" end-time="2026-12-31 13:45:48Z" duration="0.000292" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1008" name="EventSubscriptionCanBeReleased" fullname="NewLife.Tests.MigrationTests.EventSubscriptionCanBeReleased" methodname="EventSubscriptionCanBeReleased" classname="NewLife.Tests.MigrationTests" runstate="Runnable" seed="1809640567" result="Passed" start-time="2026-12-31 13:45:37Z" end-time="2026-12-31 13:45:37Z" duration="0.002491" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1009" name="OfflineBundleMatchesLubanAndSceneWindow" fullname="NewLife.Tests.MigrationTests.OfflineBundleMatchesLubanAndSceneWindow" methodname="OfflineBundleMatchesLubanAndSceneWindow" classname="NewLife.Tests.MigrationTests" runstate="Runnable" seed="1106497047" result="Passed" start-time="2026-12-31 13:45:37Z" end-time="2026-12-31 13:45:40Z" duration="3.018248" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[[Nanchuan] Surface built in 18 ms
+YooAssets initialize !
+Create resource package : NewLife
+The package NewLife create file system : YooAsset.DefaultBuildinFileSystem
+YooAsset use default settings.
+Search cache files elapsed time 0.0 seconds
+Work threads : 1000, IO threads : 200
+Verify max concurrency : 200
+Verify cache files elapsed time 0.0 seconds
+Package 'NewLife' 'DefaultUnpackFileSystem' cached files count : 0
+Package 'NewLife' buildin catalog files count : 1
+[NewLife] Offline 20261229133428593 breakfast price=2
+Async operaiton DownloadCenterOperation has been abort !
+UniWindow destroy all !
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1021" name="NanchuanStartupTests" fullname="NewLife.Tests.NanchuanStartupTests" classname="NewLife.Tests.NanchuanStartupTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-31 13:45:48Z" end-time="2026-12-31 13:45:48Z" duration="0.000186" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1022" name="EntrySceneLoadsWithOrthographicCameraAndPipeline" fullname="NewLife.Tests.NanchuanStartupTests.EntrySceneLoadsWithOrthographicCameraAndPipeline" methodname="EntrySceneLoadsWithOrthographicCameraAndPipeline" classname="NewLife.Tests.NanchuanStartupTests" runstate="Runnable" seed="993826083" result="Passed" start-time="2026-12-31 13:45:40Z" end-time="2026-12-31 13:45:43Z" duration="3.069195" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[[Nanchuan] Surface built in 23 ms
+UniWindow destroy all !
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1010" name="RainStreetTests" fullname="NewLife.Tests.RainStreetTests" classname="NewLife.Tests.RainStreetTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-31 13:45:48Z" end-time="2026-12-31 13:45:48Z" duration="0.000267" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1011" name="RainAssetsAreSelfContained" fullname="NewLife.Tests.RainStreetTests.RainAssetsAreSelfContained" methodname="RainAssetsAreSelfContained" classname="NewLife.Tests.RainStreetTests" runstate="Runnable" seed="1079192614" result="Passed" start-time="2026-12-31 13:45:43Z" end-time="2026-12-31 13:45:43Z" duration="0.009782" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1012" name="VisitCounterAndShelter" fullname="NewLife.Tests.RainStreetTests.VisitCounterAndShelter" methodname="VisitCounterAndShelter" classname="NewLife.Tests.RainStreetTests" runstate="Runnable" seed="543243354" result="Passed" start-time="2026-12-31 13:45:43Z" end-time="2026-12-31 13:45:46Z" duration="2.967749" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1013" name="StreetTests" fullname="NewLife.Tests.StreetTests" classname="NewLife.Tests.StreetTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-31 13:45:48Z" end-time="2026-12-31 13:45:48Z" duration="0.727360" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1014" name="StreetTraversal" fullname="NewLife.Tests.StreetTests.StreetTraversal" methodname="StreetTraversal" classname="NewLife.Tests.StreetTests" runstate="Runnable" seed="1630201534" result="Passed" start-time="2026-12-31 13:45:46Z" end-time="2026-12-31 13:45:48Z" duration="2.512862" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[[Nanchuan] Surface built in 25 ms
+[Walk] Home - breakfast / WASD  30.49m / 369 ticks / 12.30s / Home - breakfast / Click  25.13m / 302 ticks / 10.07s / Breakfast - shop / crossing  16.84m / 203 ticks / 6.77s / Shop - east alley - home / switch  71.50m / 858 ticks / 28.60s
+UniWindow destroy all !
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

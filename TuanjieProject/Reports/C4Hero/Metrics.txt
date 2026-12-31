@@ -1,0 +1,5 @@
+C4Sample Idle bottom=0.0303 top=1.7402 projected=212.98
+C4Visible 226 px, top=479, bottom=704
+C4Grip (0.76, 1.16, 1.21)
+C4Sample Walk bottom=0.0406 top=1.7142 projected=209.96
+C4Sample Run bottom=0.0304 top=1.6166 projected=201.17
