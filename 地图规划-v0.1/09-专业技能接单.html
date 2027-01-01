@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>专业技能接单 · 今晚还接得下吗？</title>
+<style>
+:root{font:15px/1.58 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#183c37;background:#f6f3eb;--green:#106350;--ink:#163e39;--warm:#9d4828;--muted:#526962;--line:#d7dfd6;--cream:#fffef9;--mint:#e8f2eb;--gold:#ffcf7b}
+*{box-sizing:border-box}body,p,h1,h2,fieldset,figure,blockquote,ul{margin:0}main{max-width:1170px;padding:0 26px 24px;margin:auto}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,input{cursor:pointer;font:inherit;color:inherit;accent-color:var(--green)}button{border-radius:8px;border:1px solid #b6c9bf;background:var(--cream);padding:7px 11px;font-size:14px}button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green);font-weight:650}button:hover{border-color:var(--green)}:focus-visible{outline:3px solid #e59939;outline-offset:3px}
+header,footer,nav,.row,.picks,.legend,.choice,.reading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer,.row,.choice{justify-content:space-between}nav{gap:18px}header{padding:16px 0;font-size:14px}footer{padding-top:16px}small,.hint,footer,.legend{font-size:13px;color:var(--muted)}h1{font-size:clamp(28px,3.2vw,38px);line-height:1.25;margin:7px 0 10px}h2{font-size:20px;line-height:1.35}h1,h2{letter-spacing:.02em}fieldset{border:0;padding:0;min-width:0}legend{font-size:14px;font-weight:650;padding:0;margin:0 0 6px}.eyebrow{letter-spacing:.11em;font-size:13px;font-weight:650}.picks{gap:6px;flex-wrap:nowrap}.picks button{flex:1;white-space:nowrap;padding:6px 4px}b,output,time,.money{font-variant-numeric:tabular-nums}
+.hero{display:grid;grid-template-columns:1.3fr .94fr .96fr;align-items:center;gap:32px;color:#fffdf4;background:#153f3b;border-radius:18px;padding:25px 34px}.hero .eyebrow{color:var(--gold)}.hero p{color:#e2ede8}.hero fieldset{margin-top:18px}.hero .picks button{background:transparent;border:1px solid #82a79a;color:white}.hero button[aria-pressed=true]{background:#fff5d8;color:#214339;border-color:#fff5d8}.hero button:hover{border-color:#ffdda3}.toggle{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:14px;margin-top:10px}.toggle input{margin:0;width:17px;height:17px;accent-color:#f9ce81}
+.menu{background:#fff6dd;color:#26463d;padding:13px 18px 15px;border-radius:5px;box-shadow:0 7px 0 #0c302d;position:relative;width:100%;max-width:305px;justify-self:center}.menu figcaption{border-bottom:1px solid #bdc5a2;padding-bottom:8px;display:flex;align-items:center;justify-content:space-between;font-family:"Songti SC","STSong",serif;font-weight:800;letter-spacing:.14em;font-size:20px}.menu figcaption span{font:600 11px/1.2 system-ui;letter-spacing:.07em;color:#79532e}.menu .line{padding:8px 0;border-bottom:1px dotted #b8bda2;display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:15px;font-weight:600}.line .money{font-size:17px}.line:last-child{border-bottom:0;padding-bottom:2px}.tea{color:#873f16}.tea svg{width:44px;flex:none}.tea .desc{flex-grow:1}.tea small{color:#7e451c;font-size:12px;display:block;font-weight:500}.menu.feature .tea{order:-1;background:#f7e7b3;padding:8px;border:0;border-radius:4px;margin-top:8px}.feature .tea .money{font-size:24px}.feature .tea svg{width:56px}.feature .tea b{font-size:17px}.items{display:flex;flex-direction:column}.response{align-self:center}.response blockquote{font-size:18px;font-weight:600;line-height:1.6;margin:10px 0 18px}.response .tag{font-size:14px;padding:5px 9px;display:inline-block;background:#326358;border-radius:6px;color:#fff4ce;margin-bottom:9px}.response .tag.err{background:#863e25;color:white}.response p{font-size:14px}
+.panel{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:20px 23px;min-width:0}.planner{display:grid;grid-template-columns:minmax(305px,.83fr) minmax(0,1.72fr);gap:15px;margin:16px 0}.settings>p{margin-top:8px}.settings fieldset{margin-top:15px}.settings .hint{margin-top:6px}.note{background:var(--mint);padding:12px 14px;border-radius:9px;color:#1d5346;font-size:14px;margin-top:15px}.note.warn{background:#fbebdc;color:#8f3d18}.legend{gap:15px;margin:6px 0 12px}.legend span{display:inline-flex;gap:5px;align-items:center}.legend i{display:inline-block;width:12px;height:9px;border-radius:2px}.base{background:#69847d}.print{background:#14725a}.proof{background:#c8862c}
+#plans{display:grid;gap:8px}.plan{width:100%;display:block;text-align:left;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:var(--cream);padding:10px 14px;font-weight:400}.plan[aria-pressed=true]{color:var(--ink);background:#eff6ee;border-color:#578e79;box-shadow:inset 3px 0 var(--green);font-weight:400}.plan:hover{border-color:#578e79}.plan.blocked{border-style:dashed}.plan.blocked[aria-pressed=true]{background:#fff1e5;border-color:var(--warm);box-shadow:inset 3px 0 var(--warm)}.choice{gap:4px 10px}.choice strong{font-size:16px}.amount{font-size:17px;color:var(--green);font-weight:650}.blocked .amount,.negative{color:var(--warm)}.track{display:flex;width:100%;height:7px;border-radius:4px;background:#e5eae2;margin:7px 0;overflow:hidden}.track i{height:100%;border-right:1px solid white}.track i:last-child{border-right:0}.blocked .proof{background:repeating-linear-gradient(115deg,#b75530 0 6px,#f4c5a7 6px 9px)}.plan .hint{display:block}.result{padding:15px 0 0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f5f3e9;border-radius:10px;overflow:hidden}.stats div{padding:9px 12px;border-right:1px solid var(--line)}.stats div:last-child{border:0;background:#e3f0e5}.stats b{font-size:21px;display:block;line-height:1.35}.result p{font-size:14px;margin-top:8px}.result .note{margin:0}.license{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}.license .eyebrow{color:var(--warm);margin-bottom:5px}.license p{margin-top:7px}.licCalc{border-radius:10px;background:#f3f0e4;padding:15px 18px}.licCalc label,.licCalc output{font-weight:650}.licCalc input{display:block;width:100%;margin:12px 0}.reading{justify-content:space-between;gap:4px;color:#195245;font-size:14px}.reading b{font-size:17px}#compare{font-size:14px;margin-top:6px}
+@media(max-width:970px){.hero{gap:20px;padding:22px;grid-template-columns:1.25fr 1fr}.response{grid-column:1/-1;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap}.response blockquote{font-size:16px;margin:0}.response .tag{margin:0}.planner{grid-template-columns:minmax(280px,.9fr) minmax(0,1.45fr)}.panel{padding:17px}.picks button{font-size:13px}.stats div{padding:10px 7px}.stats b{font-size:18px}.plan{padding:10px}.choice strong,.amount{font-size:15px}}
+@media(max-width:760px){main{max-width:630px;padding:0 14px 18px}.planner,.license{grid-template-columns:1fr;gap:12px}.hero{padding:18px;gap:17px}.planner{margin:12px 0}.panel{padding:16px}.row{gap:6px}header{padding:12px 0}nav{gap:14px}.hero fieldset{margin-top:12px}.stats div{padding:9px 11px}}
+@media(max-width:570px){.hero{grid-template-columns:1fr;gap:16px}.menu{max-width:310px}.response{display:block}.response blockquote{margin:3px 0 9px}.response .tag{margin-bottom:6px}.panel{padding:14px}main{padding:0 10px 16px}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}.stats div:nth-child(even){border-right:0}.legend{gap:6px 14px}.license{gap:14px}.licCalc{padding:12px}.settings fieldset{margin-top:12px}header{gap:5px;font-size:13px}footer{gap:7px}.choice strong,.amount{font-size:15px}}
+@media(max-width:360px){.hero{padding:14px}.menu{padding:10px 12px}.feature .tea svg{width:40px}.plan{padding:9px}.legend{gap:6px 9px}.picks{gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>失业以后　/　专业技能接单</b><nav><a href="05-南川商机地图.html#skill">全城商机</a><a href="../失业以后-游戏设计与开发文档-v0.8/09F-专业技能接单.md">完整路线 ↗</a></nav></header>
+<section class="hero" aria-label="咖啡店初稿试排">
+<div>
+<div class="eyebrow">南川 · 18:40　咖啡店第一稿</div>
+<h1>今晚还接得下吗？</h1>
+<p>“这张发到群里。冰柠茶平时八块，下午两点到五点六块，别让人看成全天特价。”</p>
+<fieldset><legend>顾客先看见什么？</legend><div id="layout" class="picks"><button>三款并列</button><button>突出冰柠茶</button></div></fieldset>
+<label class="toggle"><input type="checkbox" id="terms" checked>把优惠时段和原价写在一起</label>
+</div>
+<figure class="menu" id="menu" aria-label="店主收到的菜单">
+<figcaption>南 巷 咖 啡<span>今日饮品</span></figcaption>
+<div class="items">
+<div class="line"><span>美式</span><span class="money">¥ 10</span></div>
+<div class="line"><span>拿铁</span><span class="money">¥ 12</span></div>
+<div class="line tea">
+<svg viewBox="0 0 62 66" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="28" cy="60" rx="24" ry="3" fill="#d1ac6b" opacity=".4"/>
+<path d="M24 40 38 8 53 4" stroke="#295546" stroke-width="3"/>
+<path d="M8 21h37l-5 37H13Z" fill="#fff9e8" stroke="#254a39" stroke-width="1.7"/>
+<path d="M11 29q9-3 17-1t14 0l-4 27H15Z" fill="#efac39"/>
+<g fill="#fff3bb" stroke="#c8882d"><rect x="18" y="31" width="9" height="9" rx="2" transform="rotate(-15 22 35)"/><rect x="28" y="42" width="9" height="9" rx="2" transform="rotate(22 32 46)"/></g>
+<circle cx="44" cy="23" r="12" fill="#fff2a0" stroke="#b37324" stroke-width="1.5"/>
+<path d="M44 13v20m-10-10h20M37 16l14 14M37 30l14-14" stroke="#e7b740" stroke-width="2"/>
+<path d="M19 22Q5 22 3 9q13-1 16 13M19 22Q14 9 25 4q4 10-6 18" fill="#477857" stroke="#295546"/>
+</svg>
+<div class="desc"><b>冰柠茶</b><small id="hours">14:00–17:00 · 原价 8 元</small></div>
+<span class="money">¥ 6</span>
+</div></div>
+</figure>
+<div class="response" aria-live="polite">
+<div class="eyebrow">18:50　店主回复</div>
+<blockquote id="reply"></blockquote>
+<b class="tag" id="tag"></b>
+<p id="review"></p>
+</div>
+</section>
+
+<div class="planner">
+<section class="panel settings">
+<div class="row"><h2>接下来的安排</h2><button id="reset">还原示例</button></div>
+<p>原图 36 元，已收 12 元。店主想加一张印刷稿，社团也在等人校样。</p>
+<p class="hint">18:00 开工，带了 10 元。初稿用时 40 分钟，等店主回话 10 分钟。两份新活各要 20 分钟。</p>
+<fieldset><legend>社团最晚收校样 · 现结 12 元</legend>
+<div class="picks" id="deadline"><button>19:24</button><button>19:25</button><button>19:30</button><button>19:45</button></div></fieldset>
+<fieldset><legend>店主结清余款 · 加印刷稿另付 16 元</legend>
+<div class="picks" id="pay"><button>明早 09:00</button><button>今晚验收后</button></div>
+<p class="hint">印店最迟 19:25 收文件，印费由店主直接付。</p></fieldset>
+<fieldset><legend>同一时刻开工，在哪里做？</legend>
+<div class="picks" id="desk"><button>租工位 · 6 元</button><button>家里 · 0 元</button></div></fieldset>
+<div class="note" id="advice" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+<div class="row"><h2>一台电脑，四种安排</h2><small>18:50 起 · 点一行看账</small></div>
+<div class="legend"><span><i class="base"></i>原图修改</span><span><i class="print"></i>印刷稿</span><span><i class="proof"></i>社团校样</span><span>斜纹表示赶不上</span></div>
+<div id="plans"></div>
+<div id="summary" class="result" aria-live="polite"></div>
+</section>
+</div>
+
+<section class="panel license">
+<div><div class="eyebrow">另一笔生意　/　版式授权</div>
+<h2>多收 16 元，给这家店独用吗？</h2>
+<p>店主愿付 52 元独用。收 36 元保留复用权，另花 20 分钟清掉客户资料、做成模板，每卖给一家新店收 12 元，交接用 5 分钟。</p>
+<p class="hint">单独对照 · 自有电脑，初稿通过，全部现结。只计算实际成交的新店，允许一份也卖不掉。</p></div>
+<div class="licCalc">
+<div class="row"><label for="buyers">后来有几家买了模板？</label><output for="buyers" id="count"></output></div>
+<input type="range" id="buyers" min="0" max="5" value="2" step="1">
+<div class="reading"><span>独用　52 元 · 40 分钟</span><b id="reuse"></b></div>
+<p id="compare" aria-live="polite"></p>
+</div>
+</section>
+<footer><span>09F　/　设计试算 · 固定条件，不写入游戏存档。时间均为游戏时间，金额为游戏元。</span><a href="05-南川商机地图.html#skill">回到「一套菜单」 ↑</a></footer>
+</main>
+<script>
+const deadlines=[34,35,40,55] // 以 18:50 为 0
+function calculate({feature,terms,deadline,payNow,home}){
+  const edit=feature&&terms?0:15
+  const fee=home?0:6
+  return [0,1,2,3].map(i=>{
+    const proof=!!(i&1),print=!!(i&2)
+    const endPrint=print?edit+20:null
+    const end=edit+(print?20:0)+(proof?20:0)
+    const late=Math.max(0,proof?end-deadline:0,print?endPrint-35:0)
+    const result={edit,print,proof,endPrint,end,late,fee}
+    if(late) return result
+    const store=36+(print?16:0)
+    const received=(payNow?store:12)+(proof?12:0)
+    return {...result,received,cash:10+received-fee,due:payNow?0:store-12,
+      profit:store+(proof?12:0)-fee,work:40+end}
+  })
+}
+function royalty(n){return {income:36+12*n,minutes:60+5*n}}
+function clock(offset){
+  const t=18*60+50+offset
+  return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+}
+const el=id=>document.getElementById(id)
+const initial={layout:0,deadline:2,pay:0,desk:0,plan:1}
+let state={...initial}
+const groups=['layout','deadline','pay','desk']
+function render(){
+  for(const key of groups){
+    Array.from(el(key).children).forEach((button,i)=>button.setAttribute('aria-pressed',String(state[key]===i)))
+  }
+  const feature=state.layout===1,terms=el('terms').checked,deadline=deadlines[state.deadline]
+  const rows=calculate({feature,terms,deadline,payNow:state.pay===1,home:state.desk===1})
+  const edit=rows[0].edit
+  el('menu').classList.toggle('feature',feature)
+  el('hours').textContent=terms?'14:00–17:00 · 原价 8 元':'原价 8 元'
+  el('reply').textContent=!terms?(feature?'“优惠几点结束？这样晚上又得解释了。”':'“下午的时段漏了，这杯也往上挪一下吧。”'):feature?'“对，一眼就看见下午的优惠了。就用这张！”':'“价格都对。能把下午那杯往上挪一下吗？”'
+  el('tag').textContent=!terms?(feature?'漏项补正 · 15 分钟':'补正和调序 · 合做 15 分钟'):feature?'初稿通过 · 省下 15 分钟':'约内调整 · 15 分钟'
+  el('tag').classList.toggle('err',!terms)
+  el('review').textContent=!terms?(feature?'补漏免费，不扣修改次数。补完 19:05 再交。':'补漏免费，调序用一轮。合在同一版改，19:05 再交。'):feature?'18:50 直接验收。给原单留的时间可以用来接新活，也可以早走。':'含一轮微调。原单最迟 19:05 交修订版，不能为赶新活跳过这一步。'
+  const names=[edit?'只改完原图':'现在就收工','接社团校样','加做印刷稿','印刷稿和校样都接']
+  rows.forEach((r,i)=>{
+    const button=el('plans').children[i]
+    const parts=[],detail=[]
+    if(r.edit){parts.push(['base',r.edit]);detail.push('改完 '+clock(r.edit))}
+    if(r.print){parts.push(['print',20]);detail.push('交印店 '+clock(r.endPrint))}
+    if(r.proof){parts.push(['proof',20]);detail.push('交社团 '+clock(r.end))}
+    if(!r.end) detail.push('18:50 已通过')
+    if(!r.late) detail.push('手头 '+r.cash+' 元')
+    const chart=parts.map(([type,time])=>'<i class="'+type+'" style="width:'+time/55*100+'%"></i>').join('')
+    const amount=r.late?'晚 '+r.late+' 分钟':'赚 '+r.profit+' 元'
+    button.classList.toggle('blocked',!!r.late)
+    button.setAttribute('aria-pressed',String(state.plan===i))
+    button.innerHTML='<span class="choice"><strong>'+names[i]+'</strong><span class="amount">'+amount+'</span></span><span class="track" aria-hidden="true">'+chart+'</span><span class="hint">'+detail.join('　·　')+'</span>'
+  })
+  const r=rows[state.plan]
+  if(r.late){
+    el('advice').textContent='这组时间不能同时答应。社团要在 '+clock(deadline)+' 前拿到，按现在的安排要到 '+clock(r.end)+'。'
+    el('advice').classList.add('warn')
+    const swap=r.print?'先做校样也不行，印刷稿会比 19:25 晚 '+(r.end-35)+' 分钟。':''
+    el('summary').innerHTML='<p class="note warn">'+swap+'可问社团是否愿意等到 '+clock(r.end)+'，或少接一项。改约未获同意前，不把这份组合算进收入。</p>'
+    return
+  }
+  const gap=r.cash-24
+  el('advice').classList.toggle('warn',gap<0)
+  el('advice').textContent='今晚想留 24 元。'+(gap<0?'还差 '+(-gap)+' 元。明早的 '+r.due+' 元还不能花。':gap?'留够后还能用 '+gap+' 元。':'正好够。')+' 本人 '+clock(r.end)+' 可以走，复核时不用守着电脑。'
+  const stats=[['本人操作',r.work+' 分钟'],['今晚实收',r.received+' 元'],['明早应收',r.due+' 元'],['手头现金',r.cash+' 元']]
+  el('summary').innerHTML='<div class="stats">'+stats.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><p>带来 10 元 ＋ 实收 '+r.received+' 元 − 机费 '+r.fee+' 元 ＝ 手头 '+r.cash+' 元。'+(r.due?'已验收的尾款计入利润，到账只冲应收。':'店主今晚付清，预付的 12 元已抵货款。')+'</p>'
+}
+function licenses(){
+  const n=Number(el('buyers').value)
+  const {income,minutes}=royalty(n),diff=income-52
+  el('count').textContent=n+' 家'
+  el('reuse').textContent='复用　'+income+' 元 · '+minutes+' 分钟'
+  el('compare').textContent='比独用'+(diff<0?'少收 ':'多收 ')+Math.abs(diff)+' 元，多用 '+(minutes-40)+' 分钟。'+(n<2?'要卖到第二家，总收入才超过独用。':'已授权的版式不能再许诺独用。')
+}
+for(const key of groups){
+  Array.from(el(key).children).forEach((button,i)=>button.onclick=()=>{state[key]=i;render()})
+}
+for(let i=0;i<4;i++){
+  const b=document.createElement('button')
+  b.className='plan'
+  b.onclick=()=>{state.plan=i;render()}
+  el('plans').appendChild(b)
+}
+el('terms').onchange=render
+el('buyers').oninput=licenses
+el('reset').onclick=()=>{
+  state={...initial}
+  el('terms').checked=true
+  el('buyers').value=2
+  render()
+  licenses()
+}
+render()
+licenses()
+</script>
+</body>
+</html>

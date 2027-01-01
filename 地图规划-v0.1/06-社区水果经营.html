@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>社区水果生意 · 这筐橘子，拿多少？</title>
+<style>
+:root{font:15px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;color:#193c38;background:#f5f2e9;--edge:#d8dbce;--pine:#17584c;--muted:#536d64;--red:#a84c23}
+*{box-sizing:border-box}main{max-width:1240px;margin:auto;padding:20px clamp(14px,3vw,45px) 28px}
+body,h1,h2,h3,p,figure{margin:0}header,footer,.row,nav{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+header,footer,small,.note{font-size:13px;color:var(--muted)}header b{color:var(--red);letter-spacing:.1em}a{color:var(--pine);text-decoration:none}a:hover{text-decoration:underline}
+.hero{background:linear-gradient(95deg,#102c25ed 0%,#11392d9a 43%,#1233 90%),url('../失业以后-游戏设计与开发文档-v0.8/C4/13.png') center 55%/cover;color:white;padding:clamp(18px,2.8vw,36px);border-radius:17px;margin:15px 0 20px}
+h1,h2{font-family:"Songti SC","STSong",serif;line-height:1.3;font-weight:750}h1{font-size:clamp(26px,3.2vw,40px);margin:7px 0 8px}h2{font-size:23px}h3{font-size:15px;font-weight:600}
+.hero span{font-weight:bold;color:#ffcb81;font-size:14px}.hero p{font-size:14px;max-width:36em}
+.layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:#fffef9;border:1px solid var(--edge);border-radius:15px;padding:clamp(16px,2vw,26px)}
+fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{padding:0;margin-bottom:7px;font-weight:600}
+.choice,.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+button,input{color:inherit;font:inherit;cursor:pointer;accent-color:var(--pine)}
+button{background:#fffefa;border:1px solid var(--edge);border-radius:8px;padding:9px 10px;font-size:14px;line-height:1.45}
+.choice button{font-weight:600}button:hover{border-color:#347258}button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+button[aria-pressed=true] small{color:#e0ede3}button small{display:block;font-size:12px;margin-top:4px;font-weight:400}
+button:focus-visible,input:focus-visible{outline:3px solid #e39142;outline-offset:2px}
+button:disabled{cursor:default;opacity:.55}#outlook{margin:6px 0 0;color:var(--muted);font-size:13px}
+#spoil{flex:auto;min-width:60px;width:80px}#loss{font-variant-numeric:tabular-nums;min-width:3em}
+label{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.5;margin-bottom:13px}label input[type=checkbox]{width:17px;height:17px;margin:0}
+#reset{font-size:12px;padding:5px 10px}.rule{border-top:1px solid var(--edge);padding-top:13px;margin-top:5px}
+.metrics{margin:15px 0 10px}.metrics div{border-radius:9px;padding:11px;background:#e9f0e7}.metrics b{display:block;font-size:clamp(20px,2.15vw,30px);color:var(--pine);letter-spacing:-.04em;line-height:1.4}.neg{color:var(--red)!important}
+.legend{font-size:13px;color:var(--muted);margin-top:6px}#bags{margin-top:14px;display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+#bags span{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1.1;border-radius:5px;background:#f4f2e9;font-size:13px}
+#bags .book{background:#bddbc9}#bags .sale{background:#ffc17d}#bags .rest{border:1px dashed #b08b4f;background:#fff7dd}#bags .loss{background:#dbd8d1;color:#6b564b}
+.line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:6px 0;border-bottom:1px dashed var(--edge);font-size:14px}.line b{font-variant-numeric:tabular-nums}
+#insight{border-left:3px solid #dc974d;background:#faf1dc;color:#6e431e;padding:10px 14px;margin-top:15px;font-size:14px}
+.compare{margin-top:19px}#comparison{overflow-x:auto;margin:11px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:8px;white-space:nowrap;border-bottom:1px solid var(--edge)}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--muted)}tr.chosen{background:#e7efe6;font-weight:600}footer{margin-top:16px}#explain{margin-top:12px}
+.slide{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:12px}.compare{margin-top:12px}main{max-width:680px}h2{font-size:21px}}
+@media(max-width:520px){button{font-size:13px;padding:8px 3px}button small{font-size:11px}.panel{padding:14px}header{font-size:12px}.hero{margin:10px 0 13px}.hero p{font-size:13px}.metrics div{padding:8px 5px}.metrics small{font-size:11px}.metrics b{font-size:clamp(15px,4.6vw,20px)}.slide{display:block}.row{gap:5px}#bags{gap:2px}#bags span{font-size:11px}.choice{gap:5px}main{padding-top:12px}.line{font-size:13px}table{font-size:13px}th,td{padding:6px}}
+</style>
+<main>
+<header><b>失业以后　/　经营设计</b><nav><a href="05-南川商机地图.html">全城商机</a><a href="../失业以后-游戏设计与开发文档-v0.8/09C-社区水果生意.md">完整路线 ↗</a></nav></header>
+<section class="hero"><span>南川里　·　社区水果摊</span><h1>这筐橘子，拿多少？</h1><p>四户邻居已经各订了一袋，每袋 10 元。只交预订能早点回家。多带几袋，就得考虑晚高峰、摊费和明天的余货。</p></section>
+<div class="layout">
+<section class="panel">
+<fieldset><legend>进货　四户预订都要先留足</legend><div id="order" class="choice"></div></fieldset>
+<fieldset><legend>傍晚　再看一眼街上</legend><div id="crowd" class="choice"></div><p id="outlook"></p></fieldset>
+<fieldset><legend>晚一拨　收摊还是继续卖？</legend><div id="price" class="choice"></div></fieldset>
+<label><input type="checkbox" id="staff">请帮手接最后两小时，付 24 元</label>
+<label for="spoil">隔夜报损<input type="range" id="spoil" min="0" max="0" value="0"><b id="loss"></b></label>
+<p class="note rule">摆摊另付 8 元，第一拨固定卖出 3 袋现货，每袋 10 元。只做预订时免摊费。整筐 48 元另加运费 12 元。报损从余货中扣，采购款只付一次。</p>
+</section>
+<aside class="panel" aria-live="polite">
+<div class="row"><h2>这一趟，留下了什么</h2><button id="reset">恢复示例</button></div>
+<div id="numbers" class="metrics"></div>
+<div id="bags" aria-hidden="true"></div><p id="breakdown" class="legend"></p>
+<div id="ledger"></div>
+<div id="insight"></div>
+</aside>
+</div>
+<section class="panel compare">
+<div class="row"><h2>换一个决定</h2><small>沿用当前晚间客流，统一由本人经营，暂不报损</small></div>
+<small class="slide">左右滑动表格查看利润和用时。</small><div id="comparison"></div>
+<p class="note">这是设计对照表。游戏只向玩家展示已知条件和实际发生的结果。假设销售全部现结，晚客与预订、早一拨顾客互不重复。本人自动执行仍占时间。示例未计个人工时成本及生活支出。</p>
+</section>
+<footer><a href="05-南川商机地图.html#fruit">去看跑团订货和夜市的另一笔账 →</a><span>首版账目试算　·　不影响正式存档</span></footer>
+</main>
+<script>
+const $=q=>document.querySelector(q)
+const crowds=[
+ {title:'平日',brief:'有住户在两家摊位之间比价。',detail:'晚客中有 1 人愿付 10 元，另有 3 人最多付 8 元。',pay:[10,8,8,8]},
+ {title:'赶时间',brief:'三个下班客问能不能现在就拿走。',detail:'这三位都能接受 10 元，降价没有带来额外订单。',pay:[10,10,10]},
+ {title:'突然下雨',brief:'人群散去，只剩一个人问能否便宜些。',detail:'只有 1 位晚客愿意出 8 元，早点回家也有价值。',pay:[8]}
+]
+let qty=12,weather=0,price=10
+function compute(q,c,p,staff=false,loss=0){
+ const stand=q>4,early=stand?3:0
+ const late=stand&&p?Math.min(q-4-early,crowds[c].pay.filter(x=>x>=p).length):0
+ const left=q-4-early-late,bad=Math.min(left,Math.max(0,loss)),good=left-bad
+ const cost=q===12?5:6,fee=stand?8:0,outlay=q*cost+fee
+ const pay=stand&&p&&staff?24:0,received=40+early*10+late*p
+ const cash=received-outlay-pay,stock=good*cost,profit=cash+stock
+ const mins=!stand?60:!p?120:pay?75:180
+ return {q,c,p,early,late,left,bad,good,cost,fee,outlay,pay,received,cash,stock,profit,mins}
+}
+const cash=n=>(n>0?'+':n<0?'−':'')+Math.abs(n)
+function group(id,values,fn){
+ for(const [v,label,detail] of values){
+  const b=document.createElement('button');b.dataset.v=v
+  b.innerHTML=label+(detail?'<small>'+detail+'</small>':'')
+  b.onclick=()=>{fn(v);$('#spoil').value=0;draw()}
+  $(id).append(b)
+ }
+}
+group('#order',[[4,'只拿 4 袋','货款 24 元'],[8,'共拿 8 袋','货款 48 元'],[12,'整筐 12 袋','含运费 60 元']],v=>qty=v)
+group('#crowd',crowds.map((x,i)=>[i,x.title]),v=>weather=v)
+group('#price',[[0,'提前收摊','少守一小时'],[10,'原价卖','10 元一袋'],[8,'降价卖','8 元一袋']],v=>price=v)
+function draw(){
+ for(const [id,v] of [['#order',qty],['#crowd',weather],['#price',price]]){
+  for(const b of document.querySelectorAll(id+' button')){
+   b.disabled=id==='#price'&&qty===4
+   b.setAttribute('aria-pressed',String(!b.disabled&&Number(b.dataset.v)===v))
+  }
+ }
+ const staff=$('#staff'),loss=$('#spoil')
+ staff.disabled=qty===4||!price;if(staff.disabled)staff.checked=false
+ const r=compute(qty,weather,price,staff.checked,+loss.value)
+ loss.max=r.left;loss.disabled=!r.left;loss.value=r.bad;$('#loss').textContent=r.bad+' 袋'
+ $('#outlook').textContent=qty===4?'预订交完就走，晚间客流只影响下方其他方案。':crowds[weather].brief
+ $('#numbers').innerHTML=[['现金净变化',cash(r.cash)+' 元'],['本批利润',cash(r.profit)+' 元'],['本人用时',r.mins+' 分钟']].map(([t,x])=>'<div><small>'+t+'</small><b class="'+(x.startsWith('−')?'neg':'')+'">'+x+'</b></div>').join('')
+ $('#bags').innerHTML=[['book','订',4],['sale','售',r.early+r.late],['rest','余',r.good],['loss','损',r.bad],['','·',12-qty]].map(([s,t,n])=>('<span class="'+s+'">'+t+'</span>').repeat(n)).join('')
+ $('#breakdown').textContent='预订 4 袋，摊上卖 '+(r.early+r.late)+' 袋，剩 '+r.good+' 袋，报损 '+r.bad+' 袋。'
+ const line=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>'
+ $('#ledger').innerHTML=line('出门前要备足的货款、运费和摊费',r.outlay+' 元')+line('实收　预订 40 ＋ 首拨 '+(r.early*10)+' ＋ 晚客 '+r.late*price,r.received+' 元')+line('帮手工钱，收摊时付',r.pay+' 元')+line('期末库存成本',r.stock+' 元')+line('报损成本，已含在货款中',r.bad*r.cost+' 元')
+ let text=qty===4?'按订单拿货，手上多了 16 元。比自己守完两拨多出两小时。':price===0?'已经卖了七袋。第一拨过后收摊，剩货仍属于你。':crowds[weather].detail
+ if(r.stock)text+=' 剩货成本 '+r.stock+' 元留在库存里，今晚无法拿它付账。'
+ if(r.bad)text+=' 报损使利润少了 '+r.bad*r.cost+' 元，现金不再扣。'
+ if(r.pay)text+=' 交接需 15 分钟，算下来多出 105 分钟自由时间。'
+ $('#insight').textContent=text
+ const options=[[4,0,'只做预订'],[8,0,'8 袋 · 早收'],[8,10,'8 袋 · 原价'],[8,8,'8 袋 · 降价'],[12,0,'整筐 · 早收'],[12,10,'整筐 · 原价'],[12,8,'整筐 · 降价']]
+ $('#comparison').innerHTML='<table><thead><tr>'+['选择','先付','实收','现金变化','余货成本','利润','本人用时'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+options.map(([q,p,t])=>{
+ const a=compute(q,weather,p)
+ return '<tr class="'+(q===qty&&(q===4||price===p)&&!r.pay&&!r.bad?'chosen':'')+'">'+[t,a.outlay+' 元',a.received+' 元',cash(a.cash)+' 元',a.stock+' 元',cash(a.profit)+' 元',a.mins+' 分钟'].map(s=>'<td>'+s+'</td>').join('')+'</tr>'
+ }).join('')+'</tbody></table>'
+}
+$('#staff').onchange=draw;$('#spoil').oninput=draw
+$('#reset').onclick=()=>{qty=12;weather=0;price=10;$('#staff').checked=false;$('#spoil').value=0;draw()}
+draw()
+</script>
+</html>

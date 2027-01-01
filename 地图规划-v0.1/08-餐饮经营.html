@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>餐饮经营 · 今晚再炒几份？</title>
+<style>
+:root{font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#183b39;background:#f6f3eb;--ink:#183b39;--dim:#526965;--paper:#fffef9;--line:#dadfd5;--green:#11634e;--warm:#a24325}
+*{box-sizing:border-box}body,p,h1,h2,h3,figure,fieldset{margin:0}main{max-width:1160px;margin:auto;padding:0 28px 28px}header,nav,.row,footer,.chips,.inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row,footer{justify-content:space-between}header{padding:18px 0;font-size:14px}nav{gap:18px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+button,select,input{font:inherit;cursor:pointer;color:inherit;accent-color:var(--green)}button,select{border:1px solid #bacbbf;border-radius:8px;background:var(--paper);padding:6px 12px;font-size:14px}button:hover,button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}:focus-visible{outline:3px solid #ef9a46;outline-offset:3px}.chips{gap:6px;flex-wrap:nowrap}.chips button{flex:1;white-space:nowrap;padding:6px 4px;font-weight:600}
+small,.hint,footer{font-size:13px;color:var(--dim)}h1{font-size:clamp(27px,3.4vw,38px);line-height:1.3;margin:7px 0 12px}h2{font-size:20px;line-height:1.4}h3{font-size:16px}.hero,.split,.sample{display:grid;align-items:center;gap:22px}.hero{grid-template-columns:1.3fr 1fr;background:#143e40;color:#fffaf0;border-radius:18px;padding:23px 36px}.hero p{color:#e1ede7;max-width:32em}.kicker{font-size:13px;font-weight:650;letter-spacing:1.7px;color:#f6c486}.chit{background:#fff6de;color:#193e3e;padding:13px 18px;border-radius:8px;max-width:375px;width:100%;justify-self:end}.chit .row{gap:4px;font-size:14px;font-weight:600}.chit small{color:#8d4424}.chit svg{display:block;width:100%;margin:9px 0 4px;border-top:1px dashed #dcbb87;padding-top:10px}
+.split{grid-template-columns:.85fr 1.5fr;align-items:stretch;gap:16px;margin:16px 0}.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 23px;min-width:0}
+fieldset{border:none;min-width:0;padding:0;margin-top:15px}legend,label{font-weight:600;font-size:14px;padding:0}legend{margin-bottom:6px}output{font-variant-numeric:tabular-nums;font-weight:650;color:var(--green)}.param{margin-top:16px}.param input{width:100%;display:block;margin:5px 0 8px}.tip{background:#e9f2e9;padding:12px 14px;border-radius:9px;color:#1a5248;font-size:14px;margin-top:13px}.subtitle{margin-top:5px}
+#plans{margin-top:12px;display:grid;gap:9px}.plan{display:block;width:100%;text-align:left;white-space:normal;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}.plan:hover,.plan[aria-pressed=true]{background:#f0f6ed;color:var(--ink);border-color:#408576}.plan[aria-pressed=true]{box-shadow:inset 3px 0 #11634e}.name{font-size:16px;font-weight:650}.value{font-size:19px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}.negative{color:var(--warm)!important}.plan .row{gap:5px}.times{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap;color:var(--dim);font-size:13px}.track{display:flex;height:9px;background:#e4e8df;position:relative;margin:10px 0;gap:0;border-radius:4px}.track i{height:100%;display:block}.handling{background:#b6c6ba;border-radius:4px 0 0 4px}.fry{background:#227966;border-radius:0 4px 4px 0}.late .fry{background:#cf7a47}.cut{position:absolute;top:-4px;height:17px;width:2px;background:#a24325}.tag{font-size:12px;font-weight:500;margin-left:7px;color:var(--dim)}.legend{display:flex;gap:13px;align-items:center;flex-wrap:wrap;margin-top:4px;color:var(--dim);font-size:13px}.legend i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:4px}.legend .end{width:2px;height:11px;background:var(--warm)}
+.metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:15px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.stat{padding:14px 12px;background:#f9f8f1;border-right:1px solid var(--line)}.stat:last-child{border:none;background:#e7f1e7}.stat b{display:block;font-size:22px;white-space:nowrap;line-height:1.4;font-variant-numeric:tabular-nums}.explain{font-size:14px}
+.sample{margin-top:16px;grid-template-columns:1fr 1.2fr}.sample p{margin-top:7px}.sample .kicker{color:#914524}.tea{border-radius:11px;background:#f4f0e4;padding:16px}.tea label{display:grid;gap:5px;flex:1;min-width:100px}.tea select{width:100%}.tea .row{margin-top:12px}.inline{gap:7px}
+footer{margin-top:14px}
+@media(max-width:960px){.metrics{grid-template-columns:repeat(3,1fr)}.stat:nth-child(-n+3){border-bottom:1px solid var(--line)}.stat:nth-child(3){border-right:none}.split{grid-template-columns:minmax(292px, .92fr) 1.3fr}.hero{padding:22px}.box{padding:18px}}
+@media(max-width:780px){main{max-width:660px;padding:0 14px 22px}.hero,.split,.sample{grid-template-columns:1fr;gap:14px}.chit{justify-self:center;max-width:340px}.hero p{max-width:100%}.hero{padding:20px}.plan .tag{display:block;margin:0}.box{padding:16px}.split{margin:14px 0}.stat{padding:10px}.stat b{font-size:19px}header{padding:13px 0}}
+@media(max-width:430px){main{padding:0 10px 16px}.hero{padding:16px}.box{padding:14px}.metrics{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-right:1px solid var(--line)}.stat:nth-child(even){border-right:none}.stat:nth-child(4){border-bottom:1px solid var(--line)}.legend{gap:7px}.plan{padding:10px}.value{font-size:17px}.name{font-size:15px}.inline{flex-wrap:wrap}.row{gap:5px}nav{gap:15px}.chit{padding:10px 12px}.chit .row{font-size:13px}.tea{padding:12px}}
+</style>
+</head>
+<body><main>
+<header><b>失业以后　/　经营设计</b><nav><a href="05-南川商机地图.html#meal">全城商机</a><a href="../失业以后-游戏设计与开发文档-v0.8/09E-餐饮生意.md">完整路线 ↗</a></nav></header>
+<section class="hero">
+<div><div class="kicker">南川夜市　·　18:08　第一锅出餐</div><h1>今晚再炒几份？</h1>
+<p>四盒饭都订出去了，摊前又来了四位散客。你只有一口锅，亲自送完再回来，他们还愿意等吗？</p></div>
+<figure class="chit" aria-label="第一锅四份蛋炒饭，已留给前台，最晚18点14分交付">
+<div class="row"><span>前台预订　/　蛋炒饭 × 4</span><small>最晚 18:14</small></div>
+<svg viewBox="0 0 340 67" aria-hidden="true">
+<defs><g id="bento">
+<rect x="4" y="5" width="71" height="60" rx="10" fill="#ddc49d"/>
+<rect x="2" y="2" width="71" height="60" rx="10" fill="#fffdf5" stroke="#c8a77a" stroke-width="1.5"/>
+<rect x="8" y="8" width="59" height="48" rx="7" fill="#eab968"/>
+<path d="M11 24Q10 9 24 13Q34 8 43 13Q66 8 65 24L63 45Q59 56 45 52Q31 55 23 51Q10 54 11 37Z" fill="#f6d798"/>
+<g stroke="#fffbdf" stroke-width="3" stroke-linecap="round"><path d="M17 19l4 2M28 25l-3 2M37 17l4 -1M52 17l2 2M18 37l4 -1M26 45l3 1M39 41l4 -2M54 44l4 1M45 25l3 2M53 34l-3 2M31 35l2 -1M60 25l1 2"/></g>
+<path d="M21 29l7 2 -1 6 -8 -1zM40 18l8 1 1 5 -8 1zM44 42l6 -5 4 4 -4 6z" fill="#e9a224"/>
+<g fill="#36816b"><circle cx="29" cy="19" r="3"/><circle cx="42" cy="32" r="3.3"/><circle cx="59" cy="30" r="2.7"/><circle cx="19" cy="44" r="2.5"/><circle cx="33" cy="43" r="2"/></g>
+<path d="M15 24h5v5h-5zM32 26h6v5h-6zM55 35h4v5h-4zM34 46h5v4h-5z" fill="#d86532"/>
+</g></defs>
+<use href="#bento"/><use x="88" href="#bento"/><use x="176" href="#bento"/><use x="264" href="#bento"/>
+</svg></figure>
+</section>
+<div class="split">
+<section class="box"><div class="row"><h2>窗口还在等</h2><button id="reset">恢复初值</button></div>
+<div class="param"><div class="row"><label for="deadline">散客最迟等到</label><output id="wait" for="deadline"></output></div>
+<input id="deadline" type="range" min="15" max="26" value="18"><div class="chips" id="times"><button data-v="17">18:17</button><button data-v="18">18:18</button><button data-v="24">18:24</button></div></div>
+<fieldset><legend>到点还愿意买的有几人？</legend><div class="chips" id="people"></div></fieldset>
+<fieldset><legend>第二锅做几份？</legend><div class="chips" id="batch"></div></fieldset>
+<div class="param"><div class="row"><label for="fee">请人送这一趟</label><output id="wage" for="fee"></output></div><input type="range" id="fee" min="3" max="12" value="6"></div>
+<p class="hint">每锅最多 4 份，开锅就要 8 分钟。散客每份付 10 元。可试着把出餐量降到两份，或选 0 份直接停火。</p>
+</section>
+<section class="box"><div class="row"><h2>预订交给谁送？</h2><small>右侧为余餐报损后的净利</small></div>
+<div class="legend"><span><i class="handling"></i>本人交接或往返</span><span><i class="fry"></i>炒饭</span><span><i class="fry" style="background:#cf7a47"></i>赶不上</span><span><i class="end"></i>散客离开</span></div>
+<div id="plans" role="group" aria-label="选一行查看这笔账"></div>
+<div id="tip" class="tip" aria-live="polite"></div>
+</section>
+</div>
+<section class="box" aria-live="polite"><div class="row"><h2 id="ledger">这一摊的账</h2><small>点上面的报价切换　·　单位为元</small></div>
+<div class="metrics" id="metrics"></div><p class="explain" id="explain"></p>
+<p class="hint subtitle">开摊前已付 44 元，含 8 元摊费、32 元食材和 4 元餐盒。已用餐盒当场列费。报损只扣剩饭的食材成本，未用原料和空盒仍留在手里。</p></section>
+<section class="box sample"><div><div class="kicker">换个时间　/　试做饮品</div><h2>只卖四杯茶，卖光能赚吗？</h2>
+<p>同一批次换个地点，比较定价和用料。公园每次 4 元，夜市 8 元。单独出摊，未售的茶最终报损。</p>
+<p class="hint">为看清成本，这里假设换甜度不改变购买意愿。游戏内的顾客会按实际口味选择。</p></div>
+<div class="tea"><div class="inline">
+<label>地点<select id="site"><option value="park">公园</option><option value="market">夜市</option></select></label>
+<label>每杯售价<select id="price"><option value="5">5 元</option><option value="4">4 元</option></select></label>
+<label>试做版本<select id="recipe"><option value="classic">经典</option><option value="light">少糖</option><option value="plain">不加糖浆</option><option value="honey">蜂蜜</option></select></label></div>
+<div aria-live="polite"><div class="row"><b id="sold"></b><b class="value" id="teaprofit"></b></div><p id="teaBill" class="hint"></p></div></div></section>
+<footer><span>对照用的客流和报价供设计复算。游戏中要先谈妥自提或代送，营业前看不到未来销量。</span><a href="06-社区水果经营.html">社区水果生意 →</a></footer>
+</main>
+<script>
+function meals({deadline,people,batch,fee}){
+ return ['自己送','对方来取','帮手送'].map((name,i)=>{
+  const start=[16,10,9][i], finish=batch?start+8:null
+  const sold=batch&&finish<=deadline?Math.min(batch,people):0
+  const extra=i===2?fee:0, received=(i===1?36:40)+sold*10
+  const cash=received-44-extra, raw=(4-batch)*4.5, left=batch-sold
+  const food=left*4, profit=cash+raw+food, net=cash+raw
+  return {name,i,start,finish,sold,extra,received,cash,raw,left,food,profit,net}
+ })
+}
+function teaBill(site,price,recipe){
+ const market=site==='market', rent=market?8:4
+ const sales=(market?[5,4,4,4]:[5,5,4]).filter(v=>v>=price).length
+ const cost={classic:200,light:190,plain:180,honey:240}[recipe]*4
+ return {sales,rent,cost:cost/100,revenue:sales*price,net:((sales*price-rent)*100-cost)/100}
+}
+const el=id=>document.getElementById(id)
+const timer=m=>'18:'+String(m).padStart(2,'0')
+const signed=x=>(x>0?'+':x<0?'−':'')+Math.abs(x)
+const gain=x=>x===0?'打平':(x<0?'亏 ':'赚 ')+Math.abs(x)+' 元'
+const initial={people:4,batch:4,choice:1}
+const state={...initial}
+for(const id of ['people','batch']){
+ for(let n=0;n<=4;n++){
+  const b=document.createElement('button');b.dataset.v=n;b.textContent=n+(id==='people'?' 人':' 份');el(id).append(b)
+ }
+}
+for(const id of ['people','batch','times']){
+ el(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{if(id==='times')el('deadline').value=b.dataset.v;else state[id]=+b.dataset.v;render()})
+}
+for(let i=0;i<3;i++){
+ const b=document.createElement('button');b.className='plan';b.onclick=()=>{state.choice=i;render()};el('plans').append(b)
+}
+function render(){
+ const deadline=+el('deadline').value,fee=+el('fee').value
+ const {batch,people,choice}=state
+ el('wait').textContent=timer(deadline);el('wage').textContent=fee+' 元'
+ for(const id of ['people','batch','times'])el(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===(id==='times'?deadline:state[id]))))
+ const rows=meals({deadline,fee,people,batch})
+ const notes=['18:12 签收，往返 8 分钟','每份减 1 元，交接 2 分钟','交接 1 分钟，18:13 送达']
+ const pct=t=>(t-8)/18*100
+ rows.forEach(r=>{
+  const b=el('plans').children[r.i]
+  const late=batch>0&&r.finish>deadline
+  b.setAttribute('aria-pressed',String(choice===r.i))
+  const clock=batch?timer(r.finish)+' 出餐':'空出时间 '+timer(r.start)
+  const result=!batch?'不再开锅':late?'晚 '+(r.finish-deadline)+' 分钟':('散卖 '+r.sold+' 份，余 '+r.left+' 份')
+  b.innerHTML='<span class="row"><span><span class="name">'+r.name+'</span><span class="tag">'+notes[r.i]+'</span></span><span class="value '+(r.net<0?'negative':'')+'">'+gain(r.net)+'</span></span>'+
+   '<span class="track '+(late?'late':'')+'" aria-hidden="true"><i class="handling" style="width:'+pct(r.start)+'%"></i><i class="fry" style="width:'+(batch?8/18*100:0)+'%"></i><i style="left:'+pct(deadline)+'%" class="cut"></i></span>'+
+   '<span class="times"><span>'+clock+'</span><span class="'+(late?'negative':'')+'">'+result+'</span></span>'
+ })
+ const a=rows[choice], noPot=[14,10,14-fee][choice]
+ const gap=a.net-noPot
+ let tip
+ if(!batch)tip='不开第二锅，留下 4 份原料和 4 只空餐盒。自己送完 18:16 回摊，预订净赚 14 元。'
+ else if(a.finish>deadline)tip='选中的做法赶不上这拨客人。若仍开锅又没有别的买家，最终比只做预订少赚 '+(-gap)+' 元。'
+ else if(a.left>0)tip='这一锅有 '+a.left+' 份没人要。只做能卖掉的数量，可少损失 '+a.left*4.5+' 元。'
+ else if(deadline===18&&batch===4&&people===4&&fee===6)tip='18:18 正好赶上。请客人自提让利 4 元，比请人送少花 2 元。把散客的离开时间提前一分钟试试。'
+ else tip=timer(a.finish)+' 能赶上，做这锅比只接预订多赚 '+gap+' 元。'+(people>batch?'还有 '+(people-batch)+' 人没买到。':'')
+ el('tip').textContent=tip
+ el('ledger').textContent=a.name+' · 这一摊的账'
+ const pairs=[['总实收',a.received],['现金变化',a.cash],['未用料盒',a.raw],['未售成品成本',a.food],['当下利润',a.profit],['报损后净利',a.net]]
+ el('metrics').innerHTML=pairs.map(([k,x],i)=>'<div class="stat"><small>'+k+'</small><b class="'+(x<0?'negative':'')+'">'+(i===1?signed(x):x)+'</b></div>').join('')
+ el('explain').textContent='预订收 '+(a.i===1?36:40)+' 元，散客付 '+a.sold*10+' 元。'+(a.extra?'另付帮手 '+a.extra+' 元。':'')+(a.left?'还有 '+a.left+' 份没卖，若最终报损，利润再减 '+a.food+' 元。':'没有做好的余餐。')
+}
+function tea(){
+ const r=teaBill(el('site').value,+el('price').value,el('recipe').value)
+ el('sold').textContent='售出 '+r.sales+' / 4 杯'
+ el('teaprofit').textContent=gain(r.net)
+ el('teaprofit').classList.toggle('negative',r.net<0)
+ el('teaBill').textContent='实收 '+r.revenue+' 元，四杯连包材共 '+r.cost+' 元，另付场地 '+r.rent+' 元。'
+}
+el('reset').onclick=()=>{Object.assign(state,initial);document.querySelectorAll('input').forEach(i=>i.value=i.defaultValue);document.querySelectorAll('select').forEach(i=>i.selectedIndex=0);render();tea()}
+document.querySelectorAll('input').forEach(i=>i.oninput=render)
+document.querySelectorAll('select').forEach(i=>i.onchange=tea)
+render();tea()
+</script>
+</body></html>

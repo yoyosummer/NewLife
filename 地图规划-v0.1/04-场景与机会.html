@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>失业以后 · 从街头看见机会</title>
+<style>
+:root{--ink:#203b36;--muted:#60736d;--paper:#f4f1e8;--red:#a13a21;--line:#d8d9cc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang SC",sans-serif}
+main{max-width:1280px;margin:auto;padding:24px clamp(16px,4vw,56px)}
+header,nav,.bar,footer,.choice{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding-bottom:12px;letter-spacing:.08em}
+header b{font-size:18px}nav a,footer a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+small,nav,footer{font-size:13px;color:var(--muted)}
+h1,h2{font-family:"Songti SC",STSong,serif;line-height:1.23;margin:0}
+h1{font-size:clamp(30px,4vw,48px);margin:22px 0 8px}
+h2{font-size:clamp(23px,2.8vw,32px);margin:9px 0 14px}
+p{margin:0 0 15px}main>p{color:var(--muted)}
+.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:25px}
+aside{border-right:1px solid var(--line);padding-right:15px}
+aside b{font-size:12px;letter-spacing:.09em;display:block;margin:8px 0;color:var(--muted)}
+aside section+section{margin-top:21px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0;text-align:left}
+aside button{display:block;padding:10px;width:100%;border-radius:5px;font-weight:550}
+aside button:hover,.choice button:hover{background:#e1e5d9}
+aside button[aria-pressed=true]{background:var(--ink);color:white}
+aside span{font-size:12px;margin-right:10px;opacity:.7;font-weight:400}
+article{min-width:0}
+figure{margin:0;position:relative}
+img{width:100%;height:clamp(190px,24vw,330px);object-fit:cover;display:block;border-radius:9px}
+figcaption{position:absolute;bottom:10px;left:12px;padding:3px 9px;border-radius:4px;background:#142d29eb;color:white;font-size:12px}
+.bar{justify-content:flex-start;margin:14px 0 8px;font-weight:600}
+#status{color:var(--red);font-size:13px}
+#theme{font-size:13px;color:var(--muted);border-left:1px solid var(--line);padding-left:10px}
+.choice{justify-content:flex-start;margin-bottom:17px}
+.choice button,select{background:#fffdf7;border:1px solid #bdc6b9;border-radius:5px;padding:6px 12px;font-size:14px}
+.choice button[aria-pressed=true]{color:white;background:var(--red);border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #b9c3b3;gap:22px}
+.grid h3{font-size:14px;color:var(--red);margin:12px 0 4px}
+.grid p{font-size:15px}
+.end,#cash{background:#e1e8de;padding:13px 16px;border-radius:7px}
+.end b{margin-right:12px}
+#cash{margin-top:12px;background:#fffaf0;border:1px solid #e1d6ba}
+#cash .bar{margin:0 0 8px}label{font-size:14px}select{padding:5px}
+output{display:block;font-weight:600;color:#87391e}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:14px 0}
+@media(max-width:800px){.layout{display:block}aside{display:flex;overflow-x:auto;gap:12px;border:0;margin-bottom:12px}aside section{white-space:nowrap}aside section+section{margin:0}aside button{display:inline-block;width:auto;font-size:14px;padding:6px}aside span{display:none}aside b{margin:0 0 3px}.grid{grid-template-columns:1fr;gap:0}.grid p{margin:0}.end{margin-top:16px}main{padding-top:12px}}
+</style>
+<main>
+<header><b>失业以后　/　南川生活</b><nav><a href="05-南川商机地图.html">全城商机地图</a><a href="02-老城区.png">老城区草图</a><a href="01-全域规划.png">全域草图</a></nav></header>
+<h1>这里，谁愿意为什么付钱？</h1>
+<p><a href="05-南川商机地图.html">从正式开局看全城八区 →</a>　以下保留旧案例。比较顾客的难处、玩家能做的事和放弃的理由。</p>
+<div class="layout">
+<aside aria-label="场景选择"></aside>
+<article>
+<figure><img id="scene" alt=""><figcaption></figcaption></figure>
+<div class="bar"><span id="status"></span><span id="theme"></span></div>
+<h2 id="title"></h2>
+<div class="choice" aria-label="切换情境"></div>
+<section id="details" aria-live="polite"></section>
+<section id="cash" hidden>
+<div class="bar"><b>两拨顾客，换个价试试</b>
+<label>第一拨 <select id="p1"><option>18</option><option>24</option></select> 元</label>
+<label>第二拨 <select id="p2"><option>18</option><option>24</option></select> 元</label></div>
+<output></output>
+<small>旧剧本验算 · 10 把伞含运费共 66 元。默认周一上早班、三天早餐共 6 元、周三暂不补班。收店可得 40 元，按同一条件离交租还差 16 元。结果只供讨论，游戏内不预报销量。</small>
+</section>
+</article>
+</div>
+<footer><span>历史对照 · 独立雨天试玩与三天 Demo 已废弃。插图用于辨认地点，不代表已实现。</span><a href="../失业以后-游戏设计与开发文档-v0.8/09-需求、市场与赚钱方式.md">第 09 章 · 需求与市场</a></footer>
+</main>
+<script>
+const root='../失业以后-游戏设计与开发文档-v0.8/'
+const sections=['已废弃 · 原试玩剧本','同街扩展 · 候选','跨场景发展 · 候选']
+const scenes=[
+[0,'雨天站棚','../TuanjieProject/Reports/C4HeroV4/Default.jpg','雨街实机 · 当前为美术预览','观察客流与定价','掏 66 元进货，还是收店拿 40 元？',[
+['普通客流','有人拿纸袋挡头，有人从檐下探身看雨。','借样伞到站棚边撑开。空手乘客靠过来，也有人看了价就退回去。','顾客付伞钱。第一拨买得少，第二拨可以降价，已卖出的不重算。','先试探，再决定是否值得压住本金。'],
+['第二拨赶车','车灯靠近，有人频频看表，问还有没有现货。','已经进货，第一拨的钱已经收到。第二次翻牌前，重新看看来的是谁。','顾客要赶在发车前拿到伞。两拨客人对价格的反应可能不同。','同一批货，第二拨的判断可以改变结果。'],
+['少客','站棚也挤，但不少人手里已经有伞，邻店的货架也补满了。','进货前先问一句、撑开样伞。若没几个人回头，看看阿婆还需不需要人手。','进货前可改去帮阿婆收店，或留给自己两小时。锁定进货后不能再领同一班工钱。','识别不值得做的买卖，也是一种本事。']]],
+[0,'阿婆早点','C4/01.png','C4 晴晨 · 设计参考','确定收入与时间冲突','今天要把哪一段时间卖出去？',[
+['晴晨早班','窗口有早餐待送，阿婆忙得腾不开手。','问清班次后确认，亲手把第一袋早餐送到桌边。','阿婆付 60 元，占用三小时。周一和周三都有早班，读牌不会自动接活。','没本金也能靠两次早班交租。'],
+['雨夕收店','雨落下来，桌上还堆着要收的餐盘。','17 点前决定是否帮工，确认后收拾餐桌。','阿婆付 40 元，占用 17 至 19 点，与卖伞互斥。','收入有保障，但周三可能还要上班。']]],
+[0,'出租屋与街角','C4/04.png','C4 出租屋 · 设计参考','让收入改变生活','明早还能不能关掉闹钟？',[
+['现金够了','窗外又响起公交声，门边还有昨天剩下的伞。','回去睡、吃早餐、逗猫，或照常上班。','无人付钱也能度过这个早晨。房租只认现金，余货不会自动变现。','空出来的时间本身就有价值。'],
+['现金还差','房租尾款 200 元，早班 9 点停止报名。','看看缺口和早班工资，再决定是否出门。','即使交不齐，也能看到实际欠款和片尾。','给选择留下结果，也给失手后的玩家留一条路。']]],
+[1,'早点铺与站口','C4/01.png','复用晴晨街角 · 第 9.8 节案例','主动提案与履约','同样排着八个人，究竟卡在哪里？',[
+['班车提前','蒸柜在冒汽，前面几个人一直盯着站牌。','先问发车时间，再问阿婆能否分袋。箱子只能装四份，就只承诺四份。','乘客为准时拿到早餐买单。也可另谈由店主付配送费，同一份餐不重复收费。','做得成的四份，胜过赶不上的六份。'],
+['蒸柜故障','班车正常，只有半边蒸柜冒汽。','问阿婆缺什么。能修就谈检修，缺技能可以联系师傅或借设备。','店主可能为恢复产能付费。先谈费用与到场时间，赶不上高峰就不要保证。','多接订单解决不了出餐变慢。'],
+['预订取餐','打包袋都排好了，顾客逐个报名字。','问一句，发现他们早已付过款，只在等核销。','没人愿意额外付费。买份早餐离开，去找别的机会。','有队伍，不一定有生意。']]],
+[1,'南川里住宅','Nanchuan/02-town.png','老城区 · 空间参考','信任与重复委托','邻居为什么愿意把下一单也给你？',[
+['取件太重','邻居在驿站门口来回比划，两箱货一次搬不走。','问清楼层和电梯，分趟送、借小车，或者两个人合做。','住户为送到家付费。小车上不了楼时，先说清送到楼下还是门内。','服务边界会改变成本和口碑。'],
+['出差几天','熟人提到要出门，担心家里的猫。','先约一次见面，确认授权、到访时段和反馈方式。','主人为可靠照看付费。不能保证每天到场，就只接能做到的日期。','一笔短单有机会变成回头客。']]],
+[2,'菜市场与夜市','Nanchuan/06-night.png','夜市 · 空间参考','采购、加工与损耗','白天拿多少货，晚上能卖完？',[
+['熟果便宜','果摊临近收市，一筐熟橘子降了价。','对比散买和整筐，先在夜市试卖少量果杯，算上摊租和包材。','夜市顾客买果杯。客流不足时，熟果可能比明天的客人先到保质期。','便宜货也可能压住现金。'],
+['摊位太贵','入口人多，旁边已有两家卖同类饮品。','先问租金，观察有多少人真的停下，再选摊位、改品种或不租。','顾客付商品钱，摊租自己承担。经过的人多，未必能多卖。','选址的代价能比换价牌更大。']]],
+[2,'二手市场','Nanchuan/05-flea.png','旧货摊 · 空间参考','鉴定、维修与工具投资','收下这台旧电脑，修好后怎么用？',[
+['可以开机','摊主愿意低价卖，屏幕偶尔闪一下。','先试机、问配件价。有把握再修，修好后可以卖，也可以留下接单。','买家为可用设备付费。留作工具则占用现金，但可能减少以后租设备的成本。','自己的生产工具，也是一种回报。'],
+['无法验证','设备缺电源，卖家不愿现场测试。','谈好复检条件，或问能否按零件卖。风险过高就离开。','没人为未经核实的性能买单。若高价收下，可能赔进修理费。','信息不足时，保留现金更重要。']]],
+[2,'商务区与家中','Nanchuan/04-cbd.png','商务区 · 空间参考','技能接单与内容积累','同一项技能，卖时间还是做产品？',[
+['小店急用菜单','店主明天换季上新，旧价目表来不及改。','问清菜品和出图时间，先交一页样稿，再约定改几次、何时交。','店主为可用的成品付费。反复改稿可能挤掉另一单。','技能让玩家可以在家工作，仍有交期。'],
+['别家也有同样的麻烦','几家店都要频繁改价，单独重做很费时。','用自有素材做可编辑模板，先问两家店愿不愿意试用。','需要模板的店主按约付费。先投入的时间可能一分钱也收不回。','把重复劳动做成可复用的作品。']]],
+[2,'青溪镇与返城车','C4/13.png','C4 青溪橘园 · 远期参考','城乡供需与个人节奏','今天留在镇上，还是赶末班车？',[
+['橘园丰收','园里忙不过来，城里有熟客问能不能带一筐。','拿采摘工钱，或先谈好订单再带货。装车前核对容量、车费和到站时间。','园主付工钱，城里买家付货款。没谈妥就带货，要自己承担损耗。','同一天的时间只能安排一次。'],
+['没有订单','天气晴，沿河有人钓鱼，今天没有必须交的货。','可以赶车回城，也可以留下来吃饭、散步或钓鱼。','无需把每一段生活都变成商品。已答应的事仍要按时完成。','赚钱以后，生活本身要值得体验。']]]
+]
+const $=s=>document.querySelector(s)
+let page=0,variant=0
+function choose(label,action,group){
+ const b=document.createElement('button'); b.textContent=label;b.onclick=action;group.append(b);return b
+}
+function mark(list,n){document.querySelectorAll(list).forEach((b,i)=>b.setAttribute('aria-pressed',i===n))}
+for(const [g,label] of sections.entries()){
+ const group=document.createElement('section');group.innerHTML='<b>'+label+'</b>';$('aside').append(group)
+ scenes.forEach(([id,name],i)=>{if(id===g){const b=choose(name,()=>openScene(i),group);b.insertAdjacentHTML('afterbegin','<span>'+String(i+1).padStart(2,'0')+'</span>')}})
+}
+function openScene(i){
+ page=i;const [g,name,src,caption,theme,title,cases]=scenes[i]
+ mark('aside button',i);$('#scene').src=src.startsWith('../')?src:root+src;$('#scene').alt=name
+ $('figcaption').textContent=caption;$('#status').textContent=sections[g];$('#theme').textContent=theme;$('#title').textContent=title
+ $('.choice').replaceChildren();cases.forEach(([label],j)=>choose(label,()=>show(j),$('.choice')));show(0)
+}
+function show(j){
+ variant=j;mark('.choice button',j);const row=scenes[page][6][j]
+ $('#details').innerHTML='<div class="grid">'+['看见什么','可以先试什么','谁付钱，有什么风险'].map((label,i)=>'<div><h3>'+label+'</h3><p>'+row[i+1]+'</p></div>').join('')+'</div><div class="end"><b>这一幕值得做吗？</b>'+row[4]+'</div>'
+ $('#cash').hidden=page!==0;if(page===0)calc()
+}
+function calc(){
+ const a=+$('#p1').value,b=+$('#p2').value,normal=p=>p===18?4:1
+ const x=variant===2?2:normal(a),y=variant===2?2:variant===1?3:normal(b)
+ const delta=x*a+y*b-66,rest=10-x-y,net=90+60-6+delta-200,s=v=>v>0?'+'+v:String(v)
+ $('output').textContent='卖出 '+(x+y)+' 把　剩 '+rest+' 把　现金 '+s(delta)+' 元　利润 '+s(delta+rest*6)+' 元　｜　'+(net<0?'交租还差 '+(-net):'交租后余 '+net)+' 元'
+}
+$('#p1').onchange=$('#p2').onchange=calc;openScene(3)
+</script>
+</html>

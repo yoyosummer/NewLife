@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南川商机地图 · 失业以后</title>
+<style>
+:root{--cream:#f6f3eb;--ink:#193840;--sea:#155d5c;--faint:#61716f;--line:#d7d9cc;--gold:#ffcb70;--rust:#a44c29;--paper:#fffefa;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--cream);font-size:15px}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,dl,dd{margin:0}body{line-height:1.65}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--sea)}
+button{background:none;border:none;padding:0;text-align:left;line-height:1.4}button:focus-visible,a:focus-visible{outline:3px solid #df853d;outline-offset:2px}
+a{color:var(--sea);text-decoration:none}a:hover{text-decoration:underline}small,.note,figcaption,footer{font-size:13px;color:var(--faint)}
+[hidden]{display:none!important}main{max-width:1540px;margin:auto;padding:20px clamp(16px,3.4vw,58px) 25px}
+.brand,.bar,.between,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:600;letter-spacing:1.5px;font-size:13px}.brand a{font-weight:400;letter-spacing:0}.brand b{color:var(--rust)}
+.bar{margin:15px 0 20px}h1,h2,h3{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:750;line-height:1.32}h1{font-size:clamp(28px,3.2vw,46px);letter-spacing:.05em}h2{font-size:24px}h3{font-size:21px}
+nav{gap:3px;background:#e6e8de;border-radius:11px;padding:4px;flex-wrap:nowrap}
+nav button{padding:10px clamp(10px,1.25vw,20px);border-radius:8px;font-weight:600;white-space:nowrap}nav button[aria-pressed=true]{background:var(--ink);color:white}
+.layout{display:grid;grid-template-columns:minmax(0,1.64fr) minmax(350px,1fr);gap:clamp(18px,2.1vw,32px);align-items:start}
+.map{position:relative;isolation:isolate;border-radius:16px;overflow:hidden;background:#24464d;aspect-ratio:2848/1600}
+.map img,.map svg,.map #pins{width:100%;height:100%;position:absolute;inset:0}.map img{display:block;object-fit:cover}.map svg{pointer-events:none;overflow:visible}
+.pin{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#16353def;color:white;border:1px solid #fffb;border-radius:7px;font-size:clamp(12px,1.06vw,16px);padding:6px 10px;font-weight:600;box-shadow:0 2px 9px #06172980}
+.pin:hover,.pin[aria-pressed=true]{background:var(--gold);border-color:#ffdfa8;color:#182f33;z-index:2}.pin[aria-pressed=true]{box-shadow:0 0 0 4px #ffdc8455,0 3px 7px #0005}.pin em{font-style:normal;font-size:.83em;margin-right:5px}
+figcaption{padding:7px 0 13px}
+aside{border-radius:16px;background:var(--paper);border:1px solid var(--line);padding:clamp(16px,1.7vw,26px);box-shadow:0 6px 22px #28251204}
+.headrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.headrow span,.tag{display:inline-block;border-radius:5px;font-size:12px;letter-spacing:.03em;font-weight:600;background:#e4efea;color:var(--sea);padding:3px 7px}.headrow span:first-of-type{background:#f8e6d7;color:var(--rust)}
+aside h2{margin:13px 0 4px;font-size:clamp(22px,2vw,29px)}.loc{color:var(--faint);font-size:14px}
+.quote{background:#f6f2e6;color:#543b2a;font-family:"Songti SC",serif;font-size:17px;border-left:3px solid #dc9849;padding:12px 15px;margin:16px 0;border-radius:0 9px 9px 0}
+dl{display:grid;gap:12px}dt{font-size:13px;font-weight:650;color:var(--sea);margin-bottom:2px}dd{line-height:1.65}.last{border-top:1px solid var(--line);margin-top:17px;padding-top:12px;color:var(--faint);font-size:14px}
+.zoneintro>p{margin:6px 0 12px;color:#526660}.zoneintro .between{align-items:baseline}
+.controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.controls button,select,.minor,.goto{background:var(--paper);padding:6px 11px;border:1px solid var(--line);border-radius:7px;font-size:14px}
+.controls button[aria-pressed=true],.cards button[aria-pressed=true],.goto:hover{color:var(--sea);background:#e3eee7;border-color:var(--sea)}
+select{margin-left:auto;max-width:100%;padding-right:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:7px}
+.cards button{background:var(--paper);padding:9px 10px;border:1px solid var(--line);border-radius:9px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.cards button:hover,.controls button:hover,.minor:hover{border-color:var(--sea)}
+.cards b{font-size:15px}.cards small{font-size:12px}.cards .empty{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.goto{margin:4px 4px 0 0;padding:6px 9px}.go{background:var(--sea);border-radius:8px;color:#fff;padding:10px 16px;margin-top:12px}
+footer{margin-top:24px;padding-top:13px;border-top:1px solid var(--line)}
+#routes{grid-template-columns:repeat(3,1fr);margin-top:12px}
+#fruit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;align-items:start}
+#fruit .banner{border-radius:15px;position:relative;overflow:hidden;color:white;min-height:154px;display:flex;flex-direction:column;justify-content:end;padding:23px;background:linear-gradient(70deg,#112b30ed,#14353c20),url("../失业以后-游戏设计与开发文档-v0.8/C4/13.png") center 53%/cover}
+.banner h2{font-size:29px;margin-bottom:3px}.banner p{font-size:14px}
+#scenarios{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.field{display:grid;grid-template-columns:7em 1fr 4em;gap:13px;align-items:center;margin:16px 0}
+input[type=range]{min-width:0;width:100%;margin:0}.field b{text-align:right;font-variant-numeric:tabular-nums;color:var(--sea)}
+.check{display:flex;align-items:center;gap:7px}.check input{width:17px;height:17px}
+.total{margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.total div{padding:14px;background:#edf1e9;border-radius:10px}.total b{display:block;font-size:clamp(22px,2.1vw,32px);color:var(--sea);font-variant-numeric:tabular-nums}
+.total b.negative{color:var(--rust)}.ledger{padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px;display:flex;justify-content:space-between;gap:8px}
+@media(max-width:940px){.layout,#fruit{grid-template-columns:1fr}main{max-width:800px}.pin{font-size:14px}.cards{grid-template-columns:repeat(3,1fr)}.bar{gap:16px}#fruit{gap:14px}}
+@media(max-width:600px){main{padding-top:14px}.brand{font-size:12px;letter-spacing:0}.bar{margin:9px 0 13px;gap:10px}nav{width:100%;justify-content:space-evenly}nav button{flex:1;text-align:center;font-size:14px;padding:9px 4px}.pin{padding:3px 5px;font-size:11px;border-radius:5px}.pin em{margin-right:2px}.controls button,select{padding:6px 8px;font-size:13px}.cards,#routes{grid-template-columns:repeat(2,1fr)}.cards button{padding:8px}.cards b{font-size:14px}h2{font-size:21px}.layout{gap:14px}.zoneintro p{font-size:14px}.field{gap:8px;grid-template-columns:6em 1fr 3.5em}figcaption{font-size:12px}.map{border-radius:10px}aside{border-radius:12px}.banner h2{font-size:24px}}
+#localCase{margin-top:16px;padding:16px 18px;background:#fffefa;border:1px solid var(--line);border-radius:12px}
+#localCase p{margin-top:7px}.flags{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}.flags label{cursor:pointer}.blocked{color:var(--rust);max-width:9em;text-align:right}.earn{color:var(--sea);white-space:nowrap}#localCase .ledger{align-items:center}
+</style>
+<main>
+<header class="brand"><span><b>失业以后</b>　/　城市设计讨论稿</span><a href="../失业以后-游戏设计与开发文档-v0.8/09B-南川市商机与场景.md">阅读设计文档 ↗</a></header>
+<div class="bar"><h1>南川商机地图</h1><nav aria-label="查看方式"><button data-tab="areas">逛八个区</button><button data-tab="links">跨区生意</button><button data-tab="fruit">算一笔账</button></nav></div>
+<div class="layout" id="atlas">
+<div>
+<figure><div class="map"><img src="../TuanjieProject/Assets/Art/Concept/NewLife_World_Map_C4_2K.png" alt="南川市全景，老城区居中，西邻大学城和商务区，东接园区及青溪镇，南面临江"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg><div id="pins" aria-label="选择区域"></div></div>
+<figcaption id="hint"></figcaption></figure>
+<section id="local">
+<div class="zoneintro"><div class="between"><h2 id="ztitle"></h2><small id="audience"></small></div><p id="zintro"></p></div>
+<div class="controls" id="filter"><button data-time="全">全天</button><button data-time="早">早</button><button data-time="午">午</button><button data-time="晚">晚</button><select id="need" aria-label="主要投入"><option value="全">主要投入不限</option><option>工时</option><option>垫资</option><option>技能</option><option>信任</option></select></div>
+<div class="cards" id="cards" aria-label="当地情境"></div>
+</section>
+<section id="linked" hidden><h2>从一单，做到下一单</h2><div class="cards" id="routes" aria-label="选择跨区路线"></div><section id="localCase" hidden></section></section>
+</div>
+<aside aria-live="polite" id="detail"></aside>
+</div>
+<section id="fruit" hidden>
+<div>
+<div class="banner"><h2>一车橘子，带多少回城？</h2><p>青溪镇采买　/　跑团预订　/　夜市散卖</p></div>
+<div id="scenarios"><button class="minor" data-preset="0">只做预订</button><button class="minor" data-preset="1">夜市顺利</button><button class="minor" data-preset="2">夜市卖一份</button><button class="minor" data-preset="3">雨天没人订</button></div>
+<div class="note">采购前比较几种选择。每份进价 3 元，跑团每份付 6 元，整批运费 12 元，出摊另付 8 元。</div>
+<div id="inputs"></div>
+<p class="note">先留足预订再卖散客，未卖出的果子可留存或记损。已签订单需按约交付，雨天例子是假设订货前就得知活动取消。</p>
+</div>
+<aside id="bill" aria-live="polite"></aside>
+</section>
+<footer><span>8 个区域　·　40 个候选情境　·　6 条经营路线　｜　供设计评审，游戏中需自行发现</span><span><a href="06-社区水果经营.html">社区水果生意</a>　<a href="01-全域规划.png">全域草图</a>　<a href="02-老城区.png">老城街巷</a>　<a href="03-青溪镇.png">青溪镇</a></span></footer>
+</main>
+<script>
+const zones=[
+ {
+  "code": "老",
+  "name": "老城区",
+  "x": 48.7,
+  "y": 57.3,
+  "ask": "先挣到今天的钱，还是留点时间找客人？",
+  "sites": "南川路、北街、夜市广场",
+  "hook": "早点铺给稳定班次，旧货行和菜摊给货源，驿站让玩家认识第一批住户。",
+  "shift": "雨停后伞摊没了客人，回北街问问谁需要人手。",
+  "audience": "老居民、通勤客、小店",
+  "items": [
+   {
+    "key": "老1",
+    "name": "早点铺缺人",
+    "times": "早",
+    "need": "工时",
+    "mode": "固定",
+    "site": "阿婆早点",
+    "observe": "阿婆在白板上擦掉一个名字，窗口和堂食都有人等。",
+    "tryit": "看报名截止时间和工时，先问能否只顶前半班。",
+    "pay": "阿婆按确认的工时付钱，第一趟从窗口端到桌边。",
+    "loss": "原店员回来或名额已满就不能再报。别把问价当上班。",
+    "future": "留下可替班的时段，或保留自由早晨。"
+   },
+   {
+    "key": "老2",
+    "name": "赶车人的早餐",
+    "times": "早",
+    "need": "工时",
+    "mode": "变化",
+    "site": "早点铺到站口",
+    "observe": "队伍里几个人总回头看站牌，阿婆的蒸柜还在冒汽。",
+    "tryit": "问清发车时间和谁已付款，征得同意后试送一袋。",
+    "pay": "乘客付跑腿费，或店主按准时送达的份数付费。",
+    "loss": "若只是在排队核销，没人需要配送。箱子太小就缩单。",
+    "future": "和店主约定一个取货窗口，收隔天预订。"
+   },
+   {
+    "key": "老3",
+    "name": "这批旧货值多少",
+    "times": "午晚",
+    "need": "技能",
+    "mode": "组合",
+    "site": "北街旧货行",
+    "observe": "一批折叠桌和风扇刚送到。几张桌子的锁扣松了，摊主不敢直接收。",
+    "tryit": "先问能否试用，检查锁扣、试开风扇。可以只接检测，也可请师傅估价。",
+    "pay": "物主为验货或修复付款，买断后由下家按成色出价。",
+    "loss": "缺配件或无法试机时只谈寄售。未经授权不能拆卖。",
+    "future": "积累检测记录，给回收点做固定验机。"
+   },
+   {
+    "key": "老4",
+    "name": "收市前的一筐果",
+    "times": "午晚",
+    "need": "垫资",
+    "mode": "组合",
+    "site": "菜市场与夜市",
+    "observe": "果摊把软熟果单独装筐，夜市饮品摊却已经排了两家。",
+    "tryit": "查可用份量、保鲜和摊费，先试一小批果杯，也可卖整果。",
+    "pay": "夜市顾客为方便食用买单，按实际售出数收钱。",
+    "loss": "客流差就停止切果。未售整果与已切果分开算损耗。",
+    "future": "向果商谈小批留货，根据预订决定加工量。"
+   },
+   {
+    "key": "老5",
+    "name": "驿站的最后两栋楼",
+    "times": "午晚",
+    "need": "工时",
+    "mode": "提案",
+    "site": "北街驿站",
+    "observe": "货架上同两栋楼的重箱积了两天，取件人分两趟才搬完。",
+    "tryit": "征得住户同意，借车试送一箱，谈清楼下还是入户。",
+    "pay": "住户按送达付钱，或和驿站约定分栋派送费。",
+    "loss": "若已有免费上楼服务就不用抢单。没有授权不得取件。",
+    "future": "按楼栋预约时段，接不了的楼层请搭档。"
+   }
+  ]
+ },
+ {
+  "code": "居",
+  "name": "居民新区",
+  "x": 38.7,
+  "y": 10.8,
+  "ask": "住户愿不愿意把下一次也交给你？",
+  "sites": "小区门厅、社区公园、宠物店",
+  "hook": "这里的稀缺条件是准时、信任和能否反复上门。",
+  "shift": "节假日有家庭出行，也有家庭不在家，照看与保洁的需求会反向变化。",
+  "audience": "双职工家庭、老人、养宠住户",
+  "items": [
+   {
+    "key": "居1",
+    "name": "交房前两小时",
+    "times": "早午",
+    "need": "工时",
+    "mode": "固定",
+    "site": "物业服务台",
+    "observe": "钥匙牌旁贴着空房清洁班，下午有人来看房。",
+    "tryit": "先看房型和工具，按清单做一间，再确认要不要接下一间。",
+    "pay": "物业验收空房后按间结，空置房须有授权。",
+    "loss": "房客还没搬走就改时间，不能把私人物品清走。",
+    "future": "约固定退房班，或转做入住后的定期保洁。"
+   },
+   {
+    "key": "居2",
+    "name": "替邻居看猫",
+    "times": "早晚",
+    "need": "信任",
+    "mode": "变化",
+    "site": "宠物店与住宅",
+    "observe": "熟客问长假寄养是否还有空位，店里只剩大狗笼。",
+    "tryit": "提出先见一次猫，确认进门授权、喂量和每天到访时间。",
+    "pay": "主人按约定的到访记录付费，可先试一天。",
+    "loss": "陌生人或时段不稳容易被拒。主人改请家人就没单。",
+    "future": "留下主人认可的照护记录，下次出行再预约。"
+   },
+   {
+    "key": "居3",
+    "name": "刚搬家缺一张桌",
+    "times": "午晚",
+    "need": "技能",
+    "mode": "组合",
+    "site": "小区门厅",
+    "observe": "住户在量电梯，二手桌板能进，桌架过宽。",
+    "tryit": "带尺复测，报拆装、搬运或连桌送装三种价。",
+    "pay": "住户验收尺寸、稳定性和摆放位置后付约定费用。",
+    "loss": "桌架不能拆就改找折叠桌，先买下会压货。",
+    "future": "与旧货行协作，按户型配齐入住用品。"
+   },
+   {
+    "key": "居4",
+    "name": "下班后取菜",
+    "times": "早晚",
+    "need": "信任",
+    "mode": "提案",
+    "site": "社区自提柜",
+    "observe": "有人在群里问晚到能否留菜，远处早市价格更低。",
+    "tryit": "只收确认的品种和数量，先约一栋楼，谈好缺货替代。",
+    "pay": "住户按实收菜款和约定服务费结算，预付先记待履约。",
+    "loss": "品种换了没征得同意就要退。附近店降价时可能没人跟单。",
+    "future": "按周汇总预订，比较自提与逐户送达的时间。"
+   },
+   {
+    "key": "居5",
+    "name": "家门口的旧物寄卖",
+    "times": "午晚",
+    "need": "信任",
+    "mode": "提案",
+    "site": "社区活动室",
+    "observe": "储藏间腾空，几户人家舍不得扔折叠椅，也没空守摊。",
+    "tryit": "登记物主、底价和归还日，拍一件经授权的样品试挂。",
+    "pay": "售出后按约抽佣，货款余款归物主。",
+    "loss": "无人接手要按时退回。没取得出租权就不能转租。",
+    "future": "从一次寄卖发展成社区定期交换日。"
+   }
+  ]
+ },
+ {
+  "code": "商",
+  "name": "商务区",
+  "x": 16.6,
+  "y": 51.4,
+  "ask": "客户愿意花多少钱，换你准时交付？",
+  "sites": "写字楼、咖啡店、打印店",
+  "hook": "求职与做生意可能争用同一个下午。交付和到账也可能不在同一天。",
+  "shift": "工作日午间需求集中，远程办公或会议取消会迅速改变份数。",
+  "audience": "职员、行政、初创团队",
+  "items": [
+   {
+    "key": "商1",
+    "name": "重新投一份简历",
+    "times": "早午",
+    "need": "技能",
+    "mode": "固定",
+    "site": "写字楼招聘栏",
+    "observe": "一家公司换了招聘海报，只留两个面试时段。",
+    "tryit": "查看技能要求和通勤，投递后先等回音，收到邀请再排时间。",
+    "pay": "企业录用后按劳动约定发薪，投递和面试都不发工资。",
+    "loss": "面试与已接订单撞期，要提前改约或安排代送。",
+    "future": "保留工资和周末副业，也能以后再离职。"
+   },
+   {
+    "key": "商2",
+    "name": "开会前送到前台",
+    "times": "早午",
+    "need": "工时",
+    "mode": "变化",
+    "site": "写字楼大厅",
+    "observe": "前台堆着菜单，行政正挨个确认参会人数。",
+    "tryit": "问清门禁和开会时间，先做一层楼的集中取送，餐款由公司直付店家。",
+    "pay": "行政按准时签收的份数付配送费，先核对结款日。",
+    "loss": "访客不能上楼就改前台交接。临时改线上，未确认的份数消失。",
+    "future": "约固定供餐日，忙时分楼请人送。"
+   },
+   {
+    "key": "商3",
+    "name": "一张总在改的价目表",
+    "times": "午晚",
+    "need": "技能",
+    "mode": "提案",
+    "site": "咖啡店或家中电脑",
+    "observe": "店员拿胶带一条条改价，同商场好几家店都在换季。",
+    "tryit": "用自有素材做一页样张，先谈格式、修改轮数和使用范围。",
+    "pay": "店主为可用成品付设计费，愿意自己改价的可买模板使用权。",
+    "loss": "店家已有总部模板时改谈代填。反复改稿会挤掉下一单。",
+    "future": "授权多店使用通用版，按需接定制和更新。"
+   },
+   {
+    "key": "商4",
+    "name": "办公室撤场",
+    "times": "午晚",
+    "need": "工时",
+    "mode": "组合",
+    "site": "共享办公区",
+    "observe": "门口贴着退租通知，桌椅要清，显示器已经被圈走。",
+    "tryit": "和负责人逐件核对处置权限，先报贴标清点，再谈拆装外运。",
+    "pay": "租户按清空验收付服务费，可另约出售获授权物品。",
+    "loss": "新租户接手家具时只剩清点工作，不能再次卖出。",
+    "future": "为物业做退租周转，按批交给旧货行。"
+   },
+   {
+    "key": "商5",
+    "name": "月底对不上账",
+    "times": "早午晚",
+    "need": "技能",
+    "mode": "提案",
+    "site": "小公司与居家书桌",
+    "observe": "熟识店主每晚都在重复录入两份进销表。",
+    "tryit": "拿对方同意的示例在电脑上做一次核对，约好验收差异。",
+    "pay": "店主为整理结果、可复用的表格或后续维护付费。",
+    "loss": "数据格式常变时维护会超时。原系统已能导出就先教操作。",
+    "future": "保留自己的通用工具，客户数据独立交还。"
+   }
+  ]
+ },
+ {
+  "code": "街",
+  "name": "商业中心",
+  "x": 20.2,
+  "y": 87.6,
+  "ask": "看起来最热闹的地方值得交摊租吗？",
+  "sites": "步行街、商场中庭、沿街橱窗",
+  "hook": "人流、停留、场租和转化要分开看。",
+  "shift": "新品首发、撤展、降雨能让同一条路在几小时内换掉客群。",
+  "audience": "门店、品牌、游客",
+  "items": [
+   {
+    "key": "街1",
+    "name": "闭店后换橱窗",
+    "times": "晚",
+    "need": "工时",
+    "mode": "固定",
+    "site": "商场员工通道",
+    "observe": "海报已经送到，店员在找闭店后能留下来的人。",
+    "tryit": "问清撤旧、清点和收尾工时，确认回家交通再签班。",
+    "pay": "店长按班结，撤下物品按清单交回。",
+    "loss": "末班车赶不上就要算打车费。商场自带人员时岗位会满。",
+    "future": "积累陈列经验，争取独立负责一间店。"
+   },
+   {
+    "key": "街2",
+    "name": "试衣间外的长队",
+    "times": "午晚",
+    "need": "技能",
+    "mode": "变化",
+    "site": "服装店",
+    "observe": "几位顾客问今天能不能拿到改好裤脚的衣服。",
+    "tryit": "确认尺寸、机器和交期，先试一件，也能只送往合作裁缝店。",
+    "pay": "店主按合格改衣件数结算，代送则只收跑腿费。",
+    "loss": "尺码有现货可换时需求消失。接急单要预留返工时间。",
+    "future": "和周边几家店约固定取送时间。"
+   },
+   {
+    "key": "街3",
+    "name": "新店缺一套图",
+    "times": "早午",
+    "need": "技能",
+    "mode": "组合",
+    "site": "步行街新店",
+    "observe": "菜单上有价没图，橱窗贴着周末开业。",
+    "tryit": "只拍一款样品，再报拍摄、修图、排菜单或整套开业物料。",
+    "pay": "店主验收可用的图片与文件后按约付款。",
+    "loss": "总部已给素材就只接排版。印刷前先确认版本。",
+    "future": "把换季更新和新品拍摄做成按次合作。"
+   },
+   {
+    "key": "街4",
+    "name": "中庭里的快闪摊",
+    "times": "午晚",
+    "need": "垫资",
+    "mode": "提案",
+    "site": "商场中庭",
+    "observe": "主入口客流大却没几个人停，侧门有人坐着等孩子。",
+    "tryit": "比较租费，借样品试陈列，问清寄售分成再决定租位。",
+    "pay": "顾客为礼盒或小物付款。自营扣摊费，寄售扣约定分成。",
+    "loss": "人多也可能卖不掉。找不到合适点位就把货带回原店。",
+    "future": "有稳定复购后才考虑常设柜台。"
+   },
+   {
+    "key": "街5",
+    "name": "散场时的寄存处",
+    "times": "午晚",
+    "need": "信任",
+    "mode": "提案",
+    "site": "商场服务台",
+    "observe": "观众提着购物袋问能否先寄放，免费柜已经亮满。",
+    "tryit": "与场地方谈有人值守的临时柜，约定凭证、容量和取件截止。",
+    "pay": "顾客按件付费，或主办方买下整段服务。",
+    "loss": "免费柜重新空出后不再接新单。已收物品仍须完成交还。",
+    "future": "给不同活动提供可预约的寄存服务。"
+   }
+  ]
+ },
+ {
+  "code": "学",
+  "name": "大学城",
+  "x": 18.6,
+  "y": 21.7,
+  "ask": "毕业的人急着走，开学的人还没来。",
+  "sites": "校门、宿舍外、打印店、小吃街",
+  "hook": "集中出现的需求有明确结束时间。跨学期囤货会占住现金和空间。",
+  "shift": "开学、考试、毕业和寒暑假，决定哪种货有人要。",
+  "audience": "学生、社团、教师",
+  "items": [
+   {
+    "key": "学1",
+    "name": "装订店的晚班",
+    "times": "午晚",
+    "need": "工时",
+    "mode": "固定",
+    "site": "校门打印店",
+    "observe": "打印店贴出临时班次，柜台上排着编号的文件袋。",
+    "tryit": "核对工时，按订单分袋装订，错页先重新确认。",
+    "pay": "打印店按完成的班次付钱。",
+    "loss": "提交截止后班次减少，假期可能不开门。",
+    "future": "熟悉规格后接活动手册的制作。"
+   },
+   {
+    "key": "学2",
+    "name": "离校前清空宿舍",
+    "times": "早午晚",
+    "need": "垫资",
+    "mode": "变化",
+    "site": "宿舍门口",
+    "observe": "学生在搬行李，门边放着贴了离校日期的台灯和小桌。",
+    "tryit": "现场问权属和底价。先找下家再买断，没仓位就代卖。",
+    "pay": "下家验货后付货款，代卖时只留约定佣金。",
+    "loss": "一车货里坏件太多，运费和保管费足以吃掉差价。",
+    "future": "建立按品类验货的回收日，向新租客卖套装。"
+   },
+   {
+    "key": "学3",
+    "name": "社团活动缺物料",
+    "times": "午晚",
+    "need": "技能",
+    "mode": "组合",
+    "site": "社团活动室",
+    "observe": "摊主拿着手机上的海报问哪里能赶上明天布场。",
+    "tryit": "先取授权文件核样，再把改尺寸、印制、送场拆开报价。",
+    "pay": "社团负责人按到场且可用的件数和设计约定结算。",
+    "loss": "场地改期可保留文件，印错日期的成品难再用。",
+    "future": "沿用自己的版式，为下次活动更新内容。"
+   },
+   {
+    "key": "学4",
+    "name": "新生少带一件行李",
+    "times": "早午",
+    "need": "垫资",
+    "mode": "提案",
+    "site": "校门报到点",
+    "observe": "新生拖着箱子四处问衣架、台灯、收纳箱怎么买齐。",
+    "tryit": "先收尺码和床位限制，问能否在校门自取，再凑一套样品。",
+    "pay": "学生按实际选中的单品或组合价付款。",
+    "loss": "学校已统一配发就取消对应商品。宿舍禁用的设备不进货。",
+    "future": "把租用、回收和下一届翻新分开谈。"
+   },
+   {
+    "key": "学5",
+    "name": "晚自习后的热饭",
+    "times": "晚",
+    "need": "工时",
+    "mode": "提案",
+    "site": "小吃街",
+    "observe": "学生出来时店家已经开始洗锅，几个人扑了空。",
+    "tryit": "先问店家最晚能留几份，约校门固定取餐时间。",
+    "pay": "小店按实际核销付组织费，或顾客支付约定配送费。",
+    "loss": "晚课取消或店铺延长营业，提前备太多会浪费。",
+    "future": "按课表做预约取餐，假期主动停掉。"
+   }
+  ]
+ },
+ {
+  "code": "工",
+  "name": "工业园区",
+  "x": 80.6,
+  "y": 63.1,
+  "ask": "一趟车多装多少，才值得专门跑一趟？",
+  "sites": "仓库、批发档口、工厂门岗、物流站",
+  "hook": "稳定日结、大宗供给、运输和设备服务集中在这里。",
+  "shift": "到货、换班和车辆返空都有时点，错过窗口会多出一段等待。",
+  "audience": "厂工、批发商、车队",
+  "items": [
+   {
+    "key": "工1",
+    "name": "仓库的缺口",
+    "times": "早晚",
+    "need": "工时",
+    "mode": "固定",
+    "site": "分拣仓",
+    "observe": "仓门挂着到货班次，装卸区一排箱子待分。",
+    "tryit": "核对体力、结束时间和班车，先做一段扫码分拣。",
+    "pay": "仓库核班后按约日结，异常件单独交接。",
+    "loss": "车晚点可能要等，确认前问清候工算不算工时。",
+    "future": "选择稳定班表或只在空档接班。"
+   },
+   {
+    "key": "工2",
+    "name": "返程的半辆空车",
+    "times": "午晚",
+    "need": "信任",
+    "mode": "变化",
+    "site": "物流调度台",
+    "observe": "送完货的司机正要回城，车厢还有半边空着。",
+    "tryit": "核实货主、路线和载量，先撮合一批同向货，核对装卸时间。",
+    "pay": "货主按签收付运费，玩家只收明示的协调费或自营运费。",
+    "loss": "绕行超过约定或无授权就不装。错过发车只好另约。",
+    "future": "与车队谈固定回程舱位，无货时要承担约定空置费。"
+   },
+   {
+    "key": "工3",
+    "name": "整箱价的诱惑",
+    "times": "早午",
+    "need": "垫资",
+    "mode": "提案",
+    "site": "日杂批发档口",
+    "observe": "一把伞零拿贵，整箱便宜，附近几家店都不想压整箱。",
+    "tryit": "先向店主收意向，按已确认份数拆箱，算进运费和余量。",
+    "pay": "各店按收到的件数付批发配送价，余货由买断方持有。",
+    "loss": "天气转晴或零售商补货后，未确认的意向可能归零。",
+    "future": "按几家店的补货周期拼批，逐渐缩短库存周转。"
+   },
+   {
+    "key": "工4",
+    "name": "夜班交接的一顿饭",
+    "times": "早晚",
+    "need": "工时",
+    "mode": "组合",
+    "site": "工厂门岗",
+    "observe": "下夜班的人排在便利店门外，下一班只有短暂休息。",
+    "tryit": "先谈门岗交接，店家供餐，按班组分袋并核对温度与时间。",
+    "pay": "班组按签收付餐费，店主可另雇玩家做分袋和送达。",
+    "loss": "食堂延时就失去散客，别把未承诺人数算进订单。",
+    "future": "根据轮班表调整预订餐量，忙时另找人送。"
+   },
+   {
+    "key": "工5",
+    "name": "闲着的封箱机",
+    "times": "早午",
+    "need": "技能",
+    "mode": "提案",
+    "site": "设备间与小仓",
+    "observe": "两家小店偶尔集中发货，单独买机器都嫌贵。",
+    "tryit": "确认设备可商用及操作资格，试封一件，再谈代封或分时租用。",
+    "pay": "商家按合格包裹或实际租时付费，押金另记。",
+    "loss": "维修期间不可接重叠租单。退还押金不当经营损失。",
+    "future": "集中处理季节货，比较买设备、临租和外包。"
+   }
+  ]
+ },
+ {
+  "code": "乡",
+  "name": "郊区乡镇",
+  "x": 86.4,
+  "y": 21.1,
+  "ask": "一筐橘子今天卖掉，还是带回城里？",
+  "sites": "青溪镇、早市、橘园、加工点、返城车",
+  "hook": "成熟期、分级、损耗和末班车把进价变成一次取舍。",
+  "shift": "丰收时货便宜但集中上市。周末游客加价买体验，工作日主要看本地需求。",
+  "audience": "果农、赶集人、返乡者",
+  "items": [
+   {
+    "key": "乡1",
+    "name": "果园短工",
+    "times": "早午",
+    "need": "工时",
+    "mode": "固定",
+    "site": "青溪橘园",
+    "observe": "果园挂出今日缺工人数，树下堆着空筐。",
+    "tryit": "看分级标准和结算方式，试分一筐，预留返程时间。",
+    "pay": "园主按合格工时或合格筐数付工钱，果子仍归园主。",
+    "loss": "雨天停采就先问是否要室内分级，不能直接带果回家。",
+    "future": "留下可到场日期，旺季做固定协作。"
+   },
+   {
+    "key": "乡2",
+    "name": "卖相不好的好果",
+    "times": "早午",
+    "need": "垫资",
+    "mode": "变化",
+    "site": "早市与橘园",
+    "observe": "外皮有疤的鲜果另放一堆，果商只挑礼盒品相。",
+    "tryit": "试吃和检查可用率，先问城里订单，再谈分级小批收货。",
+    "pay": "城里买家按验收等级付钱，坏果和车费由约定方承担。",
+    "loss": "成色不符会被拒，熟度太高留不到明天。",
+    "future": "把鲜食、加工和礼盒分给不同买家。"
+   },
+   {
+    "key": "乡3",
+    "name": "赶不上收货车",
+    "times": "午晚",
+    "need": "工时",
+    "mode": "组合",
+    "site": "快递站与加工点",
+    "observe": "收货车快走了，散户的纸箱尺寸不合，果子还没分完。",
+    "tryit": "借用合规包装台，按客户分别称重、分装、贴签和交接。",
+    "pay": "果农为合格发出的包裹付打包服务费。",
+    "loss": "赶不上就先谈暂存和改发，不能把未揽件写成已发货。",
+    "future": "提前集中备箱，旺季再租封箱设备。"
+   },
+   {
+    "key": "乡4",
+    "name": "城里订菜，镇上留货",
+    "times": "早",
+    "need": "信任",
+    "mode": "提案",
+    "site": "青溪早集",
+    "observe": "摊主常问明天该带多少菜，社区熟客却总是错过早市。",
+    "tryit": "前晚锁定已确认份数和替代品，早上只收符合清单的菜。",
+    "pay": "住户付菜款与约定服务费，摊主按供货单结算。",
+    "loss": "下雨缺菜就先征求替换，车次取消及时退款或改约。",
+    "future": "每周固定两次，客少时缩到一次，保留在镇上生活的时间。"
+   },
+   {
+    "key": "乡5",
+    "name": "茶馆外的半日游",
+    "times": "午晚",
+    "need": "信任",
+    "mode": "提案",
+    "site": "茶馆与河岸",
+    "observe": "游客问橘园能不能进去，园主正忙着装车。",
+    "tryit": "先谈进入与拍摄许可，约好人数、集合点和回程。",
+    "pay": "游客按实际参加付体验费，园主与带队人按约分账。",
+    "loss": "园主拒绝开放就改茶馆体验，没谈妥不能卖票。",
+    "future": "按季节接预约小团，淡季回城做别的事。"
+   }
+  ]
+ },
+ {
+  "code": "江",
+  "name": "滨江休闲区",
+  "x": 91.7,
+  "y": 90.7,
+  "ask": "周末的人潮，能不能撑起平日的生活？",
+  "sites": "江岸步道、草坪、码头、活动广场",
+  "hook": "天气和活动改变停留时间。设备可自用、出租，也会有空置和归还风险。",
+  "shift": "晴天长时间停留，突雨使拍摄取消、寄存与收纳变忙。",
+  "audience": "跑团、游客、家庭、主办方",
+  "items": [
+   {
+    "key": "江1",
+    "name": "活动结束后",
+    "times": "晚",
+    "need": "工时",
+    "mode": "固定",
+    "site": "滨江活动广场",
+    "observe": "公告板列出散场清场班次，台下还有成摞折椅。",
+    "tryit": "核对集合点和结束时间，按场地方清单回收桌椅。",
+    "pay": "主办方按签退和交接记录付工钱。",
+    "loss": "活动取消时先核对已确认班次的取消条款。",
+    "future": "熟悉搭撤流程后承接小型布场。"
+   },
+   {
+    "key": "江2",
+    "name": "突然变天的步道",
+    "times": "午晚",
+    "need": "垫资",
+    "mode": "变化",
+    "site": "码头出口",
+    "observe": "人群往檐下移，有人护着相机，有人已经有人来接。",
+    "tryit": "借样品试问，比较防水袋、雨具和附近免费避雨处。",
+    "pay": "急着走的游客按件买，能等的人可能一件也不要。",
+    "loss": "短雨即停或便利店更近，剩货只占用现金。",
+    "future": "与寄存点合作按需补货，晴天收回耐用品。"
+   },
+   {
+    "key": "江3",
+    "name": "一张全家福",
+    "times": "早晚",
+    "need": "技能",
+    "mode": "组合",
+    "site": "江边观景台",
+    "observe": "一家人轮流给彼此拍照，总少一个人入镜。",
+    "tryit": "先问意愿和授权，展示样片，谈清快拍、修片或加印。",
+    "pay": "家庭按选定的照片或约定时段付费，交付后确认。",
+    "loss": "路人帮忙就够时没有付费需求。未授权不得公开样片。",
+    "future": "把愿意回访的家庭约到下次纪念日。"
+   },
+   {
+    "key": "江4",
+    "name": "少带一套野餐装备",
+    "times": "早午",
+    "need": "垫资",
+    "mode": "提案",
+    "site": "滨江草坪",
+    "observe": "有人拖着整车装备找座位，旁边一家只带了吃的。",
+    "tryit": "先确认场地与出租权，用一套折椅和垫子试租，记录归还点。",
+    "pay": "游客按时付租金，押金与损坏赔偿分开记。",
+    "loss": "下雨会提前归还，清洗和晾干期间不能再租。",
+    "future": "按预约备货，也可以停租，把周末留给自己。"
+   },
+   {
+    "key": "江5",
+    "name": "跑团终点的补给桌",
+    "times": "早晚",
+    "need": "信任",
+    "mode": "提案",
+    "site": "江堤折返点",
+    "observe": "领队在数人数，路边店还没开，水站离终点很远。",
+    "tryit": "问清路线是否固定、谁提供桌子和场地，先按确认人数配水和水果。",
+    "pay": "领队按验收人数结整单，额外散客独立购买。",
+    "loss": "临时改线就谈移动交接。自带补给的成员不再算销量。",
+    "future": "按训练日预约，和果商约小批到货。"
+   }
+  ]
+ }
+]
+const routes=[
+ {
+  "name": "毕业搬家",
+  "steps": [
+   "学2",
+   "老3",
+   "居3"
+  ],
+  "ask": "桌子值钱，还是帮人把它搬走更值钱？",
+  "how": "先找需要清空宿舍的人，再到旧货行验货估价，最后到新区量门、送装。先试一张折叠桌。",
+  "alt": "没仓位就让买卖双方直接成交，只接送装。也能自己买断翻新，赚差价但承担卖不掉的风险。",
+  "loss": "住户换了家具或桌架进不了电梯，回收商只愿出低价。未买断时能直接退出，买断后只能改卖或留用。"
+ },
+ {
+  "name": "一车橘子",
+  "steps": [
+   "乡2",
+   "工2",
+   "老4",
+   "江5"
+  ],
+  "ask": "返程车恰好有空位，值得包下一批吗？",
+  "how": "先问跑团确认人数，向果农验果，再问返空车。到城里分出预订，余量才给夜市。",
+  "alt": "只替人分装拿工钱，或买断一批按品质分流。跑团要整果，夜市可加工，不重复计算同一批果。",
+  "loss": "周末降雨，跑团改期。未成交就缩量，已签的先谈改期或退款，已切果须在保鲜期内处置。"
+ },
+ {
+  "name": "赶时间的一餐",
+  "steps": [
+   "老2",
+   "商2",
+   "工4"
+  ],
+  "ask": "固定客人能不能让你少跑一趟？",
+  "how": "从站口试送，留下有意愿的公司行政联系方式。隔天试一层会议餐，之后再评估园区晚班。",
+  "alt": "让店家收餐款，自己按签收拿配送费。也可买断供餐。一条线做熟后按时段接回头单。",
+  "loss": "上午会议延迟挤掉下午备餐，别硬接第二单。可以只做一栋楼，或征得同意后找人交接。"
+ },
+ {
+  "name": "一套菜单",
+  "steps": [
+   "商3",
+   "街3",
+   "学3"
+  ],
+  "ask": "设计师怎样从一次改价走到反复销售？",
+  "how": "在家改好咖啡店的第一张价目表，再为新店拍图，联系大学城印店和社团做小批活动物料。",
+  "alt": "先收定制费，保留通用版式权利后另售模板。也能让印店收印刷费，只接校样。",
+  "loss": "每家都要重做就没有复用收益。客户专属素材不能转卖，打印错版要按约返工。"
+ },
+ {
+  "name": "周末的折椅",
+  "steps": [
+   "居5",
+   "江4",
+   "街5"
+  ],
+  "ask": "卖掉赚一笔，还是租出去再收回来？",
+  "how": "先问物主能否另签出租授权。周末在江边试租，和有余量的商场服务台另谈归还与寄存。",
+  "alt": "寄卖抽佣和出租分成二选一。寄存费、清洗费与空置都计成本，押金不能花作利润。",
+  "loss": "商场不同意收大件就约原地归还。要出售时先结清租约，受潮的椅子必须晾干才能出租。"
+ },
+ {
+  "name": "下班取菜",
+  "steps": [
+   "居4",
+   "乡4",
+   "工2",
+   "老5"
+  ],
+  "ask": "能否先拿到订单，再决定要带多少货？",
+  "how": "晚间在新区收清单，次日赶青溪早集，有合适返程车才拼运，和驿站另谈分栋交接。",
+  "alt": "单做采购或末段上楼也成立。顾客自提省一次运输，能按时在家的人另约上门。",
+  "loss": "返程货车发车太早就找本地货源，替代品需重新确认。人少时合并自提点或停一周。"
+ }
+]
+const $=q=>document.querySelector(q)
+const all=q=>[...document.querySelectorAll(q)]
+const areaFor=k=>zones.find(z=>z.code===k[0])
+const itemFor=k=>areaFor(k).items.find(a=>a.key===k)
+const tag=t=>'<span>'+t+'</span>'
+const row=(label,txt)=>'<div><dt>'+label+'</dt><dd>'+txt+'</dd></div>'
+function pressed(el,value){el.setAttribute('aria-pressed',String(value))}
+function button(group,txt,action,active,cls=''){
+ const b=document.createElement('button')
+ b.className=cls;b.innerHTML=txt;b.onclick=action
+ if(active!==null)pressed(b,active)
+ $(group).append(b)
+ return b
+}
+let z=zones[0],sel=z.items[0].key,time='全',need='全',route=0,tab='areas'
+function setTab(t){
+ tab=t
+ all('nav button').forEach(b=>pressed(b,t===b.dataset.tab))
+ $('#atlas').hidden=t==='fruit';$('#fruit').hidden=t!=='fruit'
+ $('#local').hidden=t!=='areas';$('#linked').hidden=t!=='links'
+ if(t==='fruit'){calc();return}
+ if(t==='areas')drawArea()
+ else drawRoute()
+ drawMap()
+}
+function switchTab(t){
+ setTab(t)
+ if(location.protocol==='file:'||location.protocol.startsWith('http')){
+  const url=new URL(location.href);url.hash=t
+  try{history.replaceState(null,'',url.href)}catch{}
+ }
+}
+function pickZone(zone,key){
+ z=zone;sel=key||''
+ if(key||tab==='links'){need='全';time='全'}
+ switchTab('areas')
+}
+function drawMap(){
+ const steps=tab==='links'?routes[route].steps:[]
+ const pts=steps.map(k=>{const p=areaFor(k);return p.x*10+','+p.y*10}).join(' ')
+ $('.map svg').innerHTML=steps.length?['#142a2eb8','#ffdc82'].map((color,i)=>'<polyline fill="none" stroke="'+color+'" stroke-width="'+(i?3:6)+'" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="'+pts+'" />').join(''):''
+ if(!$('#pins').children.length)zones.forEach(q=>{
+   const b=button('#pins','',()=>pickZone(q),false,'pin')
+   b.style.left='min('+q.x+'%,calc(100% - '+(q.code==='江'?'max(42px, 7.4%)':'max(33px, 6%)')+'))';b.style.top=q.y+'%'
+   b.setAttribute('aria-label',q.name)
+ })
+ all('.pin').forEach((b,i)=>{
+   const q=zones[i],order=steps.findIndex(k=>areaFor(k)===q)
+   const active=steps.length?order>=0:z===q
+   const label=q.code==='乡'?'青溪镇':q.name
+   b.innerHTML=(order>=0?'<em>'+(order+1)+'</em>':'')+label
+   pressed(b,active)
+ })
+ $('#hint').textContent=steps.length?'数字表示合作环节，连线不代表行车路线。点区域可看当地生意。':'点地图换区。按时段和主要投入筛选该区的情境。青溪镇代表郊区乡镇。'
+}
+function drawArea(){
+ $('#ztitle').textContent=z.name+(z.code==='乡'?' · 青溪镇':'')
+ $('#audience').textContent=z.audience
+ $('#zintro').textContent=z.hook
+ all('[data-time]').forEach(b=>pressed(b,b.dataset.time===time));$('#need').value=need
+ const rows=z.items.filter(a=>(time==='全'||a.times.includes(time))&&(need==='全'||a.need===need))
+ $('#cards').replaceChildren()
+ const a=rows.find(a=>a.key===sel)||rows[0]
+ if(!a){
+   $('#cards').innerHTML='<div class="empty">该区暂无匹配的例子。<button class="minor" id="reset">清除筛选</button></div>'
+   $('#reset').onclick=()=>{time=need='全';drawArea()}
+   $('#detail').innerHTML='<h2>'+z.ask+'</h2><p class="quote">'+z.shift+'</p><p>可以换个时段或地点看看。筛选只影响讨论稿的显示。</p>'
+   return
+ }
+ sel=a.key
+ rows.forEach(v=>button('#cards','<b>'+v.name+'</b><small>'+v.times+' · '+v.need+'</small>',()=>{sel=v.key;drawArea()},v===a))
+ $('#detail').innerHTML='<div class="headrow">'+[a.key,({固定:'固定机会',变化:'动态需求',组合:'组合服务',提案:'主动提案'})[a.mode],a.need].map(tag).join('')+'</div><h2>'+a.name+'</h2><p class="loc">'+a.site+'　·　'+a.times+'</p><p class="quote">'+a.observe+'</p><dl>'+row('可以先试什么',a.tryit)+row('谁愿意付钱',a.pay)+row('什么时候该停手',a.loss)+row('做熟以后',a.future)+'</dl><div class="last">'+z.shift+'</div>'
+ routes.forEach((r,i)=>{if(r.steps.includes(sel))button('#detail','接着看 · '+r.name+' →',()=>{route=i;switchTab('links')},null,'goto')})
+}
+let exampleCash=60,spaceOK=true,busy=false
+function desk(){
+ $('#localCase').innerHTML='<div class="between"><h3>这张桌子，你会怎么接？</h3><small>毕业季 · 下午 2:20</small></div><p class="note">学生下午 4 点要搬空。桌宽 100 厘米。假设可以借推车，有翻新技能和工具，验收后现结。</p><label class="field">手头现金<input type="range" min="0" max="100" id="budget" value="'+exampleCash+'"><b id="cashText"></b></label><div class="flags"><label><input type="checkbox" id="noFit" '+(!spaceOK?'checked':'')+'>只能放 90 厘米的桌子</label><label><input type="checkbox" id="busy" '+(busy?'checked':'')+'>16 点另有约</label></div><div id="plans" aria-live="polite"></div><p id="thought" class="note"></p>'
+ $('#budget').oninput=e=>{exampleCash=+e.target.value;deskBill()}
+ $('#noFit').onchange=e=>{spaceOK=!e.target.checked;deskBill()}
+ $('#busy').onchange=e=>{busy=e.target.checked;deskBill()}
+ deskBill()
+}
+function deskBill(){
+ $('#cashText').textContent=exampleCash+' 元'
+ const samples=[['只搬到校门',0,'14:50',16,'学生付搬运费，桌子仍归学生。'],['替双方送装',12,'15:50',18,'住户付 30 元，减去 12 元车费。'],['翻新后送到家',60,'16:50',36,'收 96 元，扣货款 40、材料 8、车费 12 元。']]
+ $('#plans').innerHTML=samples.map(([name,cost,end,gain,note],i)=>{
+  let why=[]
+  if(i&&!spaceOK)why.push('放不下')
+  if(i===2&&busy)why.push('赶不上约定')
+  if(exampleCash<cost)why.push('还差 '+(cost-exampleCash)+' 元')
+  return '<div class="ledger"><div><b>'+name+'</b>　'+end+' 结束 · 垫 '+cost+' 元<br><small>'+note+'</small></div><b class="'+(why.length?'blocked':'earn')+'">'+(why.length?why.join('、'):'＋'+gain+' 元')+'</b></div>'
+ }).join('')
+ $('#thought').textContent=!spaceOK?'先量尺寸可以避免压货。若已花 40 元买断，直接按 35 元卖给上门的旧货行会亏 5 元。':'送装比只搬到校门多花一小时，只多赚 2 元。也可以放下桌子，去看打印店的晚班。'
+}
+
+function drawRoute(){
+ $('#localCase').hidden=route!==0;if(route===0)desk()
+ const r=routes[route]
+ $('#routes').replaceChildren()
+ routes.forEach((q,i)=>button('#routes','<b>'+q.name+'</b><small>'+q.steps.length+' 个环节</small>',()=>{route=i;setTab('links')},i===route))
+ $('#detail').innerHTML='<div class="headrow"><span>跨区生意　0'+(route+1)+'</span></div><h2>'+r.name+'</h2><p class="quote">'+r.ask+'</p><dl>'+row('从哪里开始',r.how)+row('钱怎么挣',r.alt)+row('局面变了',r.loss)+'</dl><div class="last">查看每个环节</div><div id="stops"></div>'
+ r.steps.forEach((k,i)=>button('#stops',(i+1)+'　'+itemFor(k).site,()=>pickZone(areaFor(k),k),null,'goto'))
+ if(route===0)button('#detail','试算拼车、抬楼与暂存 →',()=>{location.href='07-毕业搬家.html'},null,'go')
+ if(route===1)button('#detail','试算进多少货 →',()=>switchTab('fruit'),null,'go')
+ if(route===2)button('#detail','试算谁送餐、再炒几份 →',()=>{location.href='08-餐饮经营.html'},null,'go')
+}
+all('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab))
+all('[data-time]').forEach(b=>b.onclick=()=>{time=b.dataset.time;drawArea()})
+$('#need').onchange=e=>{need=e.target.value;drawArea()}
+const field=(id,name,min,max)=>'<label class="field">'+name+'<input type="range" min="'+min+'" max="'+max+'" id="'+id+'"><b id="v'+id+'"></b></label>'
+$('#inputs').innerHTML=field('orders','跑团预订',0,24)+field('buy','采购总量',0,24)+'<label class="check"><input type="checkbox" id="stall">另去夜市摆摊</label>'+field('price','夜市单价',3,12)+field('sold','夜市售出',0,24)+field('bad','余货报损',0,24)
+function preset(n){
+ const [orders,buy,stall,sold]=[[8,8,false,0],[8,12,true,3],[8,12,true,1],[0,12,true,1]][n]
+ $('#orders').value=orders;$('#buy').value=buy;$('#stall').checked=stall;$('#price').value=8;$('#sold').max=24;$('#sold').value=sold;$('#bad').value=0;calc()
+}
+const money=(n,sign=false)=>(n<0?'−':sign&&n>0?'+':'')+Math.abs(n).toFixed(2).replace(/\.00$/,'')+' 元'
+function calc(){
+ const o=+$('#orders').value,b=Math.max(o,+$('#buy').value),p=+$('#price').value,open=$('#stall').checked
+ $('#buy').value=b
+ const s=open?Math.min(+$('#sold').value,b-o):0
+ $('#sold').max=open?b-o:0;$('#sold').value=s;$('#sold').disabled=!open||b===o;$('#price').disabled=!open
+ const bad=Math.min(+$('#bad').value,b-o-s)
+ $('#bad').max=b-o-s;$('#bad').value=bad;$('#bad').disabled=b===o+s
+ all('#inputs input[type=range]').forEach(x=>$('#v'+x.id).textContent=x.value+(x.id==='price'?' 元':' 份'))
+ const rest=b-o-s-bad,cost=b?3*b+12:0,market=open?8:0,received=o*6+s*p,cash=received-cost-market,stock=b?rest*cost/b:0,profit=cash+stock,base=o?3*o-12:0,diff=cash-base
+ const target=Math.max(0,Math.floor((base+cost+market-o*6)/p)+1)
+ let tip=open?(target>b-o?'即使卖完，现金也无法超过只做预订。':'夜市至少卖出 '+target+' 份，手头现金才会超过只做预订。'):'没有开摊，省下了 8 元摊费。'
+ if(b===0&&!open)tip='没有采购也不摆摊，原有现金和时间都可以留作他用。'
+ const num=(t,v)=>'<div><small>'+t+'</small><b class="'+(v<0?'negative':'')+'">'+money(v,true)+'</b></div>'
+ const entry=(t,v)=>'<div class="ledger"><span>'+t+'</span><b>'+v+'</b></div>'
+ $('#bill').innerHTML='<div class="headrow"><span>示例账本</span><span>现结</span></div><div class="total">'+num('现金净变化',cash)+num('本次利润',profit)+'</div>'+entry('采购和运费',money(-cost))+entry('摆摊费',money(-market))+entry('跑团收款',money(o*6,true))+entry('夜市收款',money(s*p,true))+entry('报损 '+bad+' 份，已计入成本',money(b?bad*cost/b:0))+entry('能留下的 '+rest+' 份，按成本计',money(stock))+entry('与只做预订相比的现金变化',money(diff,true))+'<div class="quote">'+tip+'</div><p class="note">只采购已订的 '+o+' 份，现金净变化为 '+money(base,true)+'。余货按含运费的平均成本入账。利润等于现金净变化加期末余货成本。本例未计个人交通、工时和其他支出。</p>'
+ button('#bill','回看橘子的来路 →',()=>{route=1;switchTab('links')},null,'go')
+}
+all('#inputs input').forEach(x=>x.oninput=calc)
+all('[data-preset]').forEach(x=>x.onclick=()=>preset(+x.dataset.preset))
+function fromHash(){if(location.hash==='#meal'){route=2;setTab('links');return}setTab(['fruit','links'].includes(location.hash.slice(1))?location.hash.slice(1):'areas')}
+preset(1);fromHash();window.onhashchange=fromHash
+</script>
+</html>
