@@ -17,7 +17,6 @@ namespace NewLife.Rain
         public bool Preview => sale.activeSelf;
         public bool InputEnabled { get; set; } = true;
 
-        static readonly int Focus = Shader.PropertyToID("_RainFocus");
         static readonly int Sale = Shader.PropertyToID("_RainSale");
         GameObject avatar;
         WalkerModel walker;
@@ -52,7 +51,17 @@ namespace NewLife.Rain
             Add(6.89f,1.1f,.37f,.32f);
             Add(-6.2f,.79f,.4f,.32f);
             Add(2.49f,-.9f,.43f,.31f);
+            foreach(var cat in FindObjectsOfType<RainCat>())
+                if(cat!=null && cat.isActiveAndEnabled) boxes.Add(cat.Footprint);
             return boxes;
+        }
+
+        public void RebuildFootprints()
+        {
+            if(Navigation==null) return;
+            Vector3? goal=Navigation.HasRoute ? (Vector3?)Navigation.Target : null;
+            Navigation.Rebuild(Footprints());
+            if(goal.HasValue) Navigation.Navigate(goal.Value);
         }
 
         void Awake()
@@ -104,8 +113,6 @@ namespace NewLife.Rain
         {
             view.orthographicSize=width/(2*Mathf.Min(view.aspect,2.05f));
             view.transform.SetPositionAndRotation(pivot-Angle*Vector3.forward*38,Angle);
-            var p=Navigation.Position;
-            Shader.SetGlobalVector(Focus,Preview ? Vector4.zero : new Vector4(p.x,.86f,p.z,1));
         }
 
         void Update()
@@ -156,7 +163,6 @@ namespace NewLife.Rain
         {
             Navigation?.Dispose();
             if (marker) Destroy(marker);
-            Shader.SetGlobalVector(Focus,Vector4.zero);
             Shader.SetGlobalFloat(Sale,0);
         }
     }

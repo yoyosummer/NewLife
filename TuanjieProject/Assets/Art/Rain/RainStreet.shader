@@ -16,7 +16,6 @@ Shader "NewLife/RainStreet"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
-            float4 _RainFocus;
             float _RainSale;
             struct Varyings
             {
@@ -57,11 +56,7 @@ Shader "NewLife/RainStreet"
             half4 frag(Varyings i):SV_Target
             {
                 float3 p=i.world, view=GetWorldSpaceNormalizeViewDir(p);
-                float3 delta=p-_RainFocus.xyz;
-                float depth=dot(view,delta);
-                float fade=smoothstep(.38,.85,depth)*(1-smoothstep(.46,1.07,length(delta-view*depth)));
                 float grain=hash(floor(i.pos.xy));
-                clip(.001+grain-fade*_RainFocus.w);
                 half3 n=normalize(i.normal);
                 Light sun=GetMainLight(TransformWorldToShadowCoord(p));
                 half d=saturate(dot(n,sun.direction));

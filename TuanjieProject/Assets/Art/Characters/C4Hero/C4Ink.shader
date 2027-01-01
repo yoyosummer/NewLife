@@ -17,7 +17,7 @@ Shader "NewLife/C4Ink"
             V vert(float3 p:POSITION,float3 n:NORMAL,half4 c:COLOR)
             {
                 V o;
-                float3 q=TransformObjectToWorld(p)+TransformObjectToWorldNormal(n)*.006;
+                float3 q=TransformObjectToWorld(p)+TransformObjectToWorldNormal(n)*(.006*c.a);
                 o.pos=TransformWorldToHClip(q-UNITY_MATRIX_V[2].xyz*.008);
                 o.color=SRGBToLinear(c.rgb)*half3(.17,.10,.10)+half3(.018,.009,.014);
                 return o;

@@ -8,8 +8,8 @@ namespace NewLife.Blockout
     // Footprints, not decorative meshes, define both walking and click navigation.
     public sealed class StreetNavigation : IDisposable
     {
-        readonly NavMeshData data;
-        readonly NavMeshDataInstance instance;
+        NavMeshData data;
+        NavMeshDataInstance instance;
         readonly NavMeshPath path = new NavMeshPath();
         Vector3[] corners = Array.Empty<Vector3>();
         int next;
@@ -22,6 +22,17 @@ namespace NewLife.Blockout
         public float Distance { get; private set; }
 
         public StreetNavigation(List<Bounds> obstacles, Vector3 spawn)
+        {
+            Build(obstacles);
+            if (!NavMesh.SamplePosition(spawn, out var hit, .25f, NavMesh.AllAreas))
+            {
+                Dispose();
+                throw new InvalidOperationException("Home entrance is not walkable.");
+            }
+            Position = hit.position;
+        }
+
+        void Build(List<Bounds> obstacles)
         {
             var settings = NavMesh.GetSettingsByIndex(0);
             settings.agentRadius = .32f;
@@ -44,18 +55,27 @@ namespace NewLife.Blockout
                 new Bounds(Vector3.zero, new Vector3(82, 6, 82)), Vector3.zero, Quaternion.identity);
             if (!data) throw new InvalidOperationException("Failed to bake Nanchuan walkable surface.");
             instance = NavMesh.AddNavMeshData(data);
-            if (!NavMesh.SamplePosition(spawn, out var hit, .25f, NavMesh.AllAreas))
-            {
-                Dispose();
-                throw new InvalidOperationException("Home entrance is not walkable.");
-            }
-            Position = hit.position;
+        }
+
+        /// <summary>用新的障碍列表重建可行走面（橘猫等动态 Footprints）。</summary>
+        public void Rebuild(List<Bounds> obstacles)
+        {
+            if (instance.valid) instance.Remove();
+            if (data) UnityEngine.Object.Destroy(data);
+            data = null;
+            instance = default;
+            Build(obstacles);
+            Cancel();
+            if (NavMesh.SamplePosition(Position, out var hit, .5f, NavMesh.AllAreas))
+                Position = hit.position;
         }
 
         public void Dispose()
         {
             if (instance.valid) instance.Remove();
             if (data) UnityEngine.Object.Destroy(data);
+            data = null;
+            instance = default;
         }
 
         public void Cancel() => next = corners.Length;
