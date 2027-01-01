@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二手物品交易 · 这台电脑，先验还是先买？</title>
+<style>
+:root{font:15px/1.58 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#183d38;background:#f6f3eb;--ink:#143e39;--green:#116650;--dim:#526963;--paper:#fffef9;--line:#d6dfd5;--gold:#ffce7e;--red:#99421e;--wash:#e7f1e8;--rust:#f8e9d9}
+*{box-sizing:border-box}body,h1,h2,p,fieldset,figure,dl,dd{margin:0}main{max-width:1180px;padding:0 28px 25px;margin:auto}header,footer,nav,.row,.options,.check,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row,footer,.line{justify-content:space-between}header{padding:17px 0;font-size:14px}nav{gap:18px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,input{cursor:pointer;font:inherit;color:inherit;accent-color:var(--green)}button{font-size:14px;line-height:1.4;border-radius:8px;padding:8px 12px;border:1px solid #b8cabd;background:var(--paper)}button:hover{border-color:var(--green)}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white;font-weight:650}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e88d3c;outline-offset:3px}
+small,.hint,footer,dt{font-size:13px;color:var(--dim)}h1{margin:6px 0 12px;font-size:clamp(26px,3vw,37px);line-height:1.25}h2{font-size:20px;line-height:1.4}.kicker{letter-spacing:.12em;font-weight:650;font-size:13px;color:var(--red)}.hero,.board,.side{display:grid;align-items:center;gap:20px}.hero{grid-template-columns:1.48fr 1fr;padding:23px 33px;background:var(--ink);color:#fffaf0;border-radius:18px}.hero .kicker{color:var(--gold)}.hero p{max-width:35em;color:#ecf2ee}.hero .options{margin:19px 0 10px}.hero button{color:#f8faf0;background:transparent;border-color:#95b7ab;font-weight:600;padding:10px 15px}.hero button:first-child{background:#ffefc7;color:var(--ink);border-color:#ffefc7}.hero button:hover{border-color:var(--gold)}.hero button[aria-pressed=true]{background:var(--gold);color:#163e36;border-color:var(--gold);box-shadow:0 0 0 2px var(--ink),0 0 0 3px var(--gold)}.hero small{color:#d8e9df}.hardware{background:#fff5da;border-radius:11px;color:var(--ink);padding:12px 17px;width:100%;max-width:405px;justify-self:end}.hardware .row{font-weight:650;font-size:14px}.hardware svg{display:block;width:100%;max-height:138px;margin:5px auto}.status{padding-top:8px;border-top:1px dashed #d3b88d;display:flex;justify-content:space-between;gap:3px;font-weight:600;font-size:13px}.status b,.negative{color:var(--red)}.status .pass{color:var(--green)}
+.board{grid-template-columns:minmax(313px, .88fr) minmax(0,1.78fr);align-items:stretch;gap:15px;margin:15px 0}.panel{background:var(--paper);border-radius:16px;border:1px solid var(--line);padding:20px 23px;min-width:0}.options{gap:7px}fieldset{min-width:0;border:0;padding:0;margin:17px 0 0}legend,label{font-size:14px;font-weight:630;padding:0}legend{margin-bottom:6px}.options.tight{flex-wrap:nowrap;gap:5px}.tight button{flex:1;padding:7px 3px}input[type=range]{width:100%;margin:7px 0 4px;display:block}.check{margin-top:13px;gap:6px;cursor:pointer}.check input{width:17px;height:17px;margin:0}.param{margin-top:17px}.param output{font-size:17px;font-weight:700;color:var(--green)}.note{background:var(--wash);padding:12px 14px;border-radius:9px;margin-top:12px;font-size:14px}.note.warn{background:var(--rust);color:var(--red)}.panel p{margin-top:7px}#options{margin-top:12px;display:grid;gap:8px}.offer{display:block;text-align:left;width:100%;border-color:var(--line);border-radius:10px;padding:11px 14px}.offer[aria-pressed=true]{box-shadow:inset 3px 0 var(--green);color:var(--ink);background:#edf5ec;border-color:#538d78;font-weight:400}.offer.block{border-style:dashed}.offer.block[aria-pressed=true]{background:#fff6eb;border-color:var(--red);box-shadow:inset 3px 0 var(--red)}.offer b{font-size:16px}.offer small{display:block;margin-top:3px}.value{font-size:17px;color:var(--green);font-weight:650}.block .value,.value.loss{color:var(--red)}.line{gap:3px 10px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f5f3e9;border-radius:11px;overflow:hidden;margin-top:13px}.stats div{padding:11px;border-right:1px solid var(--line)}.stats div:last-child{border:0;background:var(--wash)}dd{font-size:20px;font-weight:660;line-height:1.4}#bill p{font-size:14px}.status,.stats,.value,output{font-variant-numeric:tabular-nums}
+.wait{display:grid;gap:11px;grid-template-columns:repeat(3,1fr);margin:20px 0 14px}.step{padding:13px 14px;background:#f5f2e8;border-radius:10px;border-top:3px solid #70968a}.step strong{display:block;font-size:18px}.step span{font-size:14px}.step b{color:#8a4725;font-size:13px}.side{grid-template-columns:1.1fr 1fr;gap:20px}.side .link{display:inline-block;color:var(--green);font-weight:650;margin-top:8px}.calc{border-radius:10px;background:#f4f1e5;padding:15px 17px}.calc .options{margin:8px 0}.calc button{padding:6px 14px}footer{margin-top:15px}
+@media(max-width:960px){.panel{padding:17px}.hero{padding:22px;gap:14px;grid-template-columns:1.15fr 1fr}.hero button{padding:9px}.board{grid-template-columns:minmax(286px,1fr) minmax(0,1.5fr)}.offer{padding:10px}.wait{grid-template-columns:1fr;gap:6px}.step{padding:10px}.step strong{display:inline;font-size:16px;margin-left:9px}.step span{display:block}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(even){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}.hardware{padding:11px}.tight button{font-size:13px}}
+@media(max-width:750px){main{max-width:650px;padding:0 14px 16px}.board,.hero,.side{grid-template-columns:1fr;gap:12px}.hero{padding:18px}.hardware{justify-self:center}.panel{padding:16px}.board{margin:12px 0}header{padding:13px 0;gap:6px}nav{gap:13px}.row{gap:6px}.hero .options{margin:14px 0 8px}.offer b,.value{font-size:15px}.options{gap:6px}}
+@media(max-width:400px){main{padding:0 10px 16px}.hero,.panel{padding:13px}header,button{font-size:13px}.hero button{padding:8px 6px}.status{font-size:12px}.hardware{padding:10px}.hardware .row{font-size:13px}.stats div{padding:9px}dd{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>失业以后　/　二手物品交易</b><nav><a href="05-南川商机地图.html#resale">全城商机</a><a href="07-毕业搬家.html">旧家具试算</a><a href="../失业以后-游戏设计与开发文档-v0.8/09D-二手物品交易.md">完整路线 ↗</a></nav></header>
+<section class="hero">
+<div><div class="kicker">北街旧货行　·　15:00</div>
+<h1>先验，还是便宜 30 元拿走？</h1>
+<p>“这台平时就打打字。你现在拿，350 元。要跑完测试再买，咱们就按结果谈。”</p>
+<div class="options" id="choice"><button id="test">先验 40 分钟</button><button id="buy">先付 350 元再验</button><button id="skip">先不收</button></div>
+<small id="prompt">选择后查看实测结果。对照同一台，换个决定不会改变故障。</small>
+</div>
+<figure class="hardware" aria-label="北街旧货行台式机测试卡">
+<figcaption class="row"><span id="unit">17 号主机　/　验机卡</span><span>挂牌 ¥380</span></figcaption>
+<svg viewBox="0 0 350 136" role="img" aria-label="台式机内的硬盘与显卡，右侧为负载测试屏幕">
+<g stroke="#234c44" stroke-width="2" stroke-linejoin="round">
+<path d="M14 113V23L38 9h109l18 12v92l-19 11H33z" fill="#c4d3bd"/>
+<path d="M14 23h133l18-2v92l-19 11H14Z" fill="#e6e3c7"/>
+<path d="M147 23v101l18-11V21Z" fill="#8eaa98"/>
+<rect x="23" y="31" width="115" height="84" rx="3" fill="#295550"/>
+<rect x="31" y="39" width="56" height="41" rx="3" fill="#749988"/>
+<circle cx="58" cy="59" r="15" fill="#d1deca"/>
+<path d="m50 53 14 12m-13 0 13-12m-6-5v22m-11-11h22" stroke="#547b70"/>
+<rect x="93" y="39" width="37" height="41" rx="3" fill="#f7e1a9"/>
+<rect x="31" y="86" width="99" height="22" rx="3" fill="#ffcd78" id="gpu"/>
+<path d="M38 90v13m6-13v13m6-13v13m58-13v13m6-13v13m6-13v13" stroke-width="1.4"/>
+<path d="M154 35v34m0 20v5" stroke-width="3"/>
+<path d="M240 99h23v16l21 4v5h-65v-5l21-4z" fill="#acc4ad"/>
+<rect x="179" y="17" width="148" height="88" rx="7" fill="#d3ddc5"/>
+<rect x="186" y="24" width="134" height="67" rx="3" fill="#183f3d"/>
+<circle cx="252" cy="98" r="2" fill="#264d45"/>
+<path id="signal" d="M200 53h105" stroke="#f8cc7c" fill="none" stroke-width="2.5"/>
+</g>
+<g fill="#163e39" text-anchor="middle" font-size="12" font-weight="650"><text x="111" y="63">硬盘</text><text x="80" y="101">独立显卡</text><text x="253" y="78" fill="#ffedc4" id="monitor">未测负载</text></g>
+</svg>
+<div class="status"><span>开机 ✓</span><span>磁盘 ✓</span><b id="condition">独显 · 未测</b></div>
+</figure>
+</section>
+
+<div class="board">
+<section class="panel">
+<div class="row"><h2>柜台上的条件</h2><button id="reset">还原示例</button></div>
+<div class="param"><div class="row"><label for="cash">可用本金</label><output id="capital" for="cash"></output></div>
+<input type="range" min="250" max="550" step="10" value="400" id="cash">
+<div class="options tight" id="amounts"><button>280</button><button>350</button><button>370</button><button>400</button><button>440</button></div></div>
+<fieldset><legend>办公买家和图文店最迟取机</legend>
+<div id="time" class="options tight"><button>15:45</button><button>16:00</button><button>16:44</button><button>16:45</button></div>
+<p class="hint">只看主机签收时间。回收商最迟 17:00 收货。</p></fieldset>
+<label class="check"><input id="recycle" type="checkbox" checked>回收商愿意另收拆下的坏卡 · 10 元</label>
+<p class="hint">可单独取消坏卡报价。故障整机另有 300 元报价。</p>
+<div class="note" id="tip" aria-live="polite"></div>
+<div class="row" style="margin-top:15px"><button id="swap">换另一台对照</button><a href="07-毕业搬家.html">改看折叠桌 →</a></div>
+</section>
+<section class="panel" aria-live="polite">
+<div class="row"><h2 id="headline">先听买家要什么</h2><small id="sub">现场自提，签收现结</small></div>
+<p id="facts"></p>
+<div id="options"></div>
+<div id="bill"></div>
+</section>
+</div>
+<section class="panel side">
+<div><div class="kicker">另一处机会　/　居民楼 · 普通周二</div>
+<h2>旧桌多卖几元，值得补色吗？</h2>
+<p>40 元买下，原样有人出 52 元。另一位只收补过色的桌子。材料 8 元、工作台免费，补色还要忙 60 分钟。两位都愿上门自提。</p>
+<a class="link" href="07-毕业搬家.html">换到毕业季，试试搬运、送装和压货 →</a></div>
+<div class="calc">
+<b>处理过桌面的买家愿出多少钱？</b>
+<div class="options" id="tablePrice" role="group" aria-label="补色后的出价"><button>58 元</button><button>60 元</button><button>68 元</button></div>
+<div class="row"><b>原样赚 12 元</b><b id="deskNet"></b></div>
+<p id="why" aria-live="polite"></p>
+</div>
+</section>
+<footer><span>09D · 固定条件试算。默认台位可用、已有保管位置、替换件合格，不含额外路费和生活支出。</span><a href="../失业以后-游戏设计与开发文档-v0.8/09D-二手物品交易.md#ledger">核对完整账例 ↗</a></footer>
+</main>
+<script>
+const times=[45,60,104,105] // 从 15:00 算起
+const amounts=[280,350,370,400,440]
+const prices=[58,60,68]
+function desk(price){return price-40-8}
+function quotePC({cash,deadline,good,buy,recycle}){
+  const price=buy?350:good?380:280
+  const routes=good?
+    [['卖给图文店',460,45,0,15,false]]:
+    [['按故障整机卖',300,45,0,15,false],['拆卡改办公机',320,60,0,30,true],
+     ['自己换卡再卖',460,105,90,45,true],['请师傅换卡',460,105,120,15,true]]
+  return routes.map(([name,sale,time,extra,hands,split])=>{
+    const cost=price+extra,short=Math.max(0,cost-cash)
+    const late=Math.max(0,time-(!good&&!split?120:deadline))
+    const sold=split&&recycle
+    const row={name,price,cost,short,late,time,end:time+(sold?5:0),hands:hands+(sold?5:0),sale,split,sold}
+    if(short||late)return row
+    const delta=sale+(sold?10:0)-cost,stock=split&&!sold?price*3/10:0
+    return {...row,cash:cash+delta,delta,stock,profit:delta+stock}
+  })
+}
+const el=id=>document.getElementById(id)
+const txt=(id,v)=>el(id).textContent=v
+function clock(n){return (15+Math.floor(n/60))+':'+String(n%60).padStart(2,'0')}
+function gain(v){return !v?'打平':(v<0?'亏 ':'赚 ')+Math.abs(v)+' 元'}
+function group(id,i){Array.from(el(id).children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))}
+let mode='',good=false,deadline=105,index=0,price=58
+function start(which){mode=which;index=0;render()}
+function table(){
+ group('tablePrice',prices.indexOf(price))
+ const v=desk(price)
+ txt('deskNet','补色'+gain(v))
+ txt('why',v===12?'两边收入扣掉成本后一样。原样自提可以早一小时收工。':'补色后'+(v>12?'多赚 ':'少赚 ')+Math.abs(v-12)+' 元。'+(v>12?'这点差价值得用掉一小时吗？':'材料钱比买家愿意多付的还高。'))
+}
+function render(){
+ const cash=Number(el('cash').value),buy=mode==='buy',skip=mode==='skip',recycle=el('recycle').checked
+ const tested=mode==='test'||buy
+ txt('capital',cash+' 元')
+ group('amounts',amounts.indexOf(cash));group('time',times.indexOf(deadline));group('choice',['test','buy','skip'].indexOf(mode))
+ el('buy').disabled=cash<350
+ txt('unit',(good?'18':'17')+' 号主机　/　验机卡')
+ txt('condition',tested?(good?'独显 · 通过':'独显 · 异常'):'独显 · 未测')
+ el('condition').classList.toggle('pass',tested&&good)
+ txt('monitor',tested?(good?'负载通过':'负载异常'):'未测负载')
+ el('gpu').setAttribute('fill',tested?(good?'#96d8ac':'#f6996a'):'#ffcd78')
+ el('signal').setAttribute('d',!tested?'M200 53h105':good?'M200 50h14l7-9 8 16 11-21 10 22 7-8h48':'M200 49h10l9-12 10 21 8-16 9 9h9m8-14 11 18 6-22 8 23h17')
+ txt('prompt',cash<350?'先买断还差 '+(350-cash)+' 元。可以请卖家留机测试，验完再决定。':'切换选择可对照同一台的结果。试算不改变游戏存档。')
+ el('tip').className='note'
+ const block=el('options'),bill=el('bill')
+ bill.replaceChildren()
+ if(!tested){
+   txt('headline',skip?'今天先不收':'先听买家要什么')
+   txt('sub',skip?'没有承诺，也没有失约':'当面自提，签收现结')
+   txt('facts',skip?'还有 '+cash+' 元，机器仍归卖家。可以改做店里另有需求的验机服务，或早点回家。':'开机和磁盘已有记录。办公买家不需要独显，图文店要看持续负载结果。两人的询价都还没签。')
+   block.innerHTML='<div class="wait"><div class="step"><b>办公买家</b><strong>320 元</strong><span>“我不用独显，能打字就行。”</span></div><div class="step"><b>图文店</b><strong>460 元</strong><span>“整张跑完没问题我才收。”</span></div><div class="step"><b>回收商</b><strong>300 元</strong><span>“坏卡留在机器里，一起带走。”</span></div></div>'
+   bill.innerHTML='<h2>验机时，能出去多久？</h2><p>接线 5 分钟，机器自己跑 30 分钟，回来复核 5 分钟。来回各走 8 分钟，还能办 14 分钟的事。再多 1 分钟就会晚归。</p>'
+   txt('tip',skip?'没花钱，也没占用台位。想再看看，可以从上方换个选择。':'先验可在看到结果后离开。先买马上付 350 元，验出问题也得自己处理。')
+   return
+ }
+ const rows=quotePC({cash,deadline,good,buy,recycle})
+ const cost=rows[0].price
+ txt('headline','15:40 · '+(good?'独显跑完了整张图':'跑完整轮，画面有花屏'))
+ txt('sub',buy?'已付 350 元':'卖家留机到 15:45')
+ txt('facts',buy?'机器已经归你。相同结果下，先验再谈的收价是 '+(good?380:280)+' 元。':(good?'卖家坚持 380 元。':'拿出报告，卖家同意降到 280 元。')+' 现在还没付钱，可以不买。')
+ if(block.children.length!==rows.length||!block.querySelector('.offer')){
+   block.replaceChildren()
+   rows.forEach((_,i)=>{const b=document.createElement('button');b.className='offer';b.onclick=()=>{index=i;render()};block.appendChild(b)})
+ }
+ rows.forEach((r,i)=>{
+   const b=block.children[i],why=[]
+   if(r.short)why.push('差 '+r.short+' 元')
+   if(r.late)why.push('晚 '+r.late+' 分钟')
+   const amount=why.length?why.join(' · '):r.stock?'现金 '+(r.delta>0?'+':'')+r.delta+' 元':gain(r.profit)
+   const hint='需 '+r.cost+' 元　·　'+clock(r.time)+' 交机'+(r.sold?'　·　'+clock(r.end)+' 交坏卡':r.stock?'　·　坏卡留存':'')
+   b.classList.toggle('block',!!why.length)
+   b.innerHTML='<span class="line"><b>'+r.name+'</b><span class="value '+(r.delta<0?'loss':'')+'">'+amount+'</span></span><small>'+hint+'</small>'
+ })
+ group('options',index)
+ const r=rows[index]
+ const left=buy?cash-cost:cash
+ txt('tip',(buy?'手头还剩 '+left+' 元，暂时不卖就保留成本 350 元的机器。':'放弃收购可保留 '+cash+' 元。')+' 本次检测已用 40 分钟，本人忙了 10 分钟。')
+ if(r.short||r.late){
+    const why=(r.short?'要先付 '+r.cost+' 元，本金差 '+r.short+' 元。不能提前使用卖机款。':'')+(r.late?'预计 '+clock(r.time)+' 交机，比 '+clock(deadline)+' 晚 '+r.late+' 分钟。改约要买家同意。':'')
+    bill.innerHTML='<div class="note warn">'+why+' 这笔买卖不能按当前条件成交。'+(buy?'可留机等下一位买家。':'可以带着钱离开。')+'</div>'
+    return
+ }
+ const stats=[['本人操作',r.hands+' 分钟'],['手头现金',r.cash+' 元'],['库存成本',r.stock+' 元'],['账面利润',r.profit+' 元']]
+ const equation='本金 '+cash+' − 机价 '+cost+(r.cost>cost?' − 配件 90':'')+(r.cost-cost===120?' − 工钱 30':'')+' ＋ 卖机 '+r.sale+(r.sold?' ＋ 坏卡 10':'')+' ＝ '+r.cash+' 元。'
+ const explain=r.stock?'坏卡还压着 '+r.stock+' 元成本。若最后报废，这笔生意'+gain(r.delta)+'。':r.cost-cost===120?'师傅接手后，15:40 到 16:40 可以离开。':r.cost-cost===90?'换卡和复测共用 60 分钟，主机签收时才收到 460 元。':r.split?'独显拆出后，须复核基础显示。':'这台整机只交一次，里面的显卡不能再卖。'
+ bill.innerHTML='<dl class="stats">'+stats.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl><p>'+equation+'</p><p class="hint">'+explain+'</p>'
+}
+el('test').onclick=()=>start('test')
+el('buy').onclick=()=>start('buy')
+el('skip').onclick=()=>start('skip')
+el('swap').onclick=()=>{good=!good;start('')}
+el('recycle').onchange=render
+el('cash').oninput=()=>{if(mode==='buy'&&+el('cash').value<350)mode='';render()}
+Array.from(el('amounts').children).forEach((b,i)=>b.onclick=()=>{el('cash').value=amounts[i];el('cash').oninput()})
+Array.from(el('time').children).forEach((b,i)=>b.onclick=()=>{deadline=times[i];render()})
+Array.from(el('tablePrice').children).forEach((b,i)=>b.onclick=()=>{price=prices[i];table()})
+el('reset').onclick=()=>{el('cash').value=400;el('recycle').checked=true;good=false;deadline=105;price=58;start('');table()}
+render()
+table()
+</script>
+</body>
+</html>

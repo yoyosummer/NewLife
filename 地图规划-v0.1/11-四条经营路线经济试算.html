@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>靠一门生意，够付房租吗？ · 失业以后</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}select:disabled{opacity:.55}form{grid-template-columns:repeat(auto-fit,minmax(195px,1fr))}body{margin:0;background:#f6f3eb;color:#233c39;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1060px;margin:auto;padding:36px 20px}h1,h2{font-family:serif;line-height:1.3;margin:12px 0}h1{font-size:clamp(25px,4vw,38px)}h2{font-size:22px}small,p{color:#51635e}header b{color:#a14525;letter-spacing:.1em}section,form{margin:22px 0;background:#fffcf6;border:1px solid #dcdcd0;padding:20px;border-radius:12px}form,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}label{font-weight:600}select,button{font:inherit;color:inherit;border:1px solid #9aaea2;background:white;padding:8px;border-radius:6px;width:100%;margin-top:6px}button{background:#28554d;color:white;align-self:end;cursor:pointer}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}th,td{padding:11px 9px;border-bottom:1px solid #e4e1d8}th{font-size:14px}th:first-child,td:first-child{text-align:left}td:last-child{font-weight:700} .scroll{overflow:auto}.bad{color:#b23e21}.good{color:#14705d}.grid div{padding:12px 14px;border-left:3px solid #c5ac79;background:#f6f3eb}summary{cursor:pointer;font-weight:bold}details{margin:16px 0}p{margin:10px 0}#insight{background:#e0ebe4;padding:14px 16px;color:#214941}a{color:#28554d}@media(max-width:600px){main{padding:22px 10px}section,form{padding:13px}td,th{padding:9px 7px}form{grid-template-columns:1fr 1fr;gap:12px}body{font-size:14px}}
+</style>
+<main>
+<header><b>失业以后　／　南川生活账　11</b>
+<h1>靠一门生意，够付房租吗？</h1>
+<p>第九题 · 多层次经济成长　｜　对照原合租账例和稳定经营候选方案。每条路线各自起步，先看 30 天收入能否达到 4,000 元，再看淡季能否保住现金。交易量、工时和新报价均为待验证假设。</p></header>
+<form id="controls">
+<label>经营方案<select id="mode"><option value="stable">稳定经营 · 待验证</option><option value="old">原合租保本对照</option></select></label>
+<label>每月经营天数<select id="days"><option>20</option><option>18</option><option>16</option><option>12</option></select></label>
+<label>第二个月起需求减少<select id="shock"><option value="0">不变</option><option value="10">10%</option><option selected value="20">20%</option><option value="30">30%</option><option value="40">40%</option></select></label>
+<label>夜市备餐方式<select id="prep"><option value="fixed">维持首月备货量</option><option value="order">全部预订，按单做</option></select></label>
+<label>定制尾款到账<select id="delay"><option value="1">次日</option><option value="7">7 天后</option><option value="14">14 天后</option></select></label>
+<label>可成交的主机数量<select id="supply"><option value="100">按方案匹配</option><option value="50">减半，检测委托不变</option></select></label>
+<label>稳定期定制报价<select id="price"><option>96</option><option>80</option><option>60</option><option>36</option></select></label>
+<button type="reset">恢复对照条件</button></form>
+<p id="insight" aria-live="polite"></p>
+<div id="tables"></div>
+<section><h2>每个经营日需要找到这些生意</h2>
+<p>以下用首月条件倒推。每月安排 20 天时，维持原生活需要日净赚 120 元。本人用时包含找客、准备、受限等候及收尾。客少时仍保留相同时段，方便观察空等的代价。</p>
+<div class="grid" id="stablePlan">
+<div><b>社区水果 · 5.5 小时</b><br>每天预订 46 袋，每袋 1 千克、10 元。假设谈成 24 千克起按量送货，每千克 4.5 元，另购两袋抵当日两袋报损。免费集中自提，交接帮手两小时 24 元。</div>
+<div><b>二手电脑 · 6 小时</b><br>正常主机收 380 卖 460。另收异常机 280，自换显卡花 90，卖整机 460、旧卡 10。各成交一台，另给第三台做全检收 20。自用工具、免费台位，按匹配到的交易进货。货源减半时两类均减半。</div>
+<div><b>夜市饭茶 · 6 小时</b><br>36 份炒饭，单价 10、成本 4.5。16 杯茶，单价 5、成本 2。各自单卖。每天摊费 8、两小时帮手 24。固定备货时所有剩餐报损，按单制作时只做已确认的量。</div>
+<div><b>专业接单 · 6 小时</b><br>两份一页定制，每份 <span id="quote">96</span> 元，预付 12，余款按所选账期到账。另有一份 16 元校样当日结清。已有电脑，假设客户认可作品、价格和交期，不免除审阅和返工时间。</div>
+</div>
+<div class="grid" id="oldPlan" hidden>
+<div><b>社区水果 · 4 小时</b><br>24 户各预订一袋 1 千克橘子，10 元一袋。12 袋一筐送到 60 元，不足一筐的零头按每袋 6 元补购，分趟自取。免费集中交接。</div>
+<div><b>二手电脑 · 4 小时</b><br>一台通过检测的主机 380 元买入、460 元售出。另给两台不同的机器做全检，各收 20 元。共用一台位，假设买家到场、无退货且能按单收机。</div>
+<div><b>夜市炒饭 · 5 小时</b><br>每晚 24 份，每份售价 10 元，食材和餐盒共 4.5 元，摊费 8 元。含采购和 4 小时营业。按单做假定事先知道全部有效预订，作为减少浪费的理想对照。</div>
+<div><b>专业接单 · 5 小时</b><br>自有电脑。三张定制图每张 36 元，含一轮修改，另做一单 12 元校样。每张预付 12 元，余款 24 元按所选账期到账。校样当日结清。</div>
+</div>
+<details open><summary>怎样核算现金和时间</summary>
+<p>四个独立存档各带 6,000 元，已在南川合租，无旧债，已有所需技能和工具。2027 年 4 月 1 日开始，第 30 天是 4 月 30 日，第 90 天是 6 月 29 日。每月 1 日先领生活金 1,200 元，再付房租 1,500 元及其他开支 1,050 元。每天另付餐费 35 元。两段累计生活缺口分别是 2,400 和 7,200 元。</p>
+<p>每月 1～5、8～12、15～19、22～26 日各安排五个经营日，减少天数时从末尾留空。先付生活开支，再收当日到期稿费、支付本日经营成本、验收收款。最低起始金包含生活费和经营垫款，按期间最低余额倒推。余额不足时仅显示方案缺口，不自动借款。</p>
+<p>每月从零累计各类订单，按当月需求比例向下取整，以当日累计数减去前日累计数分配整数订单。水果按预订拿货，电脑按已匹配的交易和检测分别计数。餐饮未售成品当日全报损。普通零工按每小时 20 元、每天 6 小时作参考，假定所选日期均有班次。</p>
+<p>营业净额扣除采购、摊费和损耗，生活金单列。每笔定制当日验收，未到账的尾款只计应收，经营现金净增等于净收益扣除期末应收。表中余额变化另计生活收支。未模拟设备折旧、额外路费、疲劳、取消、坏账和随机市场事件。原保本单价来自 09C～09F，稳定期的果商报价、设计和校样报价为试算假设。切换价格时保持订单数，以单独观察价格影响。现实市场中顾客可能拒绝。每类订单独立取整，个别日子会集中成交。</p></details>
+<small>单笔复算　<a href="06-社区水果经营.html">水果</a> · <a href="10-二手物品交易.html">电脑</a> · <a href="08-餐饮经营.html">炒饭</a> · <a href="09-专业技能接单.html">接单</a></small></section></main>
+<script>
+const names=['社区水果','二手电脑','夜市炒饭','专业接单','日结参照'];
+function simulate(i,days,shock,order,stable=false,delay=1,supply=100,price=96){
+ const due=new Map();
+ let delta=0,low=0,owed=0,net=0,hours=0,waste=0,out=[];
+ const flow=x=>{delta+=x;low=Math.min(low,delta)};
+ for(let t=1;t<=90;t++){
+  const date=new Date(Date.UTC(2027,3,t)),d=date.getUTCDate(),k=Math.floor((d-1)/7)*5+(d-1)%7+1;
+  if(d===1){flow(1200);flow(-2550)}
+  flow(-35);const received=due.get(t)||0;flow(received);owed-=received;
+  if((d-1)%7<5&&k<=days){
+   const rate=t<=30?100:100-shock;
+   const qty=(n,availability=100)=>Math.floor(k*n*rate*availability/10000)-Math.floor((k-1)*n*rate*availability/10000);
+   let paid=0,earned=0,pending=0;
+   if(i===0){
+    const n=qty(stable?46:24);
+    paid=stable?(n+2)*4.5+24:60*Math.floor(n/12)+6*(n%12);
+    earned=n*10;
+   }
+   if(i===1){
+    const normal=qty(1,supply),repair=stable?qty(1,supply):0;
+    paid=normal*380+repair*370;
+    earned=normal*460+repair*470+qty(stable?1:2)*20;
+   }
+   if(i===2){
+    const rice=stable?36:24,tea=stable?16:0,sold=qty(rice),cups=qty(tea);
+    paid=(order?sold:rice)*4.5+(order?cups:tea)*2+8+(stable?24:0);
+    earned=sold*10+cups*5;
+    if(!order)waste+=rice-sold+tea-cups;
+   }
+   if(i===3){
+    const jobs=qty(stable?2:3),fee=stable?price:36;
+    earned=jobs*fee+qty(1)*(stable?16:12);pending=jobs*(fee-12);
+    due.set(t+delay,pending);owed+=pending;
+   }
+   if(i===4)earned=120;
+   hours+=(stable?[5.5,6,6,6,6]:[4,4,5,5,6])[i];
+   flow(-paid);flow(earned-pending);net+=earned-paid;
+  }
+  if(t===30||t===90)out.push({delta,net,hours,waste,need:-low,owed});
+ }
+ return out
+}
+const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:2});
+function render(){
+ const days=+el('days').value,shock=+el('shock').value,order=el('prep').value==='order';
+ const stable=el('mode').value==='stable',args=[stable,+el('delay').value,+el('supply').value,+el('price').value];
+ el('quote').textContent=args[3];el('price').disabled=!stable;
+ el('stablePlan').hidden=!stable;el('oldPlan').hidden=stable;
+ const runs=names.map((_,i)=>simulate(i,days,shock,order,...args));
+ const fixed=simulate(2,days,shock,false,...args)[1],booked=simulate(2,days,shock,true,...args)[1];
+ el('insight').textContent='每天净赚 '+fmt(2400/days)+' 元可以维持合租，达到稳定经营下沿需要 '+fmt(4000/days)+' 元。90 天内，按已确认的数量制作，比固定备餐最多节约 '+fmt(booked.net-fixed.net)+' 元。';
+ el('tables').innerHTML=[30,90].map((t,j)=>'<section><h2>'+t+' 天　·　'+(j?'截至 6 月 29 日':'截至 4 月 30 日')+'</h2><div class="scroll"><table><thead><tr><th>路线</th><th>工作净额</th><th>本人小时</th><th>净额 / 小时</th><th>最低起始金</th><th>未收尾款</th><th>期末现金</th><th>生活后增减</th></tr></thead><tbody>'+runs.map((run,i)=>{
+ const r=run[j],ok=r.need<=6000;
+ return '<tr><th>'+(i===2&&stable?'夜市饭茶':names[i])+'</th><td>'+fmt(r.net)+'</td><td>'+r.hours+'</td><td>'+fmt(r.net/r.hours)+'</td><td>'+fmt(r.need)+'</td><td>'+fmt(r.owed)+'</td><td>'+(ok?fmt(6000+r.delta):'缺 '+fmt(r.need-6000))+'</td><td class="'+(r.delta<0?'bad':'good')+'">'+(r.delta>0?'+':'')+fmt(r.delta)+'</td></tr>'
+ }).join('')+'</tbody></table></div><small>金额以游戏元计。生活后增减相对开局，两个时点均为累计值。若最低起始金超过 6,000 元，仅展示资金需求和理论收支。</small></section>').join('');
+}
+el('controls').onchange=render;el('controls').onreset=()=>setTimeout(render,0);render()
+</script></html>

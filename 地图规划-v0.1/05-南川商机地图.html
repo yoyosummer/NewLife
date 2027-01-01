@@ -52,10 +52,13 @@ input[type=range]{min-width:0;width:100%;margin:0}.field b{text-align:right;font
 @media(max-width:600px){main{padding-top:14px}.brand{font-size:12px;letter-spacing:0}.bar{margin:9px 0 13px;gap:10px}nav{width:100%;justify-content:space-evenly}nav button{flex:1;text-align:center;font-size:14px;padding:9px 4px}.pin{padding:3px 5px;font-size:11px;border-radius:5px}.pin em{margin-right:2px}.controls button,select{padding:6px 8px;font-size:13px}.cards,#routes{grid-template-columns:repeat(2,1fr)}.cards button{padding:8px}.cards b{font-size:14px}h2{font-size:21px}.layout{gap:14px}.zoneintro p{font-size:14px}.field{gap:8px;grid-template-columns:6em 1fr 3.5em}figcaption{font-size:12px}.map{border-radius:10px}aside{border-radius:12px}.banner h2{font-size:24px}}
 #localCase{margin-top:16px;padding:16px 18px;background:#fffefa;border:1px solid var(--line);border-radius:12px}
 #localCase p{margin-top:7px}.flags{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}.flags label{cursor:pointer}.blocked{color:var(--rust);max-width:9em;text-align:right}.earn{color:var(--sea);white-space:nowrap}#localCase .ledger{align-items:center}
+.business{display:flex;flex-wrap:wrap;align-items:center;gap:6px 15px;margin:0 0 17px;font-size:14px}.business a{color:var(--sea);font-weight:600;text-underline-offset:4px}.business b{font-size:13px;color:var(--faint)}.go+.go{margin-left:5px}
+@media(max-width:600px){.business{display:grid;grid-template-columns:1fr 1fr;gap:7px}.business b{grid-column:1/-1}.go+.go{margin-left:0}}
 </style>
 <main>
 <header class="brand"><span><b>失业以后</b>　/　城市设计讨论稿</span><a href="../失业以后-游戏设计与开发文档-v0.8/09B-南川市商机与场景.md">阅读设计文档 ↗</a></header>
 <div class="bar"><h1>南川商机地图</h1><nav aria-label="查看方式"><button data-tab="areas">逛八个区</button><button data-tab="links">跨区生意</button><button data-tab="fruit">算一笔账</button></nav></div>
+<div class="business" aria-label="首版四条经营路线"><b>首版经营</b><a href="06-社区水果经营.html">社区水果生意</a><a href="10-二手物品交易.html">二手物品交易</a><a href="08-餐饮经营.html">早餐与餐饮经营</a><a href="09-专业技能接单.html">专业技能变现</a></div>
 <div class="layout" id="atlas">
 <div>
 <figure><div class="map"><img src="../TuanjieProject/Assets/Art/Concept/NewLife_World_Map_C4_2K.png" alt="南川市全景，老城区居中，西邻大学城和商务区，东接园区及青溪镇，南面临江"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg><div id="pins" aria-label="选择区域"></div></div>
@@ -65,7 +68,7 @@ input[type=range]{min-width:0;width:100%;margin:0}.field b{text-align:right;font
 <div class="controls" id="filter"><button data-time="全">全天</button><button data-time="早">早</button><button data-time="午">午</button><button data-time="晚">晚</button><select id="need" aria-label="主要投入"><option value="全">主要投入不限</option><option>工时</option><option>垫资</option><option>技能</option><option>信任</option></select></div>
 <div class="cards" id="cards" aria-label="当地情境"></div>
 </section>
-<section id="linked" hidden><h2>从一单，做到下一单</h2><div class="cards" id="routes" aria-label="选择跨区路线"></div><section id="localCase" hidden></section></section>
+<section id="linked" hidden><h2>跨区示例 · 从一单做到下一单</h2><div class="cards" id="routes" aria-label="选择跨区路线"></div><section id="localCase" hidden></section></section>
 </div>
 <aside aria-live="polite" id="detail"></aside>
 </div>
@@ -79,7 +82,7 @@ input[type=range]{min-width:0;width:100%;margin:0}.field b{text-align:right;font
 </div>
 <aside id="bill" aria-live="polite"></aside>
 </section>
-<footer><span>8 个区域　·　40 个候选情境　·　6 条经营路线　｜　供设计评审，游戏中需自行发现</span><span><a href="06-社区水果经营.html">社区水果生意</a>　<a href="01-全域规划.png">全域草图</a>　<a href="02-老城区.png">老城街巷</a>　<a href="03-青溪镇.png">青溪镇</a></span></footer>
+<footer><span>8 个区域　·　40 个候选情境　·　6 个跨区示例　｜　供设计评审，游戏中需自行发现</span><span><a href="06-社区水果经营.html">社区水果生意</a>　<a href="01-全域规划.png">全域草图</a>　<a href="02-老城区.png">老城街巷</a>　<a href="03-青溪镇.png">青溪镇</a></span></footer>
 </main>
 <script>
 const zones=[
@@ -123,14 +126,14 @@ const zones=[
    {
     "key": "老3",
     "name": "这批旧货值多少",
-    "times": "午晚",
+    "times": "早午",
     "need": "技能",
     "mode": "组合",
     "site": "北街旧货行",
-    "observe": "一批折叠桌和风扇刚送到。几张桌子的锁扣松了，摊主不敢直接收。",
-    "tryit": "先问能否试用，检查锁扣、试开风扇。可以只接检测，也可请师傅估价。",
+    "observe": "折叠桌有划痕。旁边的旧电脑亮着屏，标签上独显一栏空着。",
+    "tryit": "先问能否试用，检查锁扣或跑一次负载。可只接验机，也能请师傅代测。",
     "pay": "物主为验货或修复付款，买断后由下家按成色出价。",
-    "loss": "缺配件或无法试机时只谈寄售。未经授权不能拆卖。",
+    "loss": "未测项如实列出，能谈按现状收、代卖或放弃。无权拆件就不能拆卖。",
     "future": "积累检测记录，给回收点做固定验机。"
    },
    {
@@ -296,7 +299,7 @@ const zones=[
     "need": "工时",
     "mode": "组合",
     "site": "共享办公区",
-    "observe": "门口贴着退租通知，桌椅要清，显示器已经被圈走。",
+    "observe": "门口贴着退租通知，桌椅和旧主机要清，显示器已经被圈走。",
     "tryit": "和负责人逐件核对处置权限，先报贴标清点，再谈拆装外运。",
     "pay": "租户按清空验收付服务费，可另约出售获授权物品。",
     "loss": "新租户接手家具时只剩清点工作，不能再次卖出。",
@@ -362,10 +365,10 @@ const zones=[
     "mode": "组合",
     "site": "步行街新店",
     "observe": "菜单上有价没图，橱窗贴着周末开业。",
-    "tryit": "只拍一款样品，再报拍摄、修图、排菜单或整套开业物料。",
-    "pay": "店主验收可用的图片与文件后按约付款。",
-    "loss": "总部已给素材就只接排版。印刷前先确认版本。",
-    "future": "把换季更新和新品拍摄做成按次合作。"
+    "tryit": "先确认现成素材能否印，试排一页菜单。另拍新品留到后续。",
+    "pay": "店主按交付版本收图付款，实物印制另付印店。",
+    "loss": "图只许线上用就谈无图版。印刷前先确认版本。",
+    "future": "换季更新按次报价，也能卖给店主可编辑的通用模板。"
    },
    {
     "key": "街4",
@@ -440,8 +443,8 @@ const zones=[
     "mode": "组合",
     "site": "社团活动室",
     "observe": "摊主拿着手机上的海报问哪里能赶上明天布场。",
-    "tryit": "先取授权文件核样，再把改尺寸、印制、送场拆开报价。",
-    "pay": "社团负责人按到场且可用的件数和设计约定结算。",
+    "tryit": "先取授权文件核对活动日期、时间和地点。改稿另谈。",
+    "pay": "社团负责人收到可核实的校样结果后付款，印费直接付给印店。",
     "loss": "场地改期可保留文件，印错日期的成品难再用。",
     "future": "沿用自己的版式，为下次活动更新内容。"
    },
@@ -710,14 +713,14 @@ const zones=[
 ]
 const routes=[
  {
-  "name": "毕业搬家",
+  "name": "二手 · 毕业搬家",
   "steps": [
    "学2",
    "老3",
    "居3"
   ],
   "ask": "桌子值钱，还是帮人把它搬走更值钱？",
-  "how": "先找需要清空宿舍的人，再到旧货行验货估价，最后到新区量门、送装。先试一张折叠桌。",
+  "how": "毕业搬家是二手物品交易的家具场景。先问谁要清宿舍，再去旧货行验货，最后量门送装。平日也可直接到北街，问那台 380 元的电脑能不能试。",
   "alt": "没仓位就让买卖双方直接成交，只接送装。也能自己买断翻新，赚差价但承担卖不掉的风险。",
   "loss": "住户换了家具或桌架进不了电梯，回收商只愿出低价。未买断时能直接退出，买断后只能改卖或留用。"
  },
@@ -754,9 +757,9 @@ const routes=[
    "学3"
   ],
   "ask": "设计师怎样从一次改价走到反复销售？",
-  "how": "在家改好咖啡店的第一张价目表，再为新店拍图，联系大学城印店和社团做小批活动物料。",
+  "how": "可在咖啡店借机代填，在家用现成素材排一页新店菜单，也能只接社团送印前的校样。",
   "alt": "先收定制费，保留通用版式权利后另售模板。也能让印店收印刷费，只接校样。",
-  "loss": "每家都要重做就没有复用收益。客户专属素材不能转卖，打印错版要按约返工。"
+  "loss": "店主学会自己改价后，回头单可能减少。独用版式和客户素材不得另售，印错先核送印版本。"
  },
  {
   "name": "周末的折椅",
@@ -856,6 +859,7 @@ function drawArea(){
  sel=a.key
  rows.forEach(v=>button('#cards','<b>'+v.name+'</b><small>'+v.times+' · '+v.need+'</small>',()=>{sel=v.key;drawArea()},v===a))
  $('#detail').innerHTML='<div class="headrow">'+[a.key,({固定:'固定机会',变化:'动态需求',组合:'组合服务',提案:'主动提案'})[a.mode],a.need].map(tag).join('')+'</div><h2>'+a.name+'</h2><p class="loc">'+a.site+'　·　'+a.times+'</p><p class="quote">'+a.observe+'</p><dl>'+row('可以先试什么',a.tryit)+row('谁愿意付钱',a.pay)+row('什么时候该停手',a.loss)+row('做熟以后',a.future)+'</dl><div class="last">'+z.shift+'</div>'
+ if(['老3','商4'].includes(sel))button('#detail','旧电脑 · 试试验机和收购 →',()=>{location.href='10-二手物品交易.html'},null,'go')
  routes.forEach((r,i)=>{if(r.steps.includes(sel))button('#detail','接着看 · '+r.name+' →',()=>{route=i;switchTab('links')},null,'goto')})
 }
 let exampleCash=60,spaceOK=true,busy=false
@@ -886,9 +890,13 @@ function drawRoute(){
  routes.forEach((q,i)=>button('#routes','<b>'+q.name+'</b><small>'+q.steps.length+' 个环节</small>',()=>{route=i;setTab('links')},i===route))
  $('#detail').innerHTML='<div class="headrow"><span>跨区生意　0'+(route+1)+'</span></div><h2>'+r.name+'</h2><p class="quote">'+r.ask+'</p><dl>'+row('从哪里开始',r.how)+row('钱怎么挣',r.alt)+row('局面变了',r.loss)+'</dl><div class="last">查看每个环节</div><div id="stops"></div>'
  r.steps.forEach((k,i)=>button('#stops',(i+1)+'　'+itemFor(k).site,()=>pickZone(areaFor(k),k),null,'goto'))
- if(route===0)button('#detail','试算拼车、抬楼与暂存 →',()=>{location.href='07-毕业搬家.html'},null,'go')
+ if(route===0){
+   button('#detail','旧家具 · 试算毕业搬家 →',()=>{location.href='07-毕业搬家.html'},null,'go')
+   button('#detail','旧电脑 · 先验还是先买 →',()=>{location.href='10-二手物品交易.html'},null,'go')
+ }
  if(route===1)button('#detail','试算进多少货 →',()=>switchTab('fruit'),null,'go')
  if(route===2)button('#detail','试算谁送餐、再炒几份 →',()=>{location.href='08-餐饮经营.html'},null,'go')
+ if(route===3)button('#detail','试排菜单、改稿与今晚的两份活 →',()=>{location.href='09-专业技能接单.html'},null,'go')
 }
 all('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab))
 all('[data-time]').forEach(b=>b.onclick=()=>{time=b.dataset.time;drawArea()})
@@ -919,7 +927,12 @@ function calc(){
 }
 all('#inputs input').forEach(x=>x.oninput=calc)
 all('[data-preset]').forEach(x=>x.onclick=()=>preset(+x.dataset.preset))
-function fromHash(){if(location.hash==='#meal'){route=2;setTab('links');return}setTab(['fruit','links'].includes(location.hash.slice(1))?location.hash.slice(1):'areas')}
+function fromHash(){
+ const hash=location.hash.slice(1)
+ const routeIndex={resale:0,meal:2,skill:3}[hash]
+ if(Number.isInteger(routeIndex)){route=routeIndex;setTab('links');return}
+ setTab(['fruit','links'].includes(hash)?hash:'areas')
+}
 preset(1);fromHash();window.onhashchange=fromHash
 </script>
 </html>
